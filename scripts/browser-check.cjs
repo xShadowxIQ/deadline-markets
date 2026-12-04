@@ -19,6 +19,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     ],
   });
   const report = { appUrl: APP_URL, checks: {}, pageErrors: [], consoleErrors: [], screenshots: [] };
+  let faucetCalls = 0;
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
     page.setDefaultTimeout(60_000);
@@ -26,20 +27,43 @@ fs.mkdirSync(artifacts, { recursive: true });
     page.on("console", (message) => {
       if (message.type() === "error" && !message.text().includes("429")) report.consoleErrors.push(message.text());
     });
+    if (process.env.SIMULATE_FAUCET_CAP === "1") {
+      await page.route("https://pm-amm-devnet.vercel.app/api/faucet", (route) => {
+        faucetCalls += 1;
+        return route.fulfill({
+          status: 429, contentType: "application/json",
+          body: JSON.stringify({ error: "The faucet hit its daily cap — try again in 60 min" }),
+        });
+      });
+    }
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
     await page.locator(".home-intro").waitFor();
+    if (process.env.SIMULATE_FAUCET_CAP === "1") await page.locator(".network-banner").waitFor();
     report.checks.publicAppRendered = await page.locator("h1").first().innerText();
     report.checks.desktopHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     const desktop = path.join(artifacts, "deadline-desktop.png");
     await page.screenshot({ path: desktop, fullPage: true });
     report.screenshots.push(desktop);
 
+    if (process.env.SIMULATE_FAUCET_CAP === "1") {
+      const beforeRetry = faucetCalls;
+      await page.getByRole("button", { name: "Retry funding" }).click();
+      await page.waitForTimeout(1000);
+      report.checks.retryTriggersFaucet = faucetCalls > beforeRetry;
+    }
     await page.locator(".create-top").click();
     await page.locator("#issue-url").fill("https://github.com/xShadowxIQ/deadline-markets/issues/2");
     await page.getByRole("button", { name: "Check issue" }).click();
     await page.locator(".issue-preview").waitFor();
     report.checks.realGithubPreview = (await page.locator(".issue-preview").innerText()).replace(/\n/g, " · ");
     report.checks.createActionPresent = await page.getByRole("button", { name: "Create on Solana" }).isVisible();
+    if (await page.locator(".network-banner").count()) {
+      report.checks.manualFundingFallback = {
+        copyAddress: await page.getByRole("button", { name: "Copy wallet address" }).isVisible(),
+        officialFaucet: await page.getByRole("link", { name: "Get devnet SOL" }).isVisible(),
+        retry: await page.getByRole("button", { name: "Retry funding" }).isVisible(),
+      };
+    }
     const modal = path.join(artifacts, "deadline-create-modal.png");
     await page.screenshot({ path: modal, fullPage: false });
     report.screenshots.push(modal);
@@ -61,6 +85,9 @@ fs.mkdirSync(artifacts, { recursive: true });
       "zeroPageErrors", "zeroUnexpectedConsoleErrors",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
+    if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {
+      throw new Error("Browser check failed: manualFundingFallback");
+    }
     fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     console.log(JSON.stringify(report, null, 2));
   } finally {

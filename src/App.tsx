@@ -10,7 +10,7 @@ import type { Route } from "./lib/route";
 import { Home } from "./components/Home";
 import { MarketDetail } from "./components/MarketDetail";
 import { CreateMarket } from "./components/CreateMarket";
-import { Footer, Header, Toast } from "./components/Shell";
+import { Footer, FundingBanner, Header, Toast } from "./components/Shell";
 
 export default function App() {
   const wallet = useBurnerWallet();
@@ -78,7 +78,7 @@ export default function App() {
 
   return <div className="app-shell">
     <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
-    {wallet.status === "error" && <div className="network-banner">Devnet wallet funding: {wallet.error}. Market reading still works; retry by reloading.</div>}
+    {(wallet.status === "error" || wallet.status === "funding") && wallet.error && <FundingBanner message={wallet.error} address={wallet.publicKey?.toBase58() ?? null} retrying={wallet.status === "funding"} onRetry={wallet.retryFunding} />}
     {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
     {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} /> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :

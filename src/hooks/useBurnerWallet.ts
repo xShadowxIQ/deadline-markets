@@ -68,8 +68,29 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     if (keypair) setBalances(await getBalances(connection, keypair.publicKey));
   }, [connection, keypair]);
 
+  const retryFunding = useCallback(async () => {
+    if (!keypair) return;
+    setStatus("funding");
+    try {
+      const result = await ensureFunded(connection, keypair.publicKey);
+      setBalances(result.balances);
+      const empty = result.balances.sol === 0 || result.balances.usdc === 0;
+      if (result.fund && !result.fund.funded && empty) {
+        setError(result.fund.reason);
+        setStatus("error");
+      } else {
+        setError(null);
+        setStatus("ready");
+      }
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : String(caught));
+      setStatus("error");
+    }
+  }, [connection, keypair]);
+
   return {
     publicKey: keypair?.publicKey ?? null,
+    retryFunding,
     client,
     connection,
     balances,

@@ -119,7 +119,7 @@ export async function fundBurner(connection: Connection, owner: PublicKey): Prom
 }
 
 /** Below these, `ensureFunded` asks the faucet for a top-up. */
-export const LOW = { sol: 0.003, usdc: 10 };
+export const LOW = { sol: 0.08, usdc: 10 };
 
 /** Fund the wallet if it is low on SOL or mUSDC. */
 export async function ensureFunded(connection: Connection, owner: PublicKey) {
