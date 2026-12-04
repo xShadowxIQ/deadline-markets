@@ -1,4 +1,7 @@
-import { BN } from "@anchor-lang/core";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { BN } = require("@anchor-lang/core") as typeof import("@anchor-lang/core");
 import { Keypair } from "@solana/web3.js";
 import type { MarketAccount } from "@pm-amm/sdk";
 import { describe, expect, it } from "vitest";
