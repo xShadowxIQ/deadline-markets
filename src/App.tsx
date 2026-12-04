@@ -1,0 +1,90 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PmAmmClient } from "@pm-amm/sdk";
+import { useBurnerWallet } from "./hooks/useBurnerWallet";
+import { DEVNET } from "./lib/burner";
+import { fetchDeadlineMarkets } from "./lib/markets";
+import type { DeadlineMarket } from "./lib/markets";
+import { marketState } from "./lib/pm-amm-helpers";
+import { marketRoute, readRoute } from "./lib/route";
+import type { Route } from "./lib/route";
+import { Home } from "./components/Home";
+import { MarketDetail } from "./components/MarketDetail";
+import { CreateMarket } from "./components/CreateMarket";
+import { Footer, Header, Toast } from "./components/Shell";
+
+export default function App() {
+  const wallet = useBurnerWallet();
+  const [markets, setMarkets] = useState<DeadlineMarket[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [route, setRoute] = useState<Route>(() => readRoute());
+  const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
+  const fetching = useRef(false);
+  const readClient = useMemo(() => PmAmmClient.readOnly(wallet.connection, DEVNET.programId, DEVNET.usdcMint), [wallet.connection]);
+
+  const refreshMarkets = useCallback(async () => {
+    if (fetching.current) return;
+    fetching.current = true;
+    try {
+      const result = await fetchDeadlineMarkets(readClient);
+      setMarkets(result);
+      setLoadError("");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setLoading(false);
+      fetching.current = false;
+    }
+  }, [readClient]);
+
+  useEffect(() => {
+    void refreshMarkets();
+    const poll = window.setInterval(() => { if (!document.hidden) void refreshMarkets(); }, 20_000);
+    return () => window.clearInterval(poll);
+  }, [refreshMarkets]);
+
+  useEffect(() => {
+    const clock = window.setInterval(() => {
+      const now = Math.floor(Date.now() / 1000);
+      setMarkets((current) => current.map((market) => ({ ...market, state: marketState(market.account, now) })));
+    }, 1000);
+    return () => window.clearInterval(clock);
+  }, []);
+
+  useEffect(() => {
+    const change = () => { setRoute(readRoute()); window.scrollTo({ top: 0, behavior: "instant" }); };
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+
+  const notify = useCallback((message: string, tone: "success" | "error" = "success") => {
+    setToast({ message, tone });
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timeout = window.setTimeout(() => setToast(null), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [toast]);
+
+  const selected = route.view === "market" ? markets.find((market) => market.id === route.id) : null;
+  const created = async (id: string) => {
+    setCreating(false);
+    notify("Market created with real devnet liquidity");
+    window.location.hash = marketRoute(id);
+    await refreshMarkets();
+  };
+
+  return <div className="app-shell">
+    <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
+    {wallet.status === "error" && <div className="network-banner">Devnet wallet funding: {wallet.error}. Market reading still works; retry by reloading.</div>}
+    {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
+    {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} /> :
+      selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
+      <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span><h1>{loading ? "Reading the market…" : "Market not found."}</h1><p>{loading ? "Looking for its public rule on Solana." : "It may use another application’s rule format, or the link is incorrect."}</p><a className="button button-primary" href="#/">Back to markets</a></main>}
+    <Footer />
+    {creating && <CreateMarket client={wallet.client} onClose={() => setCreating(false)} onCreated={created} />}
+    {toast && <Toast tone={toast.tone}>{toast.message}</Toast>}
+  </div>;
+}

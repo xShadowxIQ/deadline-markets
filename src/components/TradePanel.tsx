@@ -1,0 +1,131 @@
+import { ArrowDownLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { getAssociatedTokenAddressSync } from "@solana/spl-token";
+import { solscanTxUrl } from "@pm-amm/sdk";
+import type { DeadlineMarket } from "../lib/markets";
+import { minOutput, quoteSwap } from "../lib/pm-amm-helpers";
+import { friendlyError, tokens } from "../lib/view";
+import type { useBurnerWallet } from "../hooks/useBurnerWallet";
+
+type Wallet = ReturnType<typeof useBurnerWallet>;
+type Side = "yes" | "no";
+type Mode = "buy" | "sell";
+
+export function TradePanel({ market, wallet, onChanged, notify }: {
+  market: DeadlineMarket;
+  wallet: Wallet;
+  onChanged: () => Promise<void>;
+  notify: (message: string, tone?: "success" | "error") => void;
+}) {
+  const [side, setSide] = useState<Side>("yes");
+  const [mode, setMode] = useState<Mode>("buy");
+  const [amount, setAmount] = useState("10");
+  const [positions, setPositions] = useState({ yes: 0, no: 0 });
+  const [loading, setLoading] = useState(false);
+  const [lastTx, setLastTx] = useState("");
+  const [error, setError] = useState("");
+  const { client, publicKey, connection } = wallet;
+
+  const refreshPositions = useCallback(async () => {
+    if (!publicKey) return;
+    const balance = async (mint: typeof market.account.yesMint) => {
+      try {
+        const ata = getAssociatedTokenAddressSync(mint, publicKey);
+        const result = await connection.getTokenAccountBalance(ata);
+        return Number(result.value.amount);
+      } catch { return 0; }
+    };
+    const [yes, no] = await Promise.all([
+      balance(market.account.yesMint),
+      balance(market.account.noMint),
+    ]);
+    setPositions({ yes, no });
+  }, [connection, market.account.yesMint, market.account.noMint, publicKey]);
+
+  useEffect(() => { void refreshPositions(); }, [refreshPositions, market.state.resolved]);
+
+  const rawAmount = Math.floor(Number(amount) * 1_000_000);
+  const direction = mode === "buy"
+    ? side === "yes" ? "usdcToYes" as const : "usdcToNo" as const
+    : side === "yes" ? "yesToUsdc" as const : "noToUsdc" as const;
+  const quote = useMemo(() => {
+    if (!Number.isFinite(rawAmount) || rawAmount <= 0 || market.state.expired || market.state.resolved) return null;
+    try { return quoteSwap(market.account, direction, rawAmount); } catch { return null; }
+  }, [direction, market.account, market.state.expired, market.state.resolved, rawAmount]);
+  const balanceError = mode === "sell" && rawAmount > positions[side];
+
+  const trade = async () => {
+    if (!client || !quote || rawAmount <= 0 || balanceError) return;
+    setLoading(true);
+    setError("");
+    try {
+      const signature = await client.send.swap(market.pda, direction, rawAmount, minOutput(quote));
+      setLastTx(signature);
+      notify(`${mode === "buy" ? "Bought" : "Sold"} ${side.toUpperCase()} · transaction confirmed`);
+      await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
+    } catch (caught) {
+      setError(friendlyError(caught));
+    } finally { setLoading(false); }
+  };
+
+  const claim = async () => {
+    if (!client) return;
+    setLoading(true);
+    setError("");
+    try {
+      const signature = await client.send.claimWinnings(market.pda);
+      setLastTx(signature);
+      notify("Winnings claimed · mUSDC is back in your wallet");
+      await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
+    } catch (caught) { setError(friendlyError(caught)); }
+    finally { setLoading(false); }
+  };
+
+  if (market.state.resolved) {
+    const won = market.state.winner === "yes" ? positions.yes : positions.no;
+    return <aside className="trade-panel settlement-panel">
+      <span className="panel-kicker">MARKET SETTLED</span>
+      <div className={`settlement-outcome ${market.state.winner}`}>
+        <Check size={25} /><strong>{market.state.winner?.toUpperCase()}</strong><span>won this market</span>
+      </div>
+      <div className="position-lines">
+        <div><span>Your YES tokens</span><strong>{tokens(positions.yes)}</strong></div>
+        <div><span>Your NO tokens</span><strong>{tokens(positions.no)}</strong></div>
+        <div className="payout-line"><span>Claimable value</span><strong>{tokens(won)} mUSDC</strong></div>
+      </div>
+      {positions.yes + positions.no > 0 ? <button className="button button-primary button-full" onClick={claim} disabled={loading || !client}>
+        {loading ? <span className="button-loader" /> : <ArrowDownLeft size={17} />} Claim winnings
+      </button> : <p className="muted-note">This wallet has no outcome tokens in the market.</p>}
+      {error && <p className="form-error">{error}</p>}
+      {lastTx && <a className="tx-link" href={solscanTxUrl(lastTx, "devnet")} target="_blank" rel="noreferrer">View claim on Solscan <ExternalLink size={14} /></a>}
+    </aside>;
+  }
+
+  return <aside className="trade-panel">
+    <div className="trade-heading"><span className="panel-kicker">TRADE THE OUTCOME</span><div className="mini-tabs"><button className={mode === "buy" ? "active" : ""} onClick={() => setMode("buy")}>Buy</button><button className={mode === "sell" ? "active" : ""} onClick={() => setMode("sell")}>Sell</button></div></div>
+    <div className="side-picker">
+      <button className={`side-yes ${side === "yes" ? "selected" : ""}`} onClick={() => setSide("yes")}><span>YES</span><strong>{(market.state.price * 100).toFixed(0)}¢</strong></button>
+      <button className={`side-no ${side === "no" ? "selected" : ""}`} onClick={() => setSide("no")}><span>NO</span><strong>{((1 - market.state.price) * 100).toFixed(0)}¢</strong></button>
+    </div>
+    <label className="trade-amount-label">{mode === "buy" ? "YOU PAY" : "YOU SELL"}</label>
+    <div className="trade-amount"><input aria-label="Trade amount" type="number" min="0" step="1" value={amount} onChange={(event) => setAmount(event.target.value)} /><span>{mode === "buy" ? "mUSDC" : side.toUpperCase()}</span></div>
+    <div className="amount-presets">
+      {(mode === "buy" ? [5, 10, 25] : [1, 5, 10]).map((value) => <button key={value} onClick={() => setAmount(String(value))}>{value}</button>)}
+      {mode === "sell" && <button onClick={() => setAmount(String(positions[side] / 1_000_000))}>MAX</button>}
+    </div>
+    <div className="quote-box">
+      <div><span>You receive</span><strong>{quote ? tokens(quote.out) : "—"} {mode === "buy" ? side.toUpperCase() : "mUSDC"}</strong></div>
+      <div><span>pm-AMM swap fee</span><span>{quote ? `${tokens(quote.fee)} mUSDC` : "—"}</span></div>
+      <div><span>Minimum received · 1% slippage</span><span>{quote ? tokens(minOutput(quote)) : "—"}</span></div>
+      {mode === "buy" && quote && <div className="potential-payout"><span>If {side.toUpperCase()} wins</span><span>{tokens(quote.out)} mUSDC payout</span></div>}
+    </div>
+    {balanceError && <p className="form-error">You only hold {tokens(positions[side])} {side.toUpperCase()} tokens.</p>}
+    {error && <p className="form-error" role="alert">{error}</p>}
+    <button className={`button button-full ${side === "yes" ? "button-primary" : "button-no"}`} onClick={trade} disabled={loading || !client || !quote || rawAmount <= 0 || balanceError || market.state.expired}>
+      {loading ? <span className="button-loader" /> : <ArrowUpRight size={17} />}{market.state.expired ? "Market ended" : `${mode === "buy" ? "Buy" : "Sell"} ${side.toUpperCase()}`}
+    </button>
+    <p className="trade-disclaimer">Exact pm-AMM quote · 2% fee on the mUSDC leg · devnet funds only</p>
+    {lastTx && <a className="tx-link" href={solscanTxUrl(lastTx, "devnet")} target="_blank" rel="noreferrer">Last transaction <ExternalLink size={14} /></a>}
+    {(positions.yes > 0 || positions.no > 0) && <div className="wallet-position"><span>YOUR POSITION</span><div>{tokens(positions.yes)} YES · {tokens(positions.no)} NO</div></div>}
+  </aside>;
+}

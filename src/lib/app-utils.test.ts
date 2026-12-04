@@ -1,0 +1,18 @@
+import { describe, expect, it } from "vitest";
+import { formatCountdown } from "./format";
+import { marketRoute, readRoute } from "./route";
+
+describe("app routing and time display", () => {
+  it("routes only numeric on-chain market ids", () => {
+    expect(readRoute("#/market/42")).toEqual({ view: "market", id: "42" });
+    expect(readRoute("#/market/not-a-number")).toEqual({ view: "home" });
+    expect(marketRoute(42n)).toBe("#/market/42");
+  });
+
+  it("shows a compact live countdown and a terminal ended state", () => {
+    expect(formatCountdown(90061)).toBe("1d 1h");
+    expect(formatCountdown(3661)).toBe("1h 1m");
+    expect(formatCountdown(61)).toBe("1m 1s");
+    expect(formatCountdown(0)).toBe("Ended");
+  });
+});

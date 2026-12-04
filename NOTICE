@@ -1,0 +1,9 @@
+Deadline includes or adapts the following MIT-licensed PREDICT components:
+
+- @pm-amm/sdk 0.2.0 — installed from npm.
+- examples/burner-wallet/burner.ts and useBurnerWallet.ts — adapted storage key and import path only.
+- pm-amm-helpers.ts — exact quote and market-state helper served from https://predict-pm-amm.dev/helpers/pm-amm-helpers.ts.
+
+Upstream project: https://github.com/sparkfun-labs/pm-amm
+Upstream license: MIT (see the upstream repository).
+These components are used as disclosed open-source components under the hackathon rules.
