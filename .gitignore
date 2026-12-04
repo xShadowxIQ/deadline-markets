@@ -10,6 +10,7 @@ scripts/.devnet-wallet.json
 test-results/
 playwright-report/
 artifacts/devnet-e2e-state.json
+artifacts/video-raw/
 *.tsbuildinfo
 .hermes-tmp.*
 .DS_Store
