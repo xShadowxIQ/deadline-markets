@@ -1,0 +1,38 @@
+name: Devnet integration proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  devnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Restore devnet-only integration wallet
+        env:
+          DEVNET_WALLET: ${{ secrets.DEVNET_WALLET }}
+        run: |
+          test -n "$DEVNET_WALLET"
+          printf '%s' "$DEVNET_WALLET" > scripts/.devnet-wallet.json
+          chmod 600 scripts/.devnet-wallet.json
+      - name: Run real create trade resolve claim cycle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run test:devnet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: devnet-proof
+          path: |
+            artifacts/devnet-e2e.json
+            artifacts/devnet-e2e-state.json
+          if-no-files-found: error
