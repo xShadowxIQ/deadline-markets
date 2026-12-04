@@ -5,6 +5,8 @@ Prediction markets for software deadlines, built on Solana and PREDICT’s open-
 **Live app:** https://xshadowxiq.github.io/deadline-markets/  
 **Network:** Solana devnet only — test assets have no value.
 
+![Deadline desktop app](artifacts/deadline-desktop.png)
+
 ## Why this exists
 
 Teams make deadline forecasts every day, but those forecasts are usually vague and accountability arrives too late. Deadline makes the forecast explicit, priced, and verifiable. The target user is an engineering team planning a release, a maintainer triaging an issue, or a hackathon team asking whether a feature will really ship.
@@ -77,6 +79,7 @@ Open the printed local URL. The app creates a devnet-only keypair in `localStora
 ```bash
 npm test          # unit and resolution-rule tests
 npm run build     # strict TypeScript + production Vite build
+npm run test:browser # live public UI, real GitHub preview, desktop + mobile
 npm run test:devnet  # live create → trade → resolve → claim (uses devnet faucet)
 ```
 

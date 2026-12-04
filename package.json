@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:devnet": "node scripts/devnet-e2e.cjs",
+    "test:browser": "node scripts/browser-check.cjs",
     "lint": "tsc -b --pretty false"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "@types/react": "19.2.4",
     "@types/react-dom": "19.2.4",
     "@vitejs/plugin-react": "6.3.1",
+    "playwright-core": "^1.65.2",
     "typescript": "5.9.3",
     "vite": "8.4.1",
     "vitest": "5.1.2"
