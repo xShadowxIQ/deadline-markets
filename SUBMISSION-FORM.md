@@ -1,0 +1,94 @@
+# Deadline — paste-ready hackathon submission
+
+Everything below is ready to copy into the official form. The form is login-gated (`hackathons.solana.com/hackathons/perps-and-prediction-markets/submit`), so it could not be pre-filled programmatically.
+
+**Choose these tracks/bounties:** `Main track` **and** `Best use of the pm-AMM by PREDICT`.
+
+---
+
+## Project name
+
+```
+Deadline
+```
+
+## Tagline (short version — 53 characters)
+
+```
+Will it ship? Prediction markets on GitHub deadlines.
+```
+
+**Alt tagline (42 characters), if the field is stricter:**
+
+```
+Prediction markets for software deadlines.
+```
+
+## One-liner (109 characters)
+
+```
+Deadline turns public GitHub issues into YES/NO "will it close by the deadline?" markets on PREDICT's pm-AMM.
+```
+
+## Short description (~700 characters, use if the field is small)
+
+```
+Deadline is a prediction market for public bounties and cross-team GitHub deadlines. Paste a public issue and get a YES/NO market with an on-chain deadline; after expiry, GitHub's close/reopen history proposes the outcome, which the creator submits on-chain.
+
+Every market, quote, swap and settlement runs through PREDICT's pm-AMM: uniform loss-versus-rebalancing, dynamic L_t = L₀√(T−t) liquidity, continuous LP yield and 1:1 collateralized settlement. The market rule lives on-chain as deadline:owner/repo#issue, so there is no private registry.
+
+Live devnet demo: https://xshadowxiq.github.io/deadline-markets/
+88s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4
+```
+
+## Full description (use if the field is generous)
+
+```
+Deadline is a prediction market for public bounties and cross-team GitHub deadlines: a market on one issue answers "will this close by the deadline?"
+
+Why it exists: bounty funders, dependent teams and contributors price delivery risk differently, but today the forecast lives in a status update. Deadline makes it explicit and tradable, with the evidence public.
+
+How it works: a public GitHub issue becomes a PREDICT binary market whose name encodes the resolution rule (deadline:owner/repo#issue). Traders buy YES or NO through PREDICT's pm-AMM with exact time-aware quotes and a 1% slippage bound. After expiry, the app replays the issue's closed/reopened timeline through the exact on-chain deadline and proposes the outcome; the market creator submits it on-chain and winners claim 1 USDC per winning token.
+
+Why the pm-AMM, and not something else: outcome tokens pay $1 or $0, and a Uniswap-style constant-product curve or Hanson's LMSR give LPs badly matched liquidity that bleeds unevenly and collapses at expiry. PREDICT's pm-AMM prices outcome tokens with uniform loss-versus-rebalancing and a dynamic L_t = L₀√(T−t) liquidity schedule, so expected pool value decays linearly while withdrawn liquidity is released to LPs continuously. It fills both sides instantly from pooled liquidity — essential when every market is one niche issue — and settles 1 winning token = 1 USDC with an on-chain solvency check on every swap. Honest caveat: the paper notes the model is less suited to one-off surprises; we use it for liquidity and LVR on binary markets with deterministic, verifiable resolution.
+
+Why Solana: market state, liquidity, settlement and the resolution rule are public on-chain, there is no private market registry, small markets stay cheap, and anyone can discover and price them.
+
+Built during the hackathon: everything — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer, the test suite (22 tests), the devnet create→trade→resolve→claim harness, the 88-second walkthrough and the deployment.
+
+Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own wallet's 4 swaps / 4.95 mUSDC volume / 0.099 mUSDC in fees are excluded and labelled as such in artifacts/traction.json. We publish the raw numbers rather than projections, and a 30-minute monitor reports real on-chain changes.
+
+Known limits, stated up front: resolution is creator-submitted rather than dispute-protected, and V1 deliberately scopes to cross-team and public-bounty issues because betting on your own deadline is weak incentive design.
+```
+
+## Links
+
+```
+Live app:      https://xshadowxiq.github.io/deadline-markets/
+Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4
+Source:        https://github.com/xShadowxIQ/deadline-markets
+External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
+Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
+```
+
+## Tech stack
+
+```
+React 19 + TypeScript + Vite · @pm-amm/sdk 0.2.0 (PREDICT) · @solana/web3.js · @anchor-lang/core
+Solana devnet (program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y) · GitHub REST API
+Vitest + Testing Library (22 tests) · Playwright browser regressions · GitHub Actions + Pages
+```
+
+## Before you hit submit
+
+1. Sign in with a Solana wallet, Google, or an email magic link.
+2. Paste the **one-liner** as the tagline, the **short description** if the box is small, otherwise the **full description**.
+3. Add all five links above (the rules require at least one).
+4. Select **both** Main track and **Best use of the pm-AMM by PREDICT**.
+5. Invite teammates in the form if this is a team submission (one submission per team).
+6. Re-check the traction line against `artifacts/traction.json` — if real users traded before you submit, update the number and say so.
+7. Edits are allowed until submissions close (Dec 8, 4:00pm ET), so you can improve the description after posting.
+
+## If a judge asks in one sentence
+
+> Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market that trades on PREDICT's pm-AMM and settles against the issue's own event history.

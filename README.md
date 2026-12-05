@@ -7,6 +7,7 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 - **Demo video:** [88-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4)
 - **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 4.95 mUSDC pm-AMM volume and 0.099 mUSDC in swap fees. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
 - **Network:** Solana devnet only — test assets have no value.
+- **Paste-ready submission copy:** [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md) — tagline, short/full descriptions, links, tech stack, and a pre-submit checklist.
 
 ![Deadline desktop app](artifacts/deadline-desktop.png)
 
