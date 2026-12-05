@@ -1,0 +1,14 @@
+{
+  "wallet": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+  "marketId": "233482415536131",
+  "marketPda": "Gx8zX2fRPK67rArbfiYdWTkWcwQ7x3Ea3EmFMGZzB93b",
+  "createSignature": "5aLYvdJgzJ8iZ557yXbzdEEkWTspxvMKHbPRfVfm5XXF1om1dqvztKEmryEURGB1pmCDPT36FSssuHJNpiuXAms1",
+  "endTs": 1796414565,
+  "tradeSignature": "3TmKrtuUnxMKwqoAZh8YPWy61Xj4wRKAhmjKZ8ZanKYdBMzZizTEiMEfWsD4BmGRFiBhd9MbMLoVRaAG9SYVXyYQ",
+  "issueClosedAt": "2026-12-04T19:56:49Z",
+  "resolveSignature": "3YVv6bA1upCzTf481XDH4F1QLWyAtoJm62NoNVdh2vU9DvLrcBfQq8Byu6GLXTEZKxr9BuC2ao1LjPtypD4TB7xi",
+  "claimSignature": "3T7BNeYsdjeNw4eEQTdwqHKRnG4GDjXwL5zqZNKNfSfe7ko12tAg186ZoPUebGXzYuAdFWtzdSWs6jHvJt8AkqiL",
+  "openDemoId": "161751696497201",
+  "openDemoPda": "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS",
+  "openDemoSignature": "58YeusnTzv6rt4HKSVWoBThwQBzA37zGdy8dV7cFG4UQhjCyRLsnHozdEMCwvQ9QrEUbDtnYUSuYodBgKp4K8Nw2"
+}

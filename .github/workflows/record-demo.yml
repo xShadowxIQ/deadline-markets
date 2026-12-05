@@ -1,0 +1,38 @@
+name: Record real UI demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install browser and video encoder
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium ffmpeg
+      - name: Restore devnet-only integration wallet
+        env:
+          DEVNET_WALLET: ${{ secrets.DEVNET_WALLET }}
+        run: |
+          test -n "$DEVNET_WALLET"
+          printf '%s' "$DEVNET_WALLET" > scripts/.devnet-wallet.json
+          chmod 600 scripts/.devnet-wallet.json
+      - name: Record public app and make a real UI trade
+        run: npm run record:demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deadline-demo
+          path: |
+            artifacts/deadline-demo.webm
+            artifacts/demo-browser-check.json
+            artifacts/deadline-resolved.png
+          if-no-files-found: error

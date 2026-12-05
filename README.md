@@ -85,6 +85,19 @@ npm run test:devnet  # live create → trade → resolve → claim (uses devnet 
 
 The devnet script is intentionally a real integration test, not a mock. It writes its generated keypair to the gitignored `scripts/.devnet-wallet.json` so an interrupted run can resume without losing the market authority.
 
+## Verified devnet proof
+
+The full lifecycle completed on December 4, 2026. See [`artifacts/devnet-e2e.json`](artifacts/devnet-e2e.json) for machine-readable evidence.
+
+- Resolved market: [`#233482415536131`](https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131)
+- [Create transaction](https://solscan.io/tx/5aLYvdJgzJ8iZ557yXbzdEEkWTspxvMKHbPRfVfm5XXF1om1dqvztKEmryEURGB1pmCDPT36FSssuHJNpiuXAms1?cluster=devnet)
+- [YES trade](https://solscan.io/tx/3TmKrtuUnxMKwqoAZh8YPWy61Xj4wRKAhmjKZ8ZanKYdBMzZizTEiMEfWsD4BmGRFiBhd9MbMLoVRaAG9SYVXyYQ?cluster=devnet)
+- [YES resolution](https://solscan.io/tx/3YVv6bA1upCzTf481XDH4F1QLWyAtoJm62NoNVdh2vU9DvLrcBfQq8Byu6GLXTEZKxr9BuC2ao1LjPtypD4TB7xi?cluster=devnet)
+- [Winning claim](https://solscan.io/tx/3T7BNeYsdjeNw4eEQTdwqHKRnG4GDjXwL5zqZNKNfSfe7ko12tAg186ZoPUebGXzYuAdFWtzdSWs6jHvJt8AkqiL?cluster=devnet)
+- Open seven-day demo: [`#161751696497201`](https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201)
+
+The claim left **0 YES tokens** in the integration wallet, confirming that settlement burned the claimed position.
+
 ## Five-minute judge path
 
 1. Open the live app and wait for the temporary wallet to show a balance.

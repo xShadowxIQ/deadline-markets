@@ -9,8 +9,8 @@ devnet-wallet.json
 scripts/.devnet-wallet.json
 test-results/
 playwright-report/
-artifacts/devnet-e2e-state.json
 artifacts/video-raw/
+artifacts/runner-recovery/
 *.tsbuildinfo
 .hermes-tmp.*
 .DS_Store

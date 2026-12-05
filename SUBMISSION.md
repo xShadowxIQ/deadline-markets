@@ -12,8 +12,9 @@ Will it ship? Prediction markets for software deadlines, resolved against GitHub
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
 - Source: https://github.com/xShadowxIQ/deadline-markets
-- Open demo market: populated by `npm run test:devnet` after devnet funding is available
-- Verified chain proof: `artifacts/devnet-e2e.json` after the integration run
+- Open demo market: https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201
+- Resolved market: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
+- Verified chain proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json
 
 ## Short description
 

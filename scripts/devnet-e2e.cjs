@@ -124,8 +124,15 @@ async function main() {
       console.log("Closing issue #1 only after the confirmed trade…");
       execFileSync("gh", ["issue", "close", "1", "-R", REPO, "--reason", "completed"], { stdio: "inherit" });
     }
-    const closed = await (await fetch(`https://api.github.com/repos/${REPO}/issues/1`)).json();
-    if (closed.state !== "closed" || !closed.closed_at) throw new Error("GitHub issue did not close");
+    let closed;
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      closed = await (await fetch(`https://api.github.com/repos/${REPO}/issues/1`)).json();
+      if (closed.state === "closed" && closed.closed_at) break;
+      await sleep(1000 * (attempt + 1));
+    }
+    if (!closed || closed.state !== "closed" || !closed.closed_at) {
+      throw new Error("GitHub issue close was not readable after 8 verification attempts");
+    }
     state.issueClosedAt = closed.closed_at;
     save();
     if (Math.floor(Date.parse(closed.closed_at) / 1000) > state.endTs) {
