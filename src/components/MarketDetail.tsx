@@ -6,6 +6,8 @@ import { fetchGitHubIssue } from "../lib/github-api";
 import type { GitHubIssue } from "../lib/resolution";
 import { formatCountdown } from "../lib/format";
 import { formatDate, friendlyError, shortKey } from "../lib/view";
+import { fetchMarketActivity } from "../lib/activity";
+import type { MarketActivity } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
 import { ResolutionPanel } from "./ResolutionPanel";
 import type { useBurnerWallet } from "../hooks/useBurnerWallet";
@@ -20,6 +22,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
 }) {
   const [issue, setIssue] = useState<GitHubIssue | null>(null);
   const [issueError, setIssueError] = useState("");
+  const [activity, setActivity] = useState<MarketActivity | null>(null);
   const issueUrl = `https://github.com/${market.issue.owner}/${market.issue.repo}/issues/${market.issue.number}`;
   const yes = market.state.price * 100;
 
@@ -30,6 +33,15 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
     }).catch((error) => { if (active) setIssueError(friendlyError(error)); });
     return () => { active = false; };
   }, [market.issue]);
+
+  useEffect(() => {
+    let active = true;
+    if (!wallet.client) return () => { active = false; };
+    fetchMarketActivity(wallet.client, market.pda, market.authority)
+      .then((result) => { if (active) setActivity(result); })
+      .catch(() => { if (active) setActivity(null); });
+    return () => { active = false; };
+  }, [wallet.client, market.pda, market.authority]);
 
   return <main className="detail-page">
     <div className="detail-nav"><a href="#/"><ArrowLeft size={16} /> All markets</a><span>MARKET #{market.id}</span></div>
@@ -53,6 +65,17 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
           <div className="hero-deadline"><span>{market.state.resolved ? "DEADLINE PASSED" : market.state.expired ? "DEADLINE REACHED" : "TIME REMAINING"}</span><strong>{market.state.resolved ? formatDate(market.endTs) : formatCountdown(market.state.secondsLeft)}</strong><small>{new Date(market.endTs * 1000).toISOString()}</small></div>
           <div className="hero-meter"><span style={{ width: `${market.state.resolved && market.state.winner === "no" ? 0 : yes}%` }} /></div>
           <div className="hero-meter-labels"><span>YES · {yes.toFixed(1)}%</span><span>NO · {(100 - yes).toFixed(1)}%</span></div>
+        </section>
+
+        <section className="activity-strip">
+          <div className="section-label"><Radio size={15} /> PM-AMM ACTIVITY · READ FROM CHAIN</div>
+          {activity ? <div className="activity-grid">
+            <div><span>Traders</span><strong>{activity.traders}</strong><small>creator excluded</small></div>
+            <div><span>Swaps</span><strong>{activity.swaps}</strong><small>successful</small></div>
+            <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
+            <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% USDC leg</small></div>
+          </div> : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
+          <p className="activity-note">PREDICT charges 2% on the USDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
         </section>
 
         <section className="issue-receipt">

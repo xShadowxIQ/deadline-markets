@@ -113,6 +113,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".resolution-limitations").waitFor();
     report.checks.trustBoundaryCopy = await page.getByText(/cannot stop the creator submitting something else on-chain/).isVisible();
     report.checks.noResolutionGapCopy = await page.getByText(/If the creator never resolves, this market stays unsettled/).isVisible();
+    report.checks.activityStrip = await page.locator(".activity-strip").isVisible();
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
@@ -164,7 +165,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     const required = [
       "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
-      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection",
+      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
     if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {
