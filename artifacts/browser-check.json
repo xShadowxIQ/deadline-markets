@@ -13,6 +13,7 @@
     "noResolutionGapCopy": true,
     "activityStrip": true,
     "shareControls": true,
+    "lpPanel": true,
     "mobileHasNoOverflow": true,
     "mobileViewport": {
       "width": 390,
