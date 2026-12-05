@@ -7,6 +7,11 @@ import { marketState } from "./pm-amm-helpers";
 import type { MarketState } from "./pm-amm-helpers";
 import bs58 from "bs58";
 
+// Verified against live devnet accounts for PREDICT program
+// GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y, @pm-amm/sdk 0.2.0,
+// and sparkfun-labs/pm-amm source commit d5b407b6dbb83272e7dcd5b767270d5fd64786f1.
+// Those accounts are 443 bytes with `name` at byte 315. Re-verify the deployed
+// account layout before changing the program or SDK revision.
 const MARKET_NAME_OFFSET = 315;
 const MARKET_NAME_PREFIX = bs58.encode(new TextEncoder().encode("deadline:"));
 

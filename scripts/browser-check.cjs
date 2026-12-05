@@ -93,6 +93,8 @@ fs.mkdirSync(artifacts, { recursive: true });
       report.checks.manualFundingFallback = {
         copyAddress: await page.getByRole("button", { name: "Copy wallet address" }).isVisible(),
         officialFaucet: await page.getByRole("link", { name: "Get devnet SOL" }).isVisible(),
+        predictFaucet: await page.getByRole("link", { name: "Get test mUSDC" }).isVisible(),
+        judgeGuidance: await page.getByText(/If the PREDICT faucet is down or rate-limited/).isVisible(),
         retry: await page.getByRole("button", { name: "Retry funding" }).isVisible(),
       };
     }
@@ -103,16 +105,50 @@ fs.mkdirSync(artifacts, { recursive: true });
     }
     await page.getByRole("button", { name: "Close" }).click();
 
+    await page.goto(`${APP_URL}#/market/161751696497201`, { waitUntil: "domcontentloaded" });
+    await page.locator(".resolution-limitations").waitFor();
+    report.checks.trustBoundaryCopy = await page.getByText(/cannot stop the creator submitting something else on-chain/).isVisible();
+    report.checks.noResolutionGapCopy = await page.getByText(/If the creator never resolves, this market stays unsettled/).isVisible();
+
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
     await page.locator(".home-intro").waitFor();
-    report.checks.mobileHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-    report.checks.mobileViewport = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (process.env.SIMULATE_FAUCET_CAP === "1") await page.locator(".network-banner").waitFor();
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const mobileLayout = await page.evaluate(() => ({
+      width: innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      hasNoOverflow: document.documentElement.scrollWidth <= innerWidth,
+    }));
+    report.checks.mobileHasNoOverflow = mobileLayout.hasNoOverflow;
+    report.checks.mobileViewport = { width: mobileLayout.width, documentWidth: mobileLayout.documentWidth };
+    if (!report.checks.mobileHasNoOverflow) {
+      report.mobileOverflowElements = await page.evaluate(() => [...document.querySelectorAll("body *")]
+        .filter((element) => {
+          const rect = element.getBoundingClientRect();
+          return rect.right > innerWidth + 1 || rect.left < -1;
+        })
+        .slice(0, 12)
+        .map((element) => ({
+          tag: element.tagName,
+          className: typeof element.className === "string" ? element.className : "",
+          text: element.textContent?.trim().slice(0, 100),
+          left: Math.round(element.getBoundingClientRect().left),
+          right: Math.round(element.getBoundingClientRect().right),
+        })));
+    }
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
     await page.locator(".home-intro").waitFor();
-    report.checks.smallMobileHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-    report.checks.smallMobileViewport = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    if (process.env.SIMULATE_FAUCET_CAP === "1") await page.locator(".network-banner").waitFor();
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const smallMobileLayout = await page.evaluate(() => ({
+      width: innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      hasNoOverflow: document.documentElement.scrollWidth <= innerWidth,
+    }));
+    report.checks.smallMobileHasNoOverflow = smallMobileLayout.hasNoOverflow;
+    report.checks.smallMobileViewport = { width: smallMobileLayout.width, documentWidth: smallMobileLayout.documentWidth };
     if (!process.env.SKIP_SCREENSHOTS) {
       const mobile = path.join(artifacts, "deadline-mobile.png");
       await page.screenshot({ path: mobile, fullPage: true, timeout: 120_000 });
@@ -121,15 +157,15 @@ fs.mkdirSync(artifacts, { recursive: true });
 
     report.checks.zeroPageErrors = report.pageErrors.length === 0;
     report.checks.zeroUnexpectedConsoleErrors = report.consoleErrors.length === 0;
+    fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     const required = [
       "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
-      "zeroPageErrors", "zeroUnexpectedConsoleErrors",
+      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
     if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {
       throw new Error("Browser check failed: manualFundingFallback");
     }
-    fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     console.log(JSON.stringify(report, null, 2));
   } finally {
     await browser.close();

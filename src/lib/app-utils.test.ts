@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatCountdown } from "./format";
 import { marketRoute, readRoute } from "./route";
-import { formatDate } from "./view";
+import { formatDate, friendlyError } from "./view";
 
 describe("app routing and time display", () => {
   it("routes only numeric on-chain market ids", () => {
@@ -21,5 +21,12 @@ describe("app routing and time display", () => {
     const rendered = formatDate(1797019941);
     expect(rendered).toContain("Dec 11, 2026");
     expect(rendered).toContain("UTC");
+  });
+
+  it("explains a GitHub rate limit without implying an outcome was submitted", () => {
+    const message = friendlyError(new Error("GitHub issue timeline returned 403 (GitHub rate limit reached)"));
+    expect(message).toContain("rate-limiting this IP");
+    expect(message).toContain("No outcome was submitted");
+    expect(message).toContain("another network");
   });
 });

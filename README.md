@@ -1,6 +1,6 @@
 # Deadline — Will it ship?
 
-Prediction markets for software deadlines, built on Solana and PREDICT’s open-source pm-AMM. Turn a public GitHub issue into a YES/NO market, trade whether it closes on time, and resolve against the issue’s public event history.
+PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a public issue into a YES/NO market, trade whether it closes on time, and use its public event history to propose a resolution on Solana devnet.
 
 **Live app:** https://xshadowxiq.github.io/deadline-markets/  
 **Demo video:** [17-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4)  
@@ -10,9 +10,9 @@ Prediction markets for software deadlines, built on Solana and PREDICT’s open-
 
 ## Why this exists
 
-Teams make deadline forecasts every day, but those forecasts are usually vague and accountability arrives too late. Deadline makes the forecast explicit, priced, and verifiable. The target user is an engineering team planning a release, a maintainer triaging an issue, or a hackathon team asking whether a feature will really ship.
+Public bounties and cross-team dependencies have a forecast problem: contributors and downstream teams need a signal about whether promised work will land. Deadline makes that forecast explicit and priced, with a public issue receipt for the evidence check. The target user is a bounty funder, an external contributor, or a team waiting on another team’s deliverable.
 
-The wedge is deliberately narrow: **a market on any public GitHub issue, with a resolution rule stored in the market itself.**
+The wedge is deliberately narrow: **a market on a public bounty or cross-team GitHub issue, with its resolution rule stored in the market itself.** This focus reduces the most direct self-dealing incentive of betting on work you completely control, although maintainers still control issue state.
 
 ## Working product
 
@@ -55,11 +55,12 @@ React + TypeScript + Vite
   └── Solana devnet: PREDICT program + mock USDC
 ```
 
-The app is a static site. There is no backend, custody service, indexer, or private market registry.
+The app is a static site. There is no backend, custody service, indexer, or private market registry. **Deadline does not deploy a new Solana program:** its contribution is the PREDICT integration, market metadata codec, evidence-guided resolution, and product UX. PREDICT’s existing deployed program owns the AMM, outcome tokens, collateral, and settlement.
 
 ### Devnet constants
 
 - PREDICT program: `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`
+- Account-layout source pin: `sparkfun-labs/pm-amm@d5b407b6dbb83272e7dcd5b767270d5fd64786f1`; live 443-byte accounts place `name` at byte 315.
 - Mock USDC: `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
 - RPC: `https://api.devnet.solana.com`
 
@@ -73,7 +74,7 @@ npm test
 npm run dev
 ```
 
-Open the printed local URL. The app creates a devnet-only keypair in `localStorage` and asks PREDICT’s faucet for test SOL/mUSDC when balances are low. The public faucet has rate limits and a daily cap; if it is exhausted, market reading still works but new transactions need test funds.
+Open the printed local URL. The app creates a devnet-only keypair in `localStorage` and asks PREDICT’s faucet for test SOL/mUSDC when balances are low. The public faucet has rate limits and a daily cap; if it is exhausted, a visible banner explains that market reading still works and provides copy-address, official SOL faucet, PREDICT mUSDC faucet, and retry actions. New transactions require those test funds.
 
 ## Verify
 
@@ -114,9 +115,13 @@ For a deterministic YES demonstration, use an issue in a repository you control,
 
 ## Project status and limits
 
+**Incentive-design weakness:** a team trading its own issue can influence both the forecast and the outcome by choosing trivial work or timing closes and reopens. That makes prices manipulable rather than independent delivery forecasts, and financial rewards can amplify the incentive. V1 therefore focuses on public bounties and cross-team issues, where incentives are less directly self-referential, though maintainers still control issue state.
+
+**No-resolution gap:** if the creator never submits an outcome, the market remains unsettled and winning tokens cannot be claimed. V1 has no dispute or timeout fallback.
+
 - Devnet proof of concept, not audited and not intended for real funds.
 - Burner secret keys live in browser `localStorage`; do not import a mainnet wallet or reuse the key for real assets.
-- GitHub’s unauthenticated API rate limit is 60 requests/hour/IP; reading the chain does not depend on GitHub.
+- GitHub’s unauthenticated API rate limit is 60 requests/hour/IP. A 403/rate-limit during an evidence check produces a visible error, submits no outcome, and suggests retrying later or from another network; chain reading still works.
 - The public devnet RPC and PREDICT faucet can rate-limit visitors.
 - Resolution is creator-submitted, not dispute-protected or trustless.
 - No LP dashboard or historical chart yet; the shipped wedge is issue markets and their complete settlement loop.

@@ -18,6 +18,12 @@ export function friendlyError(error: unknown): string {
   if (message.includes("SlippageExceeded") || message.includes("6007")) return "Price moved beyond the 1% slippage limit. Try again.";
   if (message.includes("MarketNotExpired")) return "The market deadline has not passed yet.";
   if (message.includes("Unauthorized")) return "Only this market’s creator can submit its resolution.";
+  if (message.startsWith("GitHub ") && (message.includes("rate limit") || message.includes("429"))) {
+    return "GitHub is rate-limiting this IP. No outcome was submitted. Wait and retry, or check again from another network.";
+  }
+  if (message.startsWith("GitHub ") && message.includes("403")) {
+    return "GitHub denied the evidence request (403). No outcome was submitted. Confirm the issue is public, then retry or try another network.";
+  }
   if (message.includes("429")) return "Devnet RPC is busy. Wait a moment and retry.";
   return message.split("\n")[0].slice(0, 220);
 }

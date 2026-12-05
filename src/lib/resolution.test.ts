@@ -30,6 +30,14 @@ describe("deadline resolution", () => {
     expect(result.reason).toContain("reopened");
   });
 
+  it("counts a close exactly equal to the deadline as closed", () => {
+    const result = resolveIssueAtDeadline(issue, [
+      { event: "closed", created_at: "2026-12-08T16:00:00Z" },
+    ], deadline);
+    expect(result.outcome).toBe("yes");
+    expect(result.closedAt).toBe("2026-12-08T16:00:00Z");
+  });
+
   it("falls back to GitHub's closed_at receipt when the timeline is empty", () => {
     const result = resolveIssueAtDeadline({
       ...issue,

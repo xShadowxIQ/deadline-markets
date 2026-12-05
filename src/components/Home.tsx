@@ -46,7 +46,7 @@ export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]
         <h1>Will it <em>ship?</em></h1>
       </div>
       <div className="intro-copy">
-        <p>Turn any public GitHub issue into a market. Trade the probability of it closing on time. Settle against the public record.</p>
+        <p>Turn public bounties and cross-team GitHub issues into markets. Price whether the work closes on time, with the full event history as evidence.</p>
         <a href="#how-it-works">See how resolution works <ArrowRight size={16} /></a>
       </div>
     </section>
@@ -81,7 +81,7 @@ export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]
       <ol className="resolution-steps">
         <li><span>01</span><div><strong>Link the work</strong><p>A public issue URL becomes <code>deadline:owner/repo#issue</code> in the market account.</p></div></li>
         <li><span>02</span><div><strong>Trade the outcome</strong><p>PREDICT’s time-aware AMM provides instant YES/NO liquidity with test mUSDC.</p></div></li>
-        <li><span>03</span><div><strong>Replay the evidence</strong><p>After expiry, GitHub close/reopen events determine the winner at the exact on-chain deadline.</p></div></li>
+        <li><span>03</span><div><strong>Replay the evidence</strong><p>After expiry, GitHub close/reopen events propose the winner at the exact on-chain deadline. The creator still submits on-chain.</p></div></li>
       </ol>
     </section>
   </main>;

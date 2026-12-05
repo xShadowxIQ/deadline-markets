@@ -58,4 +58,19 @@ describe("GitHub evidence fetcher", () => {
     expect(result.resolution.reason).toContain("reopened");
     expect(timelineUrls).toHaveLength(2);
   });
+
+  it("surfaces a shared-IP rate limit during the timeline evidence check", async () => {
+    const fetcher = async (input: RequestInfo | URL) => {
+      if (String(input).endsWith("/issues/7")) {
+        return Response.json({
+          title: "Open issue", state: "open", closed_at: null,
+          html_url: "https://github.com/acme/rocket/issues/7",
+          updated_at: "2026-12-04T12:00:00Z", user: { login: "ada" },
+        });
+      }
+      return new Response(null, { status: 403, headers: { "x-ratelimit-remaining": "0" } });
+    };
+    await expect(fetchIssueResolution(ref, deadline, fetcher))
+      .rejects.toThrow("GitHub rate limit reached");
+  });
 });

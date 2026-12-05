@@ -65,7 +65,7 @@ export function CreateMarket({ client, onClose, onCreated }: {
 
   const create = async () => {
     if (!client) return setError("Your devnet wallet is still being prepared.");
-    const checked = issue && issueRef ? { ref: issueRef, issue } : await checkIssue();
+    const checked = await checkIssue();
     if (!checked) return;
     const amount = Number(liquidity);
     if (!Number.isFinite(amount) || amount < 10 || amount > 500) {

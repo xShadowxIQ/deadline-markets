@@ -8,15 +8,17 @@ const apiRoot = "https://api.github.com/repos";
 const issuePath = (ref: IssueRef) =>
   `${apiRoot}/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}/issues/${ref.number}`;
 
+function responseError(res: Response, label: string): Error {
+  const remaining = res.headers.get("x-ratelimit-remaining");
+  const suffix = (res.status === 403 || res.status === 429) && remaining === "0"
+    ? " (GitHub rate limit reached; try again shortly)"
+    : "";
+  return new Error(`${label} returned ${res.status}${suffix}`);
+}
+
 async function json<T>(response: Promise<Response>, label: string): Promise<T> {
   const res = await response;
-  if (!res.ok) {
-    const remaining = res.headers.get("x-ratelimit-remaining");
-    const suffix = res.status === 403 && remaining === "0"
-      ? " (GitHub rate limit reached; try again shortly)"
-      : "";
-    throw new Error(`${label} returned ${res.status}${suffix}`);
-  }
+  if (!res.ok) throw responseError(res, label);
   return await res.json() as T;
 }
 
@@ -32,7 +34,7 @@ async function fetchTimeline(ref: IssueRef, fetcher: Fetcher): Promise<GitHubTim
   let next: string | undefined = `${issuePath(ref)}/timeline?per_page=100&page=1`;
   for (let page = 0; page < 20 && next; page += 1) {
     const response = await fetcher(next);
-    if (!response.ok) throw new Error(`GitHub issue timeline returned ${response.status}`);
+    if (!response.ok) throw responseError(response, "GitHub issue timeline");
     const batch = await response.json() as GitHubTimelineEvent[];
     events.push(...batch);
     const link = response.headers.get("link") ?? "";
