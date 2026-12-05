@@ -7,6 +7,7 @@ const { AnchorProvider, Wallet } = require("@anchor-lang/core");
 const { PmAmmClient } = require("@pm-amm/sdk");
 
 const ROOT = path.resolve(__dirname, "..");
+const OUTPUT_FILE = process.env.TRACTION_REPORT_FILE || path.join(ROOT, "artifacts/traction.json");
 const RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
 const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
 const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
@@ -81,7 +82,7 @@ async function main() {
     marketsScanned: targets,
     thirdPartySwaps: thirdParty,
   };
-  fs.writeFileSync(path.join(ROOT, "artifacts/traction.json"), JSON.stringify(report, null, 2));
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 }
 

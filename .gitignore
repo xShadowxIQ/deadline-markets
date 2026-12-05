@@ -20,6 +20,8 @@ artifacts/video-v2-cards/
 artifacts/video-v2-*.webm
 artifacts/video-v2-*.ass
 artifacts/*-state.json
+artifacts/traction-watch-state.json
+artifacts/traction-live.json
 *.tsbuildinfo
 .hermes-tmp.*
 .DS_Store
