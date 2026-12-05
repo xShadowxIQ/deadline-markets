@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatCountdown } from "./format";
 import { marketRoute, readRoute } from "./route";
+import { formatDate } from "./view";
 
 describe("app routing and time display", () => {
   it("routes only numeric on-chain market ids", () => {
@@ -14,5 +15,11 @@ describe("app routing and time display", () => {
     expect(formatCountdown(3661)).toBe("1h 1m");
     expect(formatCountdown(61)).toBe("1m 1s");
     expect(formatCountdown(0)).toBe("Ended");
+  });
+
+  it("labels the full deadline date and year in UTC", () => {
+    const rendered = formatDate(1797019941);
+    expect(rendered).toContain("Dec 11, 2026");
+    expect(rendered).toContain("UTC");
   });
 });

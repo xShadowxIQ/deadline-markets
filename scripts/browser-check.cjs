@@ -3,12 +3,13 @@ const path = require("path");
 const { chromium } = require("playwright-core");
 
 const APP_URL = process.env.APP_URL || "https://xshadowxiq.github.io/deadline-markets/";
-const CHROME = process.env.CHROME_PATH || "/root/.hermes/tools/chromium-1208/chrome-linux64/chrome";
+const HOST_CHROME = "/root/.hermes/tools/chromium-1208/chrome-linux64/chrome";
+const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHROME : undefined);
 const artifacts = path.resolve(__dirname, "../artifacts");
 fs.mkdirSync(artifacts, { recursive: true });
 
 (async () => {
-  if (!fs.existsSync(CHROME)) throw new Error(`Chromium not found: ${CHROME}`);
+  if (CHROME && !fs.existsSync(CHROME)) throw new Error(`Chromium not found: ${CHROME}`);
   const browser = await chromium.launch({
     executablePath: CHROME,
     headless: true,
@@ -36,6 +37,20 @@ fs.mkdirSync(artifacts, { recursive: true });
         });
       });
     }
+    if (process.env.TEST_CREATE_RACE === "1") {
+      const issue = (number, title) => ({
+        title, state: "open", closed_at: null,
+        html_url: `https://github.com/xShadowxIQ/deadline-markets/issues/${number}`,
+        updated_at: "2026-12-04T12:00:00Z", user: { login: "xShadowxIQ" },
+      });
+      await page.route("https://api.github.com/repos/xShadowxIQ/deadline-markets/issues/1", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 1800));
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(issue(1, "STALE ISSUE MUST NOT APPEAR")) });
+      });
+      await page.route("https://api.github.com/repos/xShadowxIQ/deadline-markets/issues/2", (route) => route.fulfill({
+        status: 200, contentType: "application/json", body: JSON.stringify(issue(2, "Ship a dispute-protected resolution adapter")),
+      }));
+    }
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
     await page.locator(".home-intro").waitFor();
     if (process.env.SIMULATE_FAUCET_CAP === "1") await page.locator(".network-banner").waitFor();
@@ -60,7 +75,16 @@ fs.mkdirSync(artifacts, { recursive: true });
       report.checks.retryTriggersFaucet = faucetCalls > beforeRetry;
     }
     await page.locator(".create-top").click();
-    await page.locator("#issue-url").fill("https://github.com/xShadowxIQ/deadline-markets/issues/2");
+    if (process.env.TEST_CREATE_RACE === "1") {
+      await page.locator("#issue-url").fill("https://github.com/xShadowxIQ/deadline-markets/issues/1");
+      await page.getByRole("button", { name: "Check issue" }).click();
+      await page.locator("#issue-url").fill("https://github.com/xShadowxIQ/deadline-markets/issues/2");
+      await page.waitForTimeout(2400);
+      report.checks.stalePreviewRejected = (await page.locator(".issue-preview").count()) === 0;
+      if (!report.checks.stalePreviewRejected) throw new Error("Stale issue preview won the URL edit race");
+    } else {
+      await page.locator("#issue-url").fill("https://github.com/xShadowxIQ/deadline-markets/issues/2");
+    }
     await page.getByRole("button", { name: "Check issue" }).click();
     await page.locator(".issue-preview").waitFor();
     report.checks.realGithubPreview = (await page.locator(".issue-preview").innerText()).replace(/\n/g, " · ");
@@ -84,6 +108,11 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".home-intro").waitFor();
     report.checks.mobileHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     report.checks.mobileViewport = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
+    await page.locator(".home-intro").waitFor();
+    report.checks.smallMobileHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    report.checks.smallMobileViewport = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
     if (!process.env.SKIP_SCREENSHOTS) {
       const mobile = path.join(artifacts, "deadline-mobile.png");
       await page.screenshot({ path: mobile, fullPage: true, timeout: 120_000 });
@@ -93,7 +122,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     report.checks.zeroPageErrors = report.pageErrors.length === 0;
     report.checks.zeroUnexpectedConsoleErrors = report.consoleErrors.length === 0;
     const required = [
-      "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow",
+      "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
       "zeroPageErrors", "zeroUnexpectedConsoleErrors",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);

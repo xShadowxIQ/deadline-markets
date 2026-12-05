@@ -81,6 +81,7 @@ Open the printed local URL. The app creates a devnet-only keypair in `localStora
 npm test          # unit and resolution-rule tests
 npm run build     # strict TypeScript + production Vite build
 npm run test:browser # live public UI, real GitHub preview, desktop + mobile
+TEST_CREATE_RACE=1 SKIP_SCREENSHOTS=1 npm run test:local # bounded local regression harness
 npm run test:devnet  # live create → trade → resolve → claim (uses devnet faucet)
 ```
 

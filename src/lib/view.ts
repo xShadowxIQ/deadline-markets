@@ -4,7 +4,8 @@ export function shortKey(value: string): string {
 
 export function formatDate(timestamp: number): string {
   return new Intl.DateTimeFormat("en", {
-    month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+    month: "short", day: "numeric", year: "numeric",
+    hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short",
   }).format(new Date(timestamp * 1000));
 }
 

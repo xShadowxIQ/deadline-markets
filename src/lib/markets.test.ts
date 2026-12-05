@@ -4,8 +4,9 @@ const require = createRequire(import.meta.url);
 const { BN } = require("@anchor-lang/core") as typeof import("@anchor-lang/core");
 import { Keypair } from "@solana/web3.js";
 import type { MarketAccount } from "@pm-amm/sdk";
-import { describe, expect, it } from "vitest";
-import { toDeadlineMarket } from "./markets";
+import { describe, expect, it, vi } from "vitest";
+import bs58 from "bs58";
+import { fetchDeadlineMarkets, toDeadlineMarket } from "./markets";
 
 function account(name: string): MarketAccount {
   const encoded = Array(64).fill(0);
@@ -34,5 +35,15 @@ describe("on-chain Deadline market decoding", () => {
 
   it("does not claim unrelated pm-AMM markets", () => {
     expect(toDeadlineMarket(Keypair.generate().publicKey, account("BTC above $200k"), 1500)).toBeNull();
+  });
+
+  it("filters Deadline markets at the RPC instead of downloading every market", async () => {
+    const all = vi.fn().mockResolvedValue([]);
+    const client = { program: { account: { market: { all } } } };
+    await fetchDeadlineMarkets(client as never);
+    expect(all).toHaveBeenCalledWith([
+      { dataSize: 443 },
+      { memcmp: { offset: 315, bytes: bs58.encode(new TextEncoder().encode("deadline:")) } },
+    ]);
   });
 });

@@ -51,7 +51,8 @@ The market subject, deadline, reserves, outcome tokens, resolution, and payout a
 
 ## Verification evidence
 
-- 11 unit tests passing locally and in GitHub Actions.
+- 13 unit tests passing locally and in GitHub Actions.
+- Server-side RPC filtering returns only Deadline markets instead of downloading thousands of unrelated PREDICT accounts.
 - Strict TypeScript and production Vite build passing.
 - Public deployment exercised in isolated Chromium at 1440px and 390px.
 - Real GitHub issue preview verified; zero page errors or unexpected console errors.

@@ -5,6 +5,23 @@ import { parseMarketName } from "./github";
 import type { IssueRef } from "./github";
 import { marketState } from "./pm-amm-helpers";
 import type { MarketState } from "./pm-amm-helpers";
+import bs58 from "bs58";
+
+const MARKET_NAME_OFFSET = 315;
+const MARKET_NAME_PREFIX = bs58.encode(new TextEncoder().encode("deadline:"));
+
+interface MarketAccountResult {
+  publicKey: PublicKey;
+  account: MarketAccount;
+}
+
+interface MarketAccountNamespace {
+  market: {
+    all(filters: (
+      { dataSize: number } | { memcmp: { offset: number; bytes: string } }
+    )[]): Promise<MarketAccountResult[]>;
+  };
+}
 
 export interface DeadlineMarket {
   pda: PublicKey;
@@ -37,9 +54,13 @@ export function toDeadlineMarket(
 }
 
 export async function fetchDeadlineMarkets(client: PmAmmClient): Promise<DeadlineMarket[]> {
-  const accounts = await client.fetchAllMarkets(443);
+  const namespace = client.program.account as unknown as MarketAccountNamespace;
+  const accounts = await namespace.market.all([
+    { dataSize: 443 },
+    { memcmp: { offset: MARKET_NAME_OFFSET, bytes: MARKET_NAME_PREFIX } },
+  ]);
   return accounts
     .map(({ publicKey, account }) => toDeadlineMarket(publicKey, account))
     .filter((market): market is DeadlineMarket => market !== null)
-    .sort((a, b) => Number(b.account.startTs.sub(a.account.startTs)));
+    .sort((a, b) => b.startTs - a.startTs);
 }

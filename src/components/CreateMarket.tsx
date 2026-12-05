@@ -1,5 +1,5 @@
 import { ArrowRight, Check, ExternalLink, Github, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import { encodeMarketName, parseGitHubIssue } from "../lib/github";
 import type { IssueRef } from "../lib/github";
@@ -19,6 +19,11 @@ export function CreateMarket({ client, onClose, onCreated }: {
   const [issue, setIssue] = useState<GitHubIssue | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const latestRequest = useRef(0);
+
+  useEffect(() => () => {
+    latestRequest.current += 1;
+  }, []);
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => { if (event.key === "Escape" && !loading) onClose(); };
@@ -27,6 +32,7 @@ export function CreateMarket({ client, onClose, onCreated }: {
   }, [loading, onClose]);
 
   const checkIssue = async (): Promise<{ ref: IssueRef; issue: GitHubIssue } | null> => {
+    const request = ++latestRequest.current;
     setError("");
     const ref = parseGitHubIssue(url);
     if (!ref) {
@@ -42,15 +48,16 @@ export function CreateMarket({ client, onClose, onCreated }: {
     setLoading(true);
     try {
       const receipt = await fetchGitHubIssue(ref);
+      if (request !== latestRequest.current) return null;
       if (receipt.state !== "open") throw new Error("That issue is already closed. Choose an open issue so the outcome is not known.");
       setIssueRef(ref);
       setIssue(receipt);
       return { ref, issue: receipt };
     } catch (caught) {
-      setError(friendlyError(caught));
+      if (request === latestRequest.current) setError(friendlyError(caught));
       return null;
     } finally {
-      setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
   };
 
@@ -86,7 +93,14 @@ export function CreateMarket({ client, onClose, onCreated }: {
         <button className="icon-button" onClick={onClose} disabled={loading} aria-label="Close"><X /></button>
       </div>
       <label className="field-label" htmlFor="issue-url">PUBLIC GITHUB ISSUE</label>
-      <div className="url-input"><Github size={19} /><input id="issue-url" autoFocus type="url" placeholder="https://github.com/owner/repo/issues/123" value={url} onChange={(event) => { setUrl(event.target.value); setIssue(null); setIssueRef(null); }} /></div>
+      <div className="url-input"><Github size={19} /><input id="issue-url" autoFocus type="url" placeholder="https://github.com/owner/repo/issues/123" value={url} onChange={(event) => {
+        latestRequest.current += 1;
+        setUrl(event.target.value);
+        setIssue(null);
+        setIssueRef(null);
+        setError("");
+        setLoading(false);
+      }} /></div>
       <p className="field-hint">The issue must be open. Its URL becomes the market’s permanent resolution rule.</p>
 
       {issue && issueRef && <div className="issue-preview">
