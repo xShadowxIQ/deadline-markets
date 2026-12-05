@@ -2,9 +2,11 @@
 
 PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a public issue into a YES/NO market, trade whether it closes on time, and use its public event history to propose a resolution on Solana devnet.
 
-**Live app:** https://xshadowxiq.github.io/deadline-markets/  
-**Demo video:** [17-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4)  
-**Network:** Solana devnet only — test assets have no value.
+- **Live app:** https://xshadowxiq.github.io/deadline-markets/
+- **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
+- **Demo video:** [83-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4)
+- **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5; project-wallet trades are excluded in [`artifacts/traction.json`](artifacts/traction.json).
+- **Network:** Solana devnet only — test assets have no value.
 
 ![Deadline desktop app](artifacts/deadline-desktop.png)
 
@@ -74,7 +76,7 @@ npm test
 npm run dev
 ```
 
-Open the printed local URL. The app creates a devnet-only keypair in `localStorage` and asks PREDICT’s faucet for test SOL/mUSDC when balances are low. The public faucet has rate limits and a daily cap; if it is exhausted, a visible banner explains that market reading still works and provides copy-address, official SOL faucet, PREDICT mUSDC faucet, and retry actions. New transactions require those test funds.
+Open the printed local URL. The app creates a devnet-only keypair in `localStorage` and asks PREDICT’s faucet for test SOL/mUSDC when balances are low. The public faucet has rate limits and a daily cap; if it is exhausted, a visible banner explains that market reading still works and provides copy-address, official SOL faucet, PREDICT app, and retry actions. The PREDICT link was manually checked to render `/markets` with its devnet wallet selector; after connecting, PREDICT exposes `$FAUCET_mUSDC`. For Deadline’s generated burner, **Retry funding** calls the same faucet directly. New transactions require test funds.
 
 ## Verify
 
@@ -93,7 +95,13 @@ The devnet script is intentionally a real integration test, not a mock. It write
 
 ## Verified devnet proof
 
-The full lifecycle completed on December 4, 2026. See [`artifacts/devnet-e2e.json`](artifacts/devnet-e2e.json) for machine-readable evidence.
+The primary live demo is external: [`sparkfun-labs/pm-amm#12`](https://github.com/sparkfun-labs/pm-amm/issues/12), opened by `Degenapetrader`, not by this project. See [`artifacts/external-demo.json`](artifacts/external-demo.json) for its machine-readable proof.
+
+- External market: [`#202847948557821`](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
+- [Market creation transaction](https://solscan.io/tx/5KMV9nHotQvYG64VmSvrxxQmBdnDUmnPhXN91RcmZo6ZNQWabUJN3qikQjay9QNSpwUwANXKectLM9zN8PXrsif8?cluster=devnet)
+- [Creator-only sanity trade](https://solscan.io/tx/3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy?cluster=devnet)
+
+The full lifecycle completed on December 4, 2026. Its self-owned issue was **necessarily self-referential**: controlling the repository let the test close the issue at a known time and verify settlement without interfering with an external maintainer. It proves the mechanics, not the cross-team incentive model or external adoption. See [`artifacts/devnet-e2e.json`](artifacts/devnet-e2e.json) for machine-readable evidence.
 
 - Resolved market: [`#233482415536131`](https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131)
 - [Create transaction](https://solscan.io/tx/5aLYvdJgzJ8iZ557yXbzdEEkWTspxvMKHbPRfVfm5XXF1om1dqvztKEmryEURGB1pmCDPT36FSssuHJNpiuXAms1?cluster=devnet)
@@ -106,14 +114,13 @@ The claim left **0 YES tokens** in the integration wallet, confirming that settl
 
 ## Five-minute judge path
 
-1. Open the live app and wait for the temporary wallet to show a balance.
-2. Choose **New market** and paste an open public GitHub issue.
-3. Select **6 minutes**, preview the issue, and create with 50 mUSDC.
-4. Buy YES or NO. Open the confirmed transaction on Solscan.
-5. After expiry, choose **Check GitHub evidence**. The app displays YES/NO and the exact close/reopen reason.
-6. With the same browser wallet, submit the resolution and claim any winning tokens.
+1. Open the [external PREDICT issue market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821). Its subject is `sparkfun-labs/pm-amm#12`, not an issue controlled by Deadline.
+2. Wait for the temporary devnet wallet. If automatic funding is rate-limited, follow the visible copy-address, faucet, and retry banner.
+3. Buy YES or NO with 1–5 mUSDC and open the confirmed Solscan transaction.
+4. Inspect the external GitHub issue, the exact UTC deadline, and the evidence-resolution trust boundary.
+5. Optionally create a separate market on another open public issue. After expiry, the creator can check GitHub evidence and submit a resolution; winners can then claim.
 
-For a deterministic YES demonstration, use an issue in a repository you control, close it before the six-minute deadline, and leave it closed until resolution.
+The self-owned six-minute resolution demo is only a deterministic mechanics test. It is not presented as external usage or as proof that self-controlled incentives are sound.
 
 ## Project status and limits
 

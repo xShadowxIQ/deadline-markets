@@ -1,0 +1,13 @@
+{
+  "mode": "main",
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "pageErrors": [],
+  "checks": {
+    "externalIssueVisible": true,
+    "realUiTradeConfirmed": true,
+    "externalPreviewVisible": true
+  },
+  "tradeLink": "https://solscan.io/tx/5fRCYuLgiik1ZPDEkzHDsFMmVZzS7RbGqvtvqi4xkRr9G22zaoC9MN2iYqwGPckzvRqt6E7XcyJCh4Psf39unTjR?cluster=devnet",
+  "createExplorerLink": "https://solscan.io/tx/5KMV9nHotQvYG64VmSvrxxQmBdnDUmnPhXN91RcmZo6ZNQWabUJN3qikQjay9QNSpwUwANXKectLM9zN8PXrsif8?cluster=devnet",
+  "video": "/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v2-main.webm"
+}

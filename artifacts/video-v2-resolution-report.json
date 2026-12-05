@@ -1,0 +1,12 @@
+{
+  "mode": "resolution",
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "pageErrors": [],
+  "checks": {
+    "githubEvidenceProposedYes": true,
+    "resolutionConfirmed": true
+  },
+  "evidenceText": "GITHUB SAYS · YES ·  · GitHub recorded the issue closed at 2026-12-05T17:21:40Z, before the deadline. ·  · Inspect source issue · Resolve YES on Solana",
+  "resolutionLink": "https://solscan.io/tx/44rqNdQ8WJVTGtzVsPsFtNcDiKPrSh3jtT9q3N6Kbq85UDpWfATbvCU27A22sozEMqxQxYgFiErVhjxULCnECSeu?cluster=devnet",
+  "video": "/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v2-resolution.webm"
+}

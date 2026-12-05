@@ -11,11 +11,15 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 ## Links
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
-- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4
+- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4
 - Source: https://github.com/xShadowxIQ/deadline-markets
-- Open demo market: https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201
-- Resolved market: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
+- External demo market (PREDICT issue #12): https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
+- External-market proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/external-demo.json
+- Controlled self-owned demo: https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201
+- Resolved mechanics test: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
 - Verified chain proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json
+
+**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5. Four project-wallet swaps are excluded from that count; the auditable report is `artifacts/traction.json`.
 
 ## Short description
 
@@ -43,13 +47,14 @@ Deadline does **not** deploy a new Solana program or claim new AMM research. Its
 
 ## Judge path
 
-1. Open the live app; a temporary devnet wallet is created and funded automatically when the PREDICT faucet has capacity. If it is down or rate-limited, the visible funding banner provides copy-address, SOL/mUSDC faucet, and retry actions while market browsing remains available.
-2. Select **New market** and paste an open public GitHub issue.
-3. Choose **6 minutes** for a fast demo, inspect the real issue preview, and create with 50 mUSDC.
-4. Buy YES or NO and open the confirmed Solscan transaction.
-5. For a YES demo, close an issue you control before expiry.
-6. After expiry, choose **Check GitHub evidence**, inspect the verdict and reason, then resolve with the same creator wallet.
-7. Claim winning tokens. The open seven-day market on issue #2 is available for visitors who only want to trade.
+1. Open the [external demo market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821), whose subject is PREDICT’s public `sparkfun-labs/pm-amm#12` issue—not an issue controlled by Deadline.
+2. Wait for the temporary devnet wallet. If the PREDICT faucet is down or rate-limited, the visible banner provides copy-address, SOL/mUSDC faucet, and retry actions while market browsing remains available.
+3. Buy YES or NO with 1–5 mUSDC and open the confirmed Solscan transaction.
+4. Inspect the external GitHub issue, exact UTC deadline, and evidence-resolution trust boundary.
+5. Optionally create a market on another open public issue to exercise creation.
+6. After expiry, the creator can check GitHub evidence, submit the proposed result, and winners can claim.
+
+**Demo provenance:** the six-minute create → close → resolve recording necessarily uses a self-owned issue so the test can control close timing without interfering with an external maintainer. It proves mechanics only, not external adoption or sound incentives for self-controlled work.
 
 If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI reports that no outcome was submitted and suggests retrying later or from another network. It never fabricates an outcome from incomplete evidence.
 
@@ -61,7 +66,10 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - Public deployment exercised in isolated Chromium at 1440px, 390px, and 320px.
 - Real GitHub issue preview verified; zero page errors or unexpected console errors.
 - `npm run test:devnet` exercises real create → trade → GitHub close → resolve → claim and writes transaction signatures to `artifacts/devnet-e2e.json`.
-- A separate real browser trade is confirmed in `artifacts/demo-browser-check.json` and recorded in the 17-second demo video.
+- A separate external market on `sparkfun-labs/pm-amm#12` has confirmed creation and trade signatures in `artifacts/external-demo.json`.
+- The 83-second captioned walkthrough shows the external market, a real UI trade, GitHub evidence proposing YES, a successful on-chain resolution, Solscan links, why Solana, and the incentive caveat.
+- `artifacts/traction.json` counts successful third-party swap instructions only; creator swaps and failed transactions are excluded.
+- The external-issue outreach comment is public: https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7442400833
 
 ## Important limitation
 

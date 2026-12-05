@@ -47,12 +47,12 @@ export function FundingBanner({ message, address, retrying, onRetry }: {
   return <div className="network-banner funding-banner">
     <div className="funding-copy">
       <div><strong>Devnet wallet needs test funds.</strong> {message}</div>
-      <small>You can still browse markets. If the PREDICT faucet is down or rate-limited, copy this wallet address, get SOL and test mUSDC from the two faucets, then retry.</small>
+      <small>If the PREDICT faucet is down or rate-limited, you can still browse. For this burner, copy the address, get SOL, then Retry funding for mUSDC. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC.</small>
     </div>
     <div className="funding-actions">
       <button onClick={copy} disabled={!address}>{copied ? "Address copied" : "Copy wallet address"}</button>
       <a href="https://faucet.solana.com/" target="_blank" rel="noreferrer">Get devnet SOL</a>
-      <a href="https://pm-amm-devnet.vercel.app/" target="_blank" rel="noreferrer">Get test mUSDC</a>
+      <a href="https://pm-amm-devnet.vercel.app/markets" target="_blank" rel="noreferrer" title="Connect a wallet in the PREDICT devnet app, then choose $FAUCET_mUSDC">Get test mUSDC</a>
       <button onClick={() => void onRetry()} disabled={retrying || !address}>{retrying ? "Checking…" : "Retry funding"}</button>
     </div>
   </div>;

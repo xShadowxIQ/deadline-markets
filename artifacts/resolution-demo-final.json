@@ -1,0 +1,14 @@
+{
+  "issueNumber": 4,
+  "issueUrl": "https://github.com/xShadowxIQ/deadline-markets/issues/4",
+  "demoPurpose": "self-owned-mechanics-test-not-external-traction",
+  "marketId": "160259475347661",
+  "marketPda": "GhvoLvsJa5YobubV6spFBGD4vKUJz7vzZZygZUbVetZA",
+  "createSignature": "3yqDJu79C73CL7UVUc3kDeD9NUMYfKRHqsfzuC35m8JRjhoEdpRSvRmWShRi6ZQLQDqP9XuWrsRHg1cwhTMFZCaZ",
+  "wallet": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+  "endTs": 1796491895,
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/160259475347661",
+  "issueClosedAt": "2026-12-05T17:21:40Z",
+  "closedBeforeDeadline": true,
+  "resolveSignature": "44rqNdQ8WJVTGtzVsPsFtNcDiKPrSh3jtT9q3N6Kbq85UDpWfATbvCU27A22sozEMqxQxYgFiErVhjxULCnECSeu"
+}

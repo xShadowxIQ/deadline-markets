@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-05T16:37:45.952Z",
+  "network": "devnet",
+  "wallet": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+  "walletRole": "project-authority-excluded-from-traction",
+  "externalIssue": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+  "externalIssueTitle": "deposit_liquidity exceeds the 1.4M compute-unit limit for pools far from 50% (25 of 400 devnet pools)",
+  "externalIssueAuthor": "Degenapetrader",
+  "marketId": "202847948557821",
+  "marketPda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+  "endTs": 1797093464,
+  "createSignature": "5KMV9nHotQvYG64VmSvrxxQmBdnDUmnPhXN91RcmZo6ZNQWabUJN3qikQjay9QNSpwUwANXKectLM9zN8PXrsif8",
+  "creatorSanityTradeSignature": "3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy",
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821"
+}

@@ -14,6 +14,12 @@ artifacts/runner-recovery/
 artifacts/runner-demo/
 artifacts/video-frames/
 artifacts/deadline-demo-trimmed.mp4
+artifacts/video-v2-*-raw/
+artifacts/video-v2-segments/
+artifacts/video-v2-cards/
+artifacts/video-v2-*.webm
+artifacts/video-v2-*.ass
+artifacts/*-state.json
 *.tsbuildinfo
 .hermes-tmp.*
 .DS_Store
