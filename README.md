@@ -27,6 +27,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - After expiry, replay every `closed` / `reopened` transition through the exact on-chain deadline.
 - Let the market creator sign the computed outcome, then claim winning tokens for 1 mUSDC each.
 - Verify every market and transaction through Solscan links.
+- Read live pm-AMM activity per market—traders, swaps, USDC volume and swap fees—straight from on-chain swap instructions.
 
 ## Deterministic resolution rule
 

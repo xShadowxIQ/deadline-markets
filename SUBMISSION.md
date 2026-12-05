@@ -92,6 +92,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - A separate external market on `sparkfun-labs/pm-amm#12` has confirmed creation and trade signatures in `artifacts/external-demo.json`.
 - The 88-second captioned walkthrough shows the external market, a real UI trade, GitHub evidence proposing YES, a successful on-chain resolution, Solscan links, why Solana, why the pm-AMM, and the incentive caveat.
 - `artifacts/traction.json` counts successful third-party swap instructions only; creator swaps and failed transactions are excluded.
+- The market page shows live pm-AMM activity read from chain—traders, swaps, USDC volume and swap fees—using the same methodology, so the product and the repo report cannot drift apart.
 - The external-issue outreach comment is public: https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7442400833
 
 ## Important limitation
