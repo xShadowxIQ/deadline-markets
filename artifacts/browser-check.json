@@ -2,7 +2,7 @@
   "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "publicAppRendered": "Will it ship?",
-    "openMarketVisible": "xShadowxIQ/deadline-markets#2\nWill it close by Dec 11, 03:12 PM?\nMARKET #161751696497201\n49%\nYES\nYES 49%\nNO 51%\nTIME LEFT\n6d 19h",
+    "openMarketVisible": "xShadowxIQ/deadline-markets#2\nWill it close by Dec 11, 2026, 08:12 PM UTC?\nMARKET #161751696497201\n49%\nYES\nYES 49%\nNO 51%\nTIME LEFT\n6d 10h",
     "resolvedYesMarketVisible": true,
     "desktopHasNoOverflow": true,
     "realGithubPreview": "xShadowxIQ/deadline-markets#2 · Ship a dispute-protected resolution adapter · OPEN · @xShadowxIQ",
@@ -12,10 +12,19 @@
       "width": 390,
       "documentWidth": 390
     },
+    "smallMobileHasNoOverflow": true,
+    "smallMobileViewport": {
+      "width": 320,
+      "documentWidth": 320
+    },
     "zeroPageErrors": true,
     "zeroUnexpectedConsoleErrors": true
   },
   "pageErrors": [],
   "consoleErrors": [],
-  "screenshots": []
+  "screenshots": [
+    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-desktop.png",
+    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-create-modal.png",
+    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-mobile.png"
+  ]
 }
