@@ -2,7 +2,7 @@
   "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "publicAppRendered": "Will it ship?",
-    "openMarketVisible": "sparkfun-labs/pm-amm#12\nWill it close by Dec 12, 2026, 04:37 PM UTC?\nMARKET #202847948557821\n50%\nYES\nYES 50%\nNO 50%\nTIME LEFT\n6d 18h",
+    "openMarketVisible": "sparkfun-labs/pm-amm#12\nWill it close by Dec 12, 2026, 04:37 PM UTC?\nMARKET #202847948557821\n50%\nYES\nYES 50%\nNO 50%\nTIME LEFT\n6d 17h",
     "resolvedYesMarketVisible": true,
     "desktopHasNoOverflow": true,
     "judgePathLink": true,
@@ -12,6 +12,7 @@
     "trustBoundaryCopy": true,
     "noResolutionGapCopy": true,
     "activityStrip": true,
+    "shareControls": true,
     "mobileHasNoOverflow": true,
     "mobileViewport": {
       "width": 390,
