@@ -28,6 +28,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Let the market creator sign the computed outcome, then claim winning tokens for 1 mUSDC each.
 - Verify every market and transaction through Solscan links.
 - Read live pm-AMM activity per market—traders, swaps, USDC volume and swap fees—straight from on-chain swap instructions.
+- Share any market in one click to X or Telegram, or copy its link—built so visitors can pull other traders in.
 
 ## Deterministic resolution rule
 

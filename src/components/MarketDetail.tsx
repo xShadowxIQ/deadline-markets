@@ -9,6 +9,7 @@ import { formatDate, friendlyError, shortKey } from "../lib/view";
 import { fetchMarketActivity } from "../lib/activity";
 import type { MarketActivity } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
+import { ShareButtons } from "./ShareButtons";
 import { ResolutionPanel } from "./ResolutionPanel";
 import type { useBurnerWallet } from "../hooks/useBurnerWallet";
 
@@ -57,6 +58,10 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
         <a className="detail-repo" href={issueUrl} target="_blank" rel="noreferrer"><Github size={17} />{market.issue.owner}/{market.issue.repo}#{market.issue.number}<ArrowUpRight size={15} /></a>
         <h1>{issue?.title ?? "Will this issue close on time?"}</h1>
         <p className="detail-question">Will <strong>{market.issue.owner}/{market.issue.repo}#{market.issue.number}</strong> be closed at {formatDate(market.endTs)}?</p>
+        <ShareButtons
+          marketUrl={`https://xshadowxiq.github.io/deadline-markets/#/market/${market.id}`}
+          text={`Will ${market.issue.owner}/${market.issue.repo}#${market.issue.number} close by ${formatDate(market.endTs)}? Trading on PREDICT's pm-AMM — Solana devnet, test funds only.`}
+        />
 
         <section className="probability-hero">
           {market.state.resolved ? <div className={`hero-result ${market.state.winner}`}>
