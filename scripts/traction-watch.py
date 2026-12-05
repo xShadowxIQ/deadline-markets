@@ -1,14 +1,38 @@
 #!/usr/bin/env python3
-"""Emit a message only when Deadline's measured third-party traction changes."""
+"""Deadline traction + outreach monitor.
+
+Emits output only when:
+  1. measured third-party traction changes, or
+  2. someone other than the project owner replies on the external PREDICT issue.
+Empty stdout means "nothing changed" and the cron job sends nothing.
+"""
 import json
 import os
 import pathlib
 import subprocess
 import sys
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPORT = ROOT / "artifacts" / "traction-live.json"
 STATE = ROOT / "artifacts" / "traction-watch-state.json"
+ISSUE_COMMENTS_URL = "https://api.github.com/repos/sparkfun-labs/pm-amm/issues/12/comments"
+PROJECT_LOGIN = "xshadowxiq"
+
+
+def fetch_replies():
+    request = urllib.request.Request(
+        ISSUE_COMMENTS_URL,
+        headers={"User-Agent": "deadline-traction-watch", "Accept": "application/vnd.github+json"},
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        comments = json.load(response)
+    return [
+        {"author": comment["user"]["login"], "url": comment["html_url"], "createdAt": comment["created_at"]}
+        for comment in comments
+        if comment["user"]["login"].lower() != PROJECT_LOGIN
+    ]
+
 
 try:
     subprocess.run(
@@ -26,9 +50,11 @@ try:
         "uniqueThirdPartyWallets": int(report["uniqueThirdPartyWallets"]),
         "thirdPartySwapCount": int(report["thirdPartySwapCount"]),
         "projectWalletSwapCount": int(report["projectWalletSwapCount"]),
+        "thirdPartyVolumeUsdc": report.get("pmAmmMetrics", {}).get("thirdPartyVolumeUsdc", 0),
     }
+    replies = fetch_replies()
 except Exception as error:
-    print(f"Deadline traction monitor failed: {error}", file=sys.stderr)
+    print(f"Deadline monitor failed: {error}", file=sys.stderr)
     raise SystemExit(1)
 
 previous = None
@@ -38,15 +64,29 @@ if STATE.exists():
     except Exception:
         previous = None
 
-STATE.write_text(json.dumps(current, sort_keys=True))
-if current == previous:
-    raise SystemExit(0)
-
-wallets = current["uniqueThirdPartyWallets"]
-swaps = current["thirdPartySwapCount"]
-print(
-    "Deadline traction changed on-chain: "
-    f"{wallets} third-party wallet(s), {swaps} third-party swap(s). "
-    f"Project-wallet swaps excluded: {current['projectWalletSwapCount']}. "
-    "External market: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821"
+traction_changed = previous is not None and any(
+    key in previous and previous[key] != value for key, value in current.items()
 )
+first_run = previous is None
+previous_replies = (previous or {}).get("githubReplies", [])
+previous_urls = {item.get("url") for item in previous_replies}
+new_replies = [reply for reply in replies if reply["url"] not in previous_urls]
+
+STATE.write_text(json.dumps({**current, "githubReplies": replies}, sort_keys=True))
+
+if first_run:
+    raise SystemExit(0)
+if traction_changed:
+    print(
+        "Deadline traction changed on-chain: "
+        f"{current['uniqueThirdPartyWallets']} third-party wallet(s), "
+        f"{current['thirdPartySwapCount']} third-party swap(s), "
+        f"{current['thirdPartyVolumeUsdc']} mUSDC third-party pm-AMM volume. "
+        f"Project-wallet swaps excluded: {current['projectWalletSwapCount']}. "
+        "External market: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821"
+    )
+for reply in new_replies:
+    print(
+        f"New reply on PREDICT issue #12 from @{reply['author']} — "
+        f"reply here: {reply['url']}"
+    )
