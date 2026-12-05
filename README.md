@@ -87,6 +87,8 @@ TEST_CREATE_RACE=1 SKIP_SCREENSHOTS=1 npm run test:local # bounded local regress
 npm run test:devnet  # live create → trade → resolve → claim (uses devnet faucet)
 ```
 
+The latest public UI reports are in `artifacts/browser-check.json`, `artifacts/browser-faucet-check.json`, and `artifacts/browser-race-check.json`. They cover the trust disclosures, exact mobile widths, faucet-cap recovery, and stale-preview race.
+
 The devnet script is intentionally a real integration test, not a mock. It writes its generated keypair to the gitignored `scripts/.devnet-wallet.json` so an interrupted run can resume without losing the market authority.
 
 ## Verified devnet proof

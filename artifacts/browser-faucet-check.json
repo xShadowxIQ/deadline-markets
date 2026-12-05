@@ -1,0 +1,36 @@
+{
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "checks": {
+    "publicAppRendered": "Will it ship?",
+    "openMarketVisible": "xShadowxIQ/deadline-markets#2\nWill it close by Dec 11, 2026, 08:12 PM UTC?\nMARKET #161751696497201\n49%\nYES\nYES 49%\nNO 51%\nTIME LEFT\n6d 6h",
+    "resolvedYesMarketVisible": true,
+    "desktopHasNoOverflow": true,
+    "retryTriggersFaucet": true,
+    "realGithubPreview": "xShadowxIQ/deadline-markets#2 · Ship a dispute-protected resolution adapter · OPEN · @xShadowxIQ",
+    "createActionPresent": true,
+    "manualFundingFallback": {
+      "copyAddress": true,
+      "officialFaucet": true,
+      "predictFaucet": true,
+      "judgeGuidance": true,
+      "retry": true
+    },
+    "trustBoundaryCopy": true,
+    "noResolutionGapCopy": true,
+    "mobileHasNoOverflow": true,
+    "mobileViewport": {
+      "width": 390,
+      "documentWidth": 390
+    },
+    "smallMobileHasNoOverflow": true,
+    "smallMobileViewport": {
+      "width": 320,
+      "documentWidth": 320
+    },
+    "zeroPageErrors": true,
+    "zeroUnexpectedConsoleErrors": true
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshots": []
+}
