@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:09:56.582Z",
+  "generatedAt": "2026-12-05T19:04:29.170Z",
   "network": "devnet",
   "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded.",
   "excludedWallets": [
