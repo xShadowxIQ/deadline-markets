@@ -19,7 +19,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 - Resolved mechanics test: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
 - Verified chain proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json
 
-**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5. Four project-wallet swaps are excluded from that count; the auditable report is `artifacts/traction.json`.
+**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 4.95 mUSDC pm-AMM volume and 0.099 mUSDC in swap fees. The auditable report is `artifacts/traction.json`.
 
 ## Short description
 
@@ -34,6 +34,27 @@ PREDICT’s MIT-licensed SDK, burner-wallet example, and exact-quote helper are 
 ## Why PREDICT
 
 PREDICT supplies the financial primitive: instant two-sided liquidity, time-decaying AMM reserves, outcome tokens, collateralized settlement, and claims. Deadline adds the user and evidence layer instead of rebuilding an AMM. This submission targets both the main track and the **Best use of the pm-AMM by PREDICT** bounty.
+
+## Why the pm-AMM (PREDICT bounty criteria)
+
+PREDICT’s pm-AMM prices binary outcome tokens with **uniform loss-versus-rebalancing**: an LP’s expected loss to arbitrage stays a constant fraction of pool value at any price. The dynamic schedule `Lₜ = L₀√(T−t)` withdraws liquidity as expiry nears, so expected pool value decays linearly instead of collapsing, and the withdrawn liquidity is released to LPs continuously.
+
+- **vs. order books:** each market is one GitHub issue; an order book needs someone to quote the other side, while the pm-AMM fills both sides instantly from pooled liquidity.
+- **vs. constant-product AMMs:** Uniswap-style curves are a poor fit for tokens that pay $1 or $0—LPs bleed value unevenly and nearly always lose everything at expiry.
+- **vs. LMSR:** Hanson-style scoring rules price a state from a scalar pool; they do not give binary outcome tokens continuous two-sided LP liquidity that earns a fee while the market runs.
+- **vs. parimutuel:** parimutuel needs stakes pooled and odds equalized at settlement; pm-AMM markets trade continuously, settle 1 winning token = 1 USDC, and check vault solvency on every swap.
+
+Depth of integration: `createMarket` (binary, custom deadline, seeded liquidity) · exact time-aware quote from the SDK math · `swap` with a 1% slippage bound · `resolve` · `claim`—PREDICT’s 34 instructions and 266 tests, same program ID on devnet and mainnet.
+
+Model caveat, stated plainly: the pm-AMM paper notes it is optimal for random-walk-like scores and less so for one-off surprises. We use it for its liquidity and LVR properties on binary markets with deterministic, verifiable resolution—not because a deadline close is a perfect random walk. Sources: [pm-AMM docs](https://predict-pm-amm.dev/) and the [Paradigm paper](https://www.paradigm.xyz/writing/pm-amm).
+
+## Why now
+
+Cross-team software work is now recorded in public GitHub issues, and AI-assisted delivery makes “will this actually land?” economically real for bounty funders, dependent teams, and contributors. What was missing was a primitive that can price *niche* questions—each one a single issue—without waiting for a counterparty to quote the other side. Pooled, time-decaying liquidity with continuous LP yield and 1:1 collateralized settlement is that primitive.
+
+## Standalone potential
+
+PREDICT’s own roadmap lists **resolution adapters, dispute windows, and a permissionless fallback** as the layer the engine still lacks. Deadline is that layer for one concrete domain, and the same shape generalizes to bounty platforms, dependency and release risk, grant milestones, and any team tracking commitments in GitHub. Next: bonded optimistic proposals · dispute window with a permissionless fallback resolver · a GitHub App that pushes close/reopen events instead of polling REST · multi-outcome markets (“which of these five issues closes first?”) · a public LP and fee dashboard. PREDICT’s 2% USDC-leg swap fee—half to the protocol, half to the market creator—lets a real product fund its own resolution infrastructure.
 
 ## Real user and problem
 

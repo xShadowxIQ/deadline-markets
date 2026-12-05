@@ -51,6 +51,25 @@ export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]
       </div>
     </section>
 
+    <section className="judge-strip">
+      <div className="judge-strip-lead">
+        <span className="eyebrow">JUDGE PATH · 60 SECONDS</span>
+        <h2>Trade a real external issue in two clicks.</h2>
+        <p>Market #202847948557821 is built on PREDICT’s public issue #12—an issue we don’t control. Buy YES or NO with devnet mUSDC, then open the confirmed Solscan receipt.</p>
+        <p className="judge-solana"><strong>Why Solana:</strong> public market state, instant pooled liquidity with no private registry, and cheap settlement—1 winning token redeems for 1 USDC on-chain.</p>
+      </div>
+      <ol className="judge-steps">
+        <li><span>1</span><a href="#/market/202847948557821">Open the external demo market</a></li>
+        <li><span>2</span><p>Buy YES or NO with 1–5 mUSDC through PREDICT’s pm-AMM</p></li>
+        <li><span>3</span><p>Open the Solscan transaction and the GitHub issue it prices</p></li>
+      </ol>
+      <div className="judge-links">
+        <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4">Watch the 83s demo</a>
+        <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
+        <a href="#why-pmamm">Why the pm-AMM</a>
+      </div>
+    </section>
+
     <section className="market-board">
       <div className="board-toolbar">
         <div className="filter-tabs" role="tablist" aria-label="Market filter">
@@ -83,6 +102,22 @@ export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]
         <li><span>02</span><div><strong>Trade the outcome</strong><p>PREDICT’s time-aware AMM provides instant YES/NO liquidity with test mUSDC.</p></div></li>
         <li><span>03</span><div><strong>Replay the evidence</strong><p>After expiry, GitHub close/reopen events propose the winner at the exact on-chain deadline. The creator still submits on-chain.</p></div></li>
       </ol>
+    </section>
+
+    <section className="pmamm-section" id="why-pmamm">
+      <div className="resolution-lead">
+        <span className="eyebrow">WHY THE pm-AMM · A CORE PART OF THE PRODUCT</span>
+        <h2>Outcome tokens need an AMM<br />built for outcome tokens.</h2>
+        <p>PREDICT’s pm-AMM prices binary outcome tokens with uniform loss-versus-rebalancing: an LP’s expected loss to arbitrage stays a constant fraction of pool value at any price. The dynamic schedule <code>Lₜ = L₀√(T−t)</code> withdraws liquidity as expiry nears, so expected pool value decays linearly instead of collapsing—and the withdrawn liquidity is released to LPs continuously.</p>
+      </div>
+      <div className="pmamm-grid">
+        <div><strong>vs. order books</strong><p>Each market is one GitHub issue. An order book needs someone to quote the other side; the pm-AMM fills both sides instantly from pooled liquidity, so niche markets are tradable on day one.</p></div>
+        <div><strong>vs. constant-product AMMs</strong><p>Uniswap-style curves are a poor fit for tokens that pay $1 or $0: LPs bleed value unevenly and are nearly guaranteed to lose everything at expiry.</p></div>
+        <div><strong>vs. LMSR</strong><p>Hanson-style scoring rules price a state from a scalar pool; they don’t give binary outcome tokens continuous two-sided LP liquidity that earns a fee while the market runs.</p></div>
+        <div><strong>vs. parimutuel</strong><p>Parimutuel needs stakes pooled and odds equalized at settlement; pm-AMM markets trade continuously, settle 1 winning token = 1 USDC, and check vault solvency on every swap.</p></div>
+      </div>
+      <p className="pmamm-foot">What we use from PREDICT: <code>createMarket</code> · exact time-aware quote · swap with a 1% slippage bound · <code>resolve</code> · <code>claim</code> — 34 instructions, 266 tests, same program ID on devnet and mainnet. <a href="https://predict-pm-amm.dev/" target="_blank" rel="noreferrer">Read the pm-AMM docs</a>.</p>
+      <p className="pmamm-caveat">Model caveat, stated plainly: the pm-AMM paper notes it is optimal for random-walk-like scores and less so for one-off surprises. We use it for its liquidity and LVR properties on binary markets with deterministic, verifiable resolution—not because a deadline close is a perfect random walk.</p>
     </section>
   </main>;
 }

@@ -5,7 +5,7 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 - **Live app:** https://xshadowxiq.github.io/deadline-markets/
 - **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
 - **Demo video:** [83-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4)
-- **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5; project-wallet trades are excluded in [`artifacts/traction.json`](artifacts/traction.json).
+- **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 4.95 mUSDC pm-AMM volume and 0.099 mUSDC in swap fees. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
 - **Network:** Solana devnet only — test assets have no value.
 
 ![Deadline desktop app](artifacts/deadline-desktop.png)
@@ -45,6 +45,31 @@ This is **evidence-guided, not trustless**. PREDICT’s market authority can alw
 - Low transaction fees make small team markets practical.
 - PREDICT’s dynamic pm-AMM supplies instant two-sided liquidity without waiting for a matching order.
 - The 64-byte market name is enough to encode the issue identity, so no private database is needed to discover or interpret Deadline markets.
+
+## Why the pm-AMM (not a side feature)
+
+PREDICT’s pm-AMM is the engine under every market, quote, swap, and settlement in this app. It is built for outcome tokens—claims that pay $1 or $0—and it prices them with **uniform loss-versus-rebalancing**: an LP’s expected loss to arbitrage stays a constant fraction of pool value at any price. The dynamic schedule `Lₜ = L₀√(T−t)` withdraws liquidity as expiry approaches, so expected pool value decays linearly instead of collapsing, and the withdrawn liquidity is released to LPs continuously.
+
+Why that matters for GitHub-issue markets, and how it compares to the alternatives the brief asks about:
+
+- **vs. order books:** every market here is a single GitHub issue. An order book needs someone to quote the other side; the pm-AMM fills both sides instantly from pooled liquidity, so niche markets are tradable on day one instead of waiting for a maker.
+- **vs. constant-product AMMs (Uniswap-style):** those curves are a poor fit for tokens that pay $1 or $0—LPs bleed value unevenly and are nearly guaranteed to lose everything at expiry.
+- **vs. LMSR (Hanson-style scoring rules):** LMSR prices a state from a scalar pool; it does not give binary outcome tokens continuous two-sided LP liquidity that earns a fee while the market runs.
+- **vs. parimutuel:** parimutuel needs stakes pooled and odds equalized at settlement; pm-AMM markets trade continuously, settle 1 winning token = 1 USDC, and check vault solvency on every swap.
+
+What we actually use: `createMarket` (binary, custom deadline, seeded liquidity) · exact time-aware quote from the SDK math · `swap` with a 1% slippage bound · `resolve` · `claim`. That is 34 instructions and 266 tests from PREDICT, on the same program ID for devnet and mainnet.
+
+**Model caveat, stated plainly:** the pm-AMM paper notes it is optimal for random-walk-like scores and less so for one-off surprises. We use it for its liquidity and LVR properties on binary markets with deterministic, verifiable resolution—not because a deadline close is a perfect random walk. Sources: [pm-AMM docs](https://predict-pm-amm.dev/) and the [Paradigm paper](https://www.paradigm.xyz/writing/pm-amm).
+
+## Why now
+
+Cross-team software work is now recorded in public GitHub issues, and AI-assisted delivery makes “will this actually land?” a question with real economic stakes: bounty funders, dependent teams, and contributors all price delivery risk differently. What was missing is a market primitive that can price *niche* questions—each one a single issue—without a counterparty waiting to quote the other side. The pm-AMM finally provides that: pooled, time-decaying liquidity with continuous LP yield and 1:1 collateralized settlement.
+
+## Standalone potential
+
+PREDICT’s own roadmap lists **resolution adapters, dispute windows, and a permissionless fallback** as the layer the engine still lacks. Deadline is that layer for one concrete domain, and the same shape generalizes: bounty platforms, dependency and release risk, grant milestones, and any team that already tracks commitments in GitHub.
+
+Next milestones, in order: bonded optimistic proposals · dispute window with a permissionless fallback resolver · a GitHub App that pushes close/reopen events instead of polling the REST API · multi-outcome markets for “which of these five issues closes first?” · a public LP and fee dashboard. The fee split (2% on the USDC leg, half to the protocol and half to the market creator) means a real product can pay for its own resolution infrastructure.
 
 ## Architecture
 
@@ -121,6 +146,15 @@ The claim left **0 YES tokens** in the integration wallet, confirming that settl
 5. Optionally create a separate market on another open public issue. After expiry, the creator can check GitHub evidence and submit a resolution; winners can then claim.
 
 The self-owned six-minute resolution demo is only a deterministic mechanics test. It is not presented as external usage or as proof that self-controlled incentives are sound.
+
+## PREDICT bounty criteria — where to look
+
+- **Traction (biggest weight):** [`artifacts/traction.json`](artifacts/traction.json) measures third-party wallets, swaps, pm-AMM volume, and swap fees from chain state. Current honest numbers: 0 third-party wallets, 0 swaps, 0 volume, 0 fees; the project wallet’s 4.95 mUSDC volume and 0.099 mUSDC in fees are excluded and labelled as such.
+- **Why the pm-AMM:** [Why the pm-AMM](#why-the-pm-amm-not-a-side-feature) above, and the same comparison is in-app at `#why-pmamm`.
+- **Narrative:** [Why now](#why-now) plus the real-user section above.
+- **Depth of pm-AMM integration:** every market, quote, swap, resolution, and claim goes through PREDICT’s SDK and program; the market rule itself lives in the on-chain market name.
+- **Product today:** the five-minute judge path, the 83-second walkthrough, and `npm run test:devnet` (real create → trade → resolve → claim).
+- **Standalone potential:** [Standalone potential](#standalone-potential) above.
 
 ## Project status and limits
 

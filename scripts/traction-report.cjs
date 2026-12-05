@@ -20,6 +20,22 @@ const targets = [
 const excluded = new Set([external.wallet, lifecycle.wallet, ...(process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)]);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function usdcLegRawDelta(tx, owner) {
+  const mint = USDC_MINT.toBase58();
+  const pre = new Map();
+  for (const balance of tx.meta?.preTokenBalances ?? []) {
+    if (balance.mint === mint && balance.owner === owner) pre.set(balance.accountIndex, Number(balance.uiTokenAmount.amount));
+  }
+  let delta = 0;
+  for (const balance of tx.meta?.postTokenBalances ?? []) {
+    if (balance.mint !== mint || balance.owner !== owner) continue;
+    const before = pre.get(balance.accountIndex);
+    if (before === undefined) continue;
+    delta += Number(balance.uiTokenAmount.amount) - before;
+  }
+  return delta;
+}
+
 async function main() {
   const connection = new Connection(RPC, "confirmed");
   const wallet = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(path.join(__dirname, ".devnet-wallet.json"), "utf8"))));
@@ -52,12 +68,13 @@ async function main() {
       if (!tx || tx.meta?.err) continue;
       const feePayer = tx.transaction.message.accountKeys[0]?.pubkey?.toBase58();
       if (!feePayer) continue;
+      const txSwaps = [];
       for (const ix of tx.transaction.message.instructions) {
         if (!ix.programId?.equals(PROGRAM_ID) || !ix.data) continue;
         let decoded;
         try { decoded = client.program.coder.instruction.decode(ix.data, "base58"); } catch { continue; }
         if (decoded?.name !== "swap") continue;
-        swaps.push({
+        txSwaps.push({
           marketId: target.marketId,
           issue: target.issue,
           signature: item.signature,
@@ -68,17 +85,39 @@ async function main() {
           explorer: `https://solscan.io/tx/${item.signature}?cluster=devnet`,
         });
       }
+      if (txSwaps.length > 0) {
+        // PREDICT charges 2% on the USDC leg, split 50/50 protocol/creator.
+        const rawDelta = Math.abs(usdcLegRawDelta(tx, feePayer));
+        const perSwapRaw = rawDelta / txSwaps.length;
+        for (const swap of txSwaps) {
+          swap.usdcLegAmount = Number((perSwapRaw / 1_000_000).toFixed(6));
+          swap.swapFeeUsdc = Number((perSwapRaw * 0.02 / 1_000_000).toFixed(6));
+          swap.protocolFeeUsdc = Number((perSwapRaw * 0.01 / 1_000_000).toFixed(6));
+          swap.creatorFeeUsdc = Number((perSwapRaw * 0.01 / 1_000_000).toFixed(6));
+          swaps.push(swap);
+        }
+      }
     }
   }
 
   const thirdParty = swaps.filter((swap) => !swap.projectWallet);
+  const project = swaps.filter((swap) => swap.projectWallet);
+  const sum = (rows, key) => Number(rows.reduce((total, row) => total + (row[key] || 0), 0).toFixed(6));
   const report = {
     generatedAt: new Date().toISOString(), network: "devnet",
-    methodology: "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded.",
+    methodology: "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
     excludedWallets: [...excluded],
     thirdPartySwapCount: thirdParty.length,
     uniqueThirdPartyWallets: new Set(thirdParty.map((swap) => swap.wallet)).size,
-    projectWalletSwapCount: swaps.filter((swap) => swap.projectWallet).length,
+    projectWalletSwapCount: project.length,
+    pmAmmMetrics: {
+      thirdPartyVolumeUsdc: sum(thirdParty, "usdcLegAmount"),
+      thirdPartySwapFeesUsdc: sum(thirdParty, "swapFeeUsdc"),
+      thirdPartyProtocolFeesUsdc: sum(thirdParty, "protocolFeeUsdc"),
+      thirdPartyCreatorFeesUsdc: sum(thirdParty, "creatorFeeUsdc"),
+      projectVolumeUsdc: sum(project, "usdcLegAmount"),
+      projectSwapFeesUsdc: sum(project, "swapFeeUsdc"),
+    },
     marketsScanned: targets,
     thirdPartySwaps: thirdParty,
   };

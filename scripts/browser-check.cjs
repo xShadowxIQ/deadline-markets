@@ -62,6 +62,8 @@ fs.mkdirSync(artifacts, { recursive: true });
     report.checks.resolvedYesMarketVisible = true;
     await page.getByRole("tab", { name: /^Open/ }).click();
     report.checks.desktopHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    report.checks.judgePathLink = await page.getByRole("link", { name: /external demo market/i }).isVisible();
+    report.checks.pmAmmSection = await page.locator("#why-pmamm").isVisible();
     if (!process.env.SKIP_SCREENSHOTS) {
       const desktop = path.join(artifacts, "deadline-desktop.png");
       await page.screenshot({ path: desktop, fullPage: true, timeout: 120_000 });
@@ -162,7 +164,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     const required = [
       "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
-      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy",
+      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
     if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {
