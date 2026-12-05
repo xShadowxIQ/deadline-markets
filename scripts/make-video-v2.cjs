@@ -40,7 +40,7 @@ const cards = [
   },
   {
     file: "03b-pmamm.png", duration: 8,
-    html: cardHtml({ kicker: "Why the pm-AMM — not a side feature", title: "Outcome tokens need an AMM<br/>built for outcome tokens.", body: "<div class='stats'><div class='stat'><b>Uniform</b><span>loss-vs-rebalancing</span></div><div class='stat'><b>Lₜ = L₀√(T−t)</b><span>time-decaying liquidity</span></div><div class='stat'><b>1:1</b><span>winning token = 1 USDC</span></div></div>", detail: "vs. order books, constant-product curves, LMSR and parimutuel: the pm-AMM fills both sides instantly from pooled liquidity, keeps LP loss uniform across prices, pays LPs continuously, and checks vault solvency on every swap.", code: "PREDICT · createMarket → exact quote → swap → resolve → claim — 34 instructions, 266 tests", footer: "Caveat stated up front: the paper notes the model is less suited to one-off surprises. We use it for liquidity + LVR on binary markets with deterministic resolution." }),
+    html: cardHtml({ kicker: "Why the pm-AMM — not a side feature", title: "Outcome tokens need an AMM<br/>built for outcome tokens.", body: "<div class='stats'><div class='stat'><b>Uniform</b><span>loss-vs-rebalancing</span></div><div class='stat'><b>Lₜ = L₀√(T−t)</b><span>time-decaying liquidity</span></div><div class='stat'><b>1:1</b><span>winning token = 1 USDC</span></div></div>", detail: "vs. order books, constant-product curves, LMSR and parimutuel: the pm-AMM fills both sides instantly from pooled liquidity, keeps LP loss uniform across prices, pays LPs continuously via dC_t, and checks vault solvency on every swap.", code: "PREDICT · createMarket → quote → swap → provide liquidity → resolve → claim — 34 instructions, 266 tests", footer: "Caveat stated up front: the paper notes the model is less suited to one-off surprises. We use it for liquidity + LVR on binary markets with deterministic resolution." }),
   },
   {
     file: "04-external.png", duration: 7,
@@ -48,7 +48,7 @@ const cards = [
   },
   {
     file: "07-proof.png", duration: 6,
-    html: cardHtml({ kicker: "On-chain proof", title: "Create → trade → resolve", body: "<div>Market creation: <b>5KMV9nH…if8</b></div><div style='margin-top:18px'>GitHub evidence resolution: <b>44rqNdQ8…Seu</b></div>", detail: "Both transactions open on Solscan with the devnet cluster selected. The video shows the live Solscan links inside the product.", code: "github.com/xShadowxIQ/deadline-markets → artifacts/external-demo.json", footer: "Real devnet signatures, not mocks." }),
+    html: cardHtml({ kicker: "On-chain proof", title: "Create → trade → provide liquidity → resolve", body: "<div>Market creation: <b>5KMV9nH…if8</b></div><div style='margin-top:14px'>Liquidity deposit: <b>3wKvfnqn…d2</b></div><div style='margin-top:14px'>GitHub evidence resolution: <b>44rqNdQ8…Seu</b></div>", detail: "Every transaction opens on Solscan with the devnet cluster selected. The video shows the live Solscan links inside the product.", code: "github.com/xShadowxIQ/deadline-markets → artifacts/external-demo.json · artifacts/lp-proof.json", footer: "Real devnet signatures, not mocks." }),
   },
   {
     file: "08-caveat.png", duration: 7,

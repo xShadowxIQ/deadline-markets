@@ -94,6 +94,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - `artifacts/traction.json` counts successful third-party swap instructions only; creator swaps and failed transactions are excluded.
 - The market page shows live pm-AMM activity read from chain—traders, swaps, USDC volume and swap fees—using the same methodology, so the product and the repo report cannot drift apart.
 - Every market page has one-click share links (X intent, Telegram, copy link) so visitors can bring other traders in without needing an account on our side.
+- The LP panel uses PREDICT's `depositLiquidity`, `withdrawLiquidity`, permissionless `accrue` (dC_t release) and `claimLpResiduals`. A live 10 mUSDC deposit credited +10.197 LP shares with a baseline → mutation → read-back diff in `artifacts/lp-proof.json`; the app's pre-deposit quote (~10.19 shares) matched the chain.
 - The external-issue outreach comment is public: https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7442400833
 
 ## Important limitation

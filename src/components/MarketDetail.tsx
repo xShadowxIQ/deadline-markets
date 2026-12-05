@@ -9,6 +9,7 @@ import { formatDate, friendlyError, shortKey } from "../lib/view";
 import { fetchMarketActivity } from "../lib/activity";
 import type { MarketActivity } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
+import { LpPanel } from "./LpPanel";
 import { ShareButtons } from "./ShareButtons";
 import { ResolutionPanel } from "./ResolutionPanel";
 import type { useBurnerWallet } from "../hooks/useBurnerWallet";
@@ -82,6 +83,8 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
           </div> : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
           <p className="activity-note">PREDICT charges 2% on the USDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
         </section>
+
+        <LpPanel market={market} wallet={wallet} onChanged={onChanged} notify={notify} />
 
         <section className="issue-receipt">
           <div className="section-label"><Github size={16} /> GITHUB EVIDENCE</div>

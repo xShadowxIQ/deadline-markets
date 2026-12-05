@@ -29,6 +29,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Verify every market and transaction through Solscan links.
 - Read live pm-AMM activity per market—traders, swaps, USDC volume and swap fees—straight from on-chain swap instructions.
 - Share any market in one click to X or Telegram, or copy its link—built so visitors can pull other traders in.
+- Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
 
 ## Deterministic resolution rule
 

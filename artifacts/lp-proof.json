@@ -1,0 +1,51 @@
+{
+  "hypothesis": "A user can add pm-AMM liquidity to a live Deadline market and the LP position is credited on-chain",
+  "proof_label": "PROVEN",
+  "proof_basis": "executed-live",
+  "actor": "project devnet wallet (our own market, devnet only)",
+  "owner": "project devnet wallet",
+  "object_id": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+  "canary": "HERMES-CANARY-202847948557821",
+  "actor_mutations": {
+    "create": 0,
+    "update": 1,
+    "delete": 0
+  },
+  "baseline": {
+    "totalLpSharesRaw": 50000000,
+    "lZero": 161158.80803237605,
+    "lpSharesRaw": 50000000,
+    "lpCollateralRaw": 50000000,
+    "lpSharesRawBits": "14073748835532800000000"
+  },
+  "mutation": {
+    "instruction": "depositLiquidity",
+    "amountUsdc": 10,
+    "signature": "3wKvfnqnPn7QDzXTo7ZjJqFf2syWrB9VxmATJnyEfTfub2cNBQgUNM8pwm5NdAeVFd8iL9gX7iatg3NQNaw1ndx2",
+    "explorer": "https://solscan.io/tx/3wKvfnqnPn7QDzXTo7ZjJqFf2syWrB9VxmATJnyEfTfub2cNBQgUNM8pwm5NdAeVFd8iL9gX7iatg3NQNaw1ndx2?cluster=devnet"
+  },
+  "read_back": {
+    "snapshot": {
+      "totalLpSharesRaw": 60197454.304767445,
+      "lZero": 194026.9996467949,
+      "lpSharesRaw": 60197454.304767445,
+      "lpCollateralRaw": 60000000,
+      "lpSharesRawBits": "16944077048475194384296"
+    },
+    "diff": {
+      "lpSharesDeltaRaw": 10197454.304767445,
+      "lpSharesDeltaHuman": 10.197454304767446,
+      "collateralDeltaRaw": 10000000,
+      "collateralDeltaHuman": 10,
+      "totalSharesDeltaRaw": 10197454.304767445,
+      "totalSharesDeltaHuman": 10.197454304767446
+    }
+  },
+  "measured_impact": "LP shares +10.197454304767446 and collateral +10 mUSDC on market #202847948557821; total LP shares +10.197454304767446",
+  "counterevidence": "none: the read-back shows the credited position and increased total LP shares",
+  "cleanup": "not attempted: withdrawLiquidity burns the entire LP position (seeded 50 mUSDC included); an additive devnet deposit is harmless and keeps the market more liquid",
+  "evidence_refs": [
+    "artifacts/lp-proof.json",
+    "https://solscan.io/tx/3wKvfnqnPn7QDzXTo7ZjJqFf2syWrB9VxmATJnyEfTfub2cNBQgUNM8pwm5NdAeVFd8iL9gX7iatg3NQNaw1ndx2?cluster=devnet"
+  ]
+}
