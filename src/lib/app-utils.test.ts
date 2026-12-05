@@ -29,4 +29,11 @@ describe("app routing and time display", () => {
     expect(message).toContain("No outcome was submitted");
     expect(message).toContain("another network");
   });
+
+  it("explains the pm-AMM compute-unit limit instead of showing a raw program error", () => {
+    const message = friendlyError(new Error("Program failed to complete: exceeded CUs meter at BPF instruction"));
+    expect(message).toContain("compute limit");
+    expect(message).toContain("deposit_liquidity");
+    expect(message).toContain("Trading still works");
+  });
 });

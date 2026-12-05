@@ -65,6 +65,20 @@ What we actually use: `createMarket` (binary, custom deadline, seeded liquidity)
 
 **Model caveat, stated plainly:** the pm-AMM paper notes it is optimal for random-walk-like scores and less so for one-off surprises. We use it for its liquidity and LVR properties on binary markets with deterministic, verifiable resolution—not because a deadline close is a perfect random walk. Sources: [pm-AMM docs](https://predict-pm-amm.dev/) and the [Paradigm paper](https://www.paradigm.xyz/writing/pm-amm).
 
+## Provide liquidity (and the one known pm-AMM limit)
+
+The market page has a full LP surface, not a trading-only demo: deposit USDC, watch `L_eff` decay with `√(T−t)`, trigger the **permissionless** `dC_t` accrual that releases withdrawn liquidity, claim residuals, and withdraw. The panel quotes the deposit before you sign using PREDICT’s own math.
+
+Proven live on devnet — see [`artifacts/lp-proof.json`](artifacts/lp-proof.json):
+
+| Step | Result |
+|---|---|
+| Baseline | 50.000 LP shares · 50.000 mUSDC collateral |
+| One `depositLiquidity(10 mUSDC)` | +10.197 LP shares · +10.000 mUSDC collateral |
+| Read-back | both the LP position and the market’s `totalLpShares` increased; the app’s pre-deposit quote (~10.19 shares) matched the chain |
+
+**Known upstream limit, surfaced in the UI:** PREDICT’s `deposit_liquidity` can exceed Solana’s 1.4M compute-unit limit in pools far from 50%—the exact bug tracked in [sparkfun-labs/pm-amm#12](https://github.com/sparkfun-labs/pm-amm/issues/12), which is also the subject of our live external market. When that happens, Deadline shows a readable explanation instead of a raw program error, and trading still works.
+
 ## Why now
 
 Cross-team software work is now recorded in public GitHub issues, and AI-assisted delivery makes “will this actually land?” a question with real economic stakes: bounty funders, dependent teams, and contributors all price delivery risk differently. What was missing is a market primitive that can price *niche* questions—each one a single issue—without a counterparty waiting to quote the other side. The pm-AMM finally provides that: pooled, time-decaying liquidity with continuous LP yield and 1:1 collateralized settlement.

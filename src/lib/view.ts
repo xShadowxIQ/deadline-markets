@@ -18,6 +18,9 @@ export function friendlyError(error: unknown): string {
   if (message.includes("SlippageExceeded") || message.includes("6007")) return "Price moved beyond the 1% slippage limit. Try again.";
   if (message.includes("MarketNotExpired")) return "The market deadline has not passed yet.";
   if (message.includes("Unauthorized")) return "Only this market’s creator can submit its resolution.";
+  if (message.includes("exceeded CUs meter") || message.includes("ComputeBudgetExceeded") || message.includes("compute budget")) {
+    return "This transaction hit Solana’s compute limit. PREDICT’s deposit_liquidity can exceed it in pools far from 50% (upstream issue #12). Trading still works; try adding liquidity to a market nearer 50%.";
+  }
   if (message.startsWith("GitHub ") && (message.includes("rate limit") || message.includes("429"))) {
     return "GitHub is rate-limiting this IP. No outcome was submitted. Wait and retry, or check again from another network.";
   }

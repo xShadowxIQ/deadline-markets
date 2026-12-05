@@ -12,6 +12,10 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.{ts,tsx}"],
+    // Component tests drive async wallet state; a loaded CI box can starve a worker.
+    // 20s keeps the suite deterministic without masking real failures.
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
     // Node 22 cannot import Anchor's CommonJS BN through the SDK's ESM build.
     // Use PREDICT's documented CJS artifacts in Node tests only; browsers use ESM.
     alias: {

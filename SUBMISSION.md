@@ -105,6 +105,8 @@ Resolution is evidence-guided, not trustless. PREDICT’s creator authority can 
 
 If the creator never resolves, the market remains unsettled and winning tokens cannot be claimed; V1 has no dispute or timeout fallback.
 
+Upstream: PREDICT’s `deposit_liquidity` can exceed Solana’s 1.4M compute-unit limit in pools far from 50% ([pm-amm#12](https://github.com/sparkfun-labs/pm-amm/issues/12)). Deadline detects that failure and explains it in plain language instead of showing a raw program error; trading is unaffected.
+
 ## Submission eligibility checklist
 
 - New project built during the hackathon: yes.
