@@ -1,0 +1,11 @@
+{
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "pageErrors": [],
+  "tradeLink": "https://solscan.io/tx/3hN9McM2MRqdCrUzGNdHShyW2CvKcrnj3dHrpVByVJXy3h3m1GyK7BcsHUiSGbB7gTZq6V7TsB9vh8M4V1qsizsj?cluster=devnet",
+  "checks": {
+    "marketListVisible": 1,
+    "realUiTradeConfirmed": true,
+    "resolvedYesVisible": true
+  },
+  "video": "/home/runner/work/deadline-markets/deadline-markets/artifacts/deadline-demo.webm"
+}

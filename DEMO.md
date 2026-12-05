@@ -1,6 +1,8 @@
-# Demo recording plan
+# Demo recording
 
-Target: 45–60 seconds, real public app and real devnet transactions. No mock chain state.
+**Published cut:** 17 seconds, real public app and real devnet transactions. No mock chain state. The MP4 ends on the resolved YES market and its claim link.
+
+[Download the MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4)
 
 ## Narration and shots
 

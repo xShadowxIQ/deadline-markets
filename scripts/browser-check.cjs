@@ -40,10 +40,18 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".home-intro").waitFor();
     if (process.env.SIMULATE_FAUCET_CAP === "1") await page.locator(".network-banner").waitFor();
     report.checks.publicAppRendered = await page.locator("h1").first().innerText();
+    await page.locator(".market-row").first().waitFor();
+    report.checks.openMarketVisible = await page.locator(".market-row").first().innerText();
+    await page.getByRole("tab", { name: "Resolved" }).click();
+    await page.locator(".market-row").filter({ hasText: "MARKET #233482415536131" }).waitFor();
+    report.checks.resolvedYesMarketVisible = true;
+    await page.getByRole("tab", { name: /^Open/ }).click();
     report.checks.desktopHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-    const desktop = path.join(artifacts, "deadline-desktop.png");
-    await page.screenshot({ path: desktop, fullPage: true });
-    report.screenshots.push(desktop);
+    if (!process.env.SKIP_SCREENSHOTS) {
+      const desktop = path.join(artifacts, "deadline-desktop.png");
+      await page.screenshot({ path: desktop, fullPage: true, timeout: 120_000 });
+      report.screenshots.push(desktop);
+    }
 
     if (process.env.SIMULATE_FAUCET_CAP === "1") {
       const beforeRetry = faucetCalls;
@@ -64,9 +72,11 @@ fs.mkdirSync(artifacts, { recursive: true });
         retry: await page.getByRole("button", { name: "Retry funding" }).isVisible(),
       };
     }
-    const modal = path.join(artifacts, "deadline-create-modal.png");
-    await page.screenshot({ path: modal, fullPage: false });
-    report.screenshots.push(modal);
+    if (!process.env.SKIP_SCREENSHOTS) {
+      const modal = path.join(artifacts, "deadline-create-modal.png");
+      await page.screenshot({ path: modal, fullPage: false, timeout: 120_000 });
+      report.screenshots.push(modal);
+    }
     await page.getByRole("button", { name: "Close" }).click();
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -74,14 +84,16 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".home-intro").waitFor();
     report.checks.mobileHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     report.checks.mobileViewport = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }));
-    const mobile = path.join(artifacts, "deadline-mobile.png");
-    await page.screenshot({ path: mobile, fullPage: true });
-    report.screenshots.push(mobile);
+    if (!process.env.SKIP_SCREENSHOTS) {
+      const mobile = path.join(artifacts, "deadline-mobile.png");
+      await page.screenshot({ path: mobile, fullPage: true, timeout: 120_000 });
+      report.screenshots.push(mobile);
+    }
 
     report.checks.zeroPageErrors = report.pageErrors.length === 0;
     report.checks.zeroUnexpectedConsoleErrors = report.consoleErrors.length === 0;
     const required = [
-      "desktopHasNoOverflow", "createActionPresent", "mobileHasNoOverflow",
+      "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow",
       "zeroPageErrors", "zeroUnexpectedConsoleErrors",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);

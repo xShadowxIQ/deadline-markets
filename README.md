@@ -3,6 +3,7 @@
 Prediction markets for software deadlines, built on Solana and PREDICT’s open-source pm-AMM. Turn a public GitHub issue into a YES/NO market, trade whether it closes on time, and resolve against the issue’s public event history.
 
 **Live app:** https://xshadowxiq.github.io/deadline-markets/  
+**Demo video:** [17-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4)  
 **Network:** Solana devnet only — test assets have no value.
 
 ![Deadline desktop app](artifacts/deadline-desktop.png)

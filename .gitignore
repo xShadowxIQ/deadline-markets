@@ -11,6 +11,9 @@ test-results/
 playwright-report/
 artifacts/video-raw/
 artifacts/runner-recovery/
+artifacts/runner-demo/
+artifacts/video-frames/
+artifacts/deadline-demo-trimmed.mp4
 *.tsbuildinfo
 .hermes-tmp.*
 .DS_Store

@@ -11,6 +11,7 @@ Will it ship? Prediction markets for software deadlines, resolved against GitHub
 ## Links
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
+- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4
 - Source: https://github.com/xShadowxIQ/deadline-markets
 - Open demo market: https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201
 - Resolved market: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
@@ -55,6 +56,7 @@ The market subject, deadline, reserves, outcome tokens, resolution, and payout a
 - Public deployment exercised in isolated Chromium at 1440px and 390px.
 - Real GitHub issue preview verified; zero page errors or unexpected console errors.
 - `npm run test:devnet` exercises real create → trade → GitHub close → resolve → claim and writes transaction signatures to `artifacts/devnet-e2e.json`.
+- A separate real browser trade is confirmed in `artifacts/demo-browser-check.json` and recorded in the 17-second demo video.
 
 ## Important limitation
 
