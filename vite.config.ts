@@ -11,7 +11,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
     // Node 22 cannot import Anchor's CommonJS BN through the SDK's ESM build.
     // Use PREDICT's documented CJS artifacts in Node tests only; browsers use ESM.
     alias: {

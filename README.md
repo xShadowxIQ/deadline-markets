@@ -78,6 +78,7 @@ Open the printed local URL. The app creates a devnet-only keypair in `localStora
 ## Verify
 
 ```bash
+node node_modules/playwright-core/cli.js install chromium # once, for browser checks
 npm test          # unit and resolution-rule tests
 npm run build     # strict TypeScript + production Vite build
 npm run test:browser # live public UI, real GitHub preview, desktop + mobile

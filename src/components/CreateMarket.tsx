@@ -17,7 +17,9 @@ export function CreateMarket({ client, onClose, onCreated }: {
   const [liquidity, setLiquidity] = useState("50");
   const [issueRef, setIssueRef] = useState<IssueRef | null>(null);
   const [issue, setIssue] = useState<GitHubIssue | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const loading = checking || creating;
   const [error, setError] = useState("");
   const latestRequest = useRef(0);
 
@@ -45,7 +47,7 @@ export function CreateMarket({ client, onClose, onCreated }: {
       setError(friendlyError(caught));
       return null;
     }
-    setLoading(true);
+    setChecking(true);
     try {
       const receipt = await fetchGitHubIssue(ref);
       if (request !== latestRequest.current) return null;
@@ -57,7 +59,7 @@ export function CreateMarket({ client, onClose, onCreated }: {
       if (request === latestRequest.current) setError(friendlyError(caught));
       return null;
     } finally {
-      if (request === latestRequest.current) setLoading(false);
+      if (request === latestRequest.current) setChecking(false);
     }
   };
 
@@ -69,7 +71,7 @@ export function CreateMarket({ client, onClose, onCreated }: {
     if (!Number.isFinite(amount) || amount < 10 || amount > 500) {
       return setError("Initial liquidity must be between 10 and 500 mUSDC.");
     }
-    setLoading(true);
+    setCreating(true);
     setError("");
     try {
       const result = await client.send.createMarket({
@@ -82,7 +84,7 @@ export function CreateMarket({ client, onClose, onCreated }: {
     } catch (caught) {
       setError(friendlyError(caught));
     } finally {
-      setLoading(false);
+      setCreating(false);
     }
   };
 
@@ -93,13 +95,14 @@ export function CreateMarket({ client, onClose, onCreated }: {
         <button className="icon-button" onClick={onClose} disabled={loading} aria-label="Close"><X /></button>
       </div>
       <label className="field-label" htmlFor="issue-url">PUBLIC GITHUB ISSUE</label>
-      <div className="url-input"><Github size={19} /><input id="issue-url" autoFocus type="url" placeholder="https://github.com/owner/repo/issues/123" value={url} onChange={(event) => {
+      <div className="url-input"><Github size={19} /><input id="issue-url" autoFocus type="url" placeholder="https://github.com/owner/repo/issues/123" value={url} disabled={creating} onChange={(event) => {
+        if (creating) return;
         latestRequest.current += 1;
         setUrl(event.target.value);
         setIssue(null);
         setIssueRef(null);
         setError("");
-        setLoading(false);
+        setChecking(false);
       }} /></div>
       <p className="field-hint">The issue must be open. Its URL becomes the market’s permanent resolution rule.</p>
 
