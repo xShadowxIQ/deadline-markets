@@ -88,7 +88,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - Real GitHub issue preview verified; zero page errors or unexpected console errors.
 - `npm run test:devnet` exercises real create → trade → GitHub close → resolve → claim and writes transaction signatures to `artifacts/devnet-e2e.json`.
 - A separate external market on `sparkfun-labs/pm-amm#12` has confirmed creation and trade signatures in `artifacts/external-demo.json`.
-- The 83-second captioned walkthrough shows the external market, a real UI trade, GitHub evidence proposing YES, a successful on-chain resolution, Solscan links, why Solana, and the incentive caveat.
+- The 88-second captioned walkthrough shows the external market, a real UI trade, GitHub evidence proposing YES, a successful on-chain resolution, Solscan links, why Solana, why the pm-AMM, and the incentive caveat.
 - `artifacts/traction.json` counts successful third-party swap instructions only; creator swaps and failed transactions are excluded.
 - The external-issue outreach comment is public: https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7442400833
 
