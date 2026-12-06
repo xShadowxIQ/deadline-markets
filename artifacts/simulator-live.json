@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-06T01:44:40.398Z",
+  "generatedAt": "2026-12-06T01:54:11.194Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/#/simulate",
-  "methodology": "Live browser run against the deployed app and the real GitHub REST API: two issues with different timelines, checking the rendered verdict, the evidence list, and the on-screen caveat.",
+  "methodology": "Live browser run against the deployed app and the real GitHub REST API: an open issue with no close, a closed issue judged at a deadline after its close, and the same closed issue judged at a deadline before its close.",
   "cases": [
     {
       "issueUrl": "https://github.com/sparkfun-labs/pm-amm/issues/12",
       "deadline": "default",
       "verdict": "NO",
-      "verdictLine": "VERDICT AT 2026-12-06 01:44:35 UTC",
-      "reason": "GitHub recorded no close at or before 2026-12-06T01:44:34.000Z.",
+      "verdictLine": "VERDICT AT 2026-12-06 01:54:01 UTC",
+      "reason": "GitHub recorded no close at or before 2026-12-06T01:54:00.000Z.",
       "evidence": [
         "No close or reopen event on this issue’s timeline."
       ],
@@ -18,10 +18,23 @@
     },
     {
       "issueUrl": "https://github.com/xShadowxIQ/deadline-markets/issues/1",
+      "deadline": "default",
+      "verdict": "YES",
+      "verdictLine": "VERDICT AT 2026-12-06 01:54:04 UTC",
+      "reason": "GitHub recorded the issue closed at 2026-12-04T19:56:50Z, before the deadline.",
+      "evidence": [
+        "Closed\n2026-12-04T19:56:50Z"
+      ],
+      "state": "Issue state today: closed",
+      "verifyLink": "https://github.com/xShadowxIQ/deadline-markets/issues/1/timeline",
+      "caveatPresent": true
+    },
+    {
+      "issueUrl": "https://github.com/xShadowxIQ/deadline-markets/issues/1",
       "deadline": "30d",
       "verdict": "NO",
-      "verdictLine": "VERDICT AT 2026-11-06 01:44:37 UTC",
-      "reason": "GitHub recorded no close at or before 2026-11-06T01:44:37.000Z.",
+      "verdictLine": "VERDICT AT 2026-11-06 01:54:07 UTC",
+      "reason": "GitHub recorded no close at or before 2026-11-06T01:54:06.000Z.",
       "evidence": [
         "Closed\n2026-12-04T19:56:50Z\nafter the deadline — not counted"
       ],
@@ -32,7 +45,8 @@
   ],
   "checks": {
     "openIssueWithoutCloseIsNo": true,
-    "closedIssueBeforeDeadlineIsYes": false,
+    "closedIssueAfterCloseDeadlineIsYes": true,
+    "closeAfterTheDeadlineIsNotCounted": true,
     "evidenceListed": true,
     "simulationCaveatShown": true
   }

@@ -36,7 +36,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Read live pm-AMM activity per market—traders, swaps, USDC volume and swap fees—straight from on-chain swap instructions.
 - Share any market in one click to X or Telegram, or copy its link—built so visitors can pull other traders in.
 - Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
-- Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain.
+- Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain. Live-checked against the real GitHub API in [`artifacts/simulator-live.json`](artifacts/simulator-live.json): an open issue → NO, a closed issue judged after its close → YES, and the same issue judged at a deadline before its close → NO with the close marked *after the deadline — not counted*.
 
 ## Deterministic resolution rule
 

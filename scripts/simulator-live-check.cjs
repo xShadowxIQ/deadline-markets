@@ -38,6 +38,7 @@ async function run(browser, issueUrl, deadlineLabel) {
   const results = [];
   try {
     results.push(await run(browser, "https://github.com/sparkfun-labs/pm-amm/issues/12", null));
+    results.push(await run(browser, "https://github.com/xShadowxIQ/deadline-markets/issues/1", null));
     results.push(await run(browser, "https://github.com/xShadowxIQ/deadline-markets/issues/1", "30d"));
     const shot = path.join(ARTIFACTS, "simulator-live.png");
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -56,14 +57,16 @@ async function run(browser, issueUrl, deadlineLabel) {
 
   const open = results[0];
   const closed = results[1];
+  const afterDeadline = results[2];
   const report = {
     generatedAt: new Date().toISOString(),
     target: APP + "#/simulate",
-    methodology: "Live browser run against the deployed app and the real GitHub REST API: two issues with different timelines, checking the rendered verdict, the evidence list, and the on-screen caveat.",
-    cases: [open, closed],
+    methodology: "Live browser run against the deployed app and the real GitHub REST API: an open issue with no close, a closed issue judged at a deadline after its close, and the same closed issue judged at a deadline before its close.",
+    cases: [open, closed, afterDeadline],
     checks: {
       openIssueWithoutCloseIsNo: open.verdict === "NO",
-      closedIssueBeforeDeadlineIsYes: closed.verdict === "YES",
+      closedIssueAfterCloseDeadlineIsYes: closed.verdict === "YES",
+      closeAfterTheDeadlineIsNotCounted: afterDeadline.verdict === "NO" && afterDeadline.evidence.some((line) => /after the deadline/.test(line)),
       evidenceListed: open.evidence.length + closed.evidence.length >= 1,
       simulationCaveatShown: open.caveatPresent && closed.caveatPresent,
     },
