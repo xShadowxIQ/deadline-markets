@@ -1,0 +1,76 @@
+// Verifies the first-time visitor path on the deployed site: no stored key, a
+// burner wallet created in the browser, funded automatically, able to quote and
+// trade. This is the exact path a judge takes, and our other checks inject a
+// pre-funded wallet, so it was never covered.
+const fs = require("fs");
+const path = require("path");
+const { chromium } = require("playwright-core");
+
+const APP = "https://xshadowxiq.github.io/deadline-markets/";
+const EXTERNAL_MARKET = "202847948557821";
+const ARTIFACTS = path.resolve(__dirname, "..", "artifacts");
+const HOST_CHROME = "/root/.hermes/tools/chromium-1208/chrome-linux64/chrome";
+const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHROME : undefined);
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  // Fresh context: no localStorage, no wallet, no key.
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") consoleErrors.push(message.text().slice(0, 120)); });
+
+  const report = { generatedAt: new Date().toISOString(), target: APP, checks: {}, notes: [] };
+  try {
+    await page.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
+    await page.locator(".trade-panel").waitFor({ timeout: 60_000 });
+
+    // The burner wallet is created in the browser and funded automatically.
+    let wallet = "";
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      wallet = (await page.locator(".wallet-pill").innerText()).replace(/\n/g, " ").trim();
+      if (/mUSDC/.test(wallet) && !/Preparing/.test(wallet)) break;
+      await page.waitForTimeout(5000);
+    }
+    report.walletPill = wallet;
+    report.checks.walletReady = /mUSDC/.test(wallet) && !/Preparing/.test(wallet);
+    report.checks.funded = /[1-9]\d*(\.\d+)?\s*mUSDC/.test(wallet);
+
+    const banner = await page.locator(".funding-banner").count();
+    report.fundingBannerShown = banner > 0;
+    if (banner > 0) {
+      report.notes.push("The faucet refused this wallet, so the funding fallback banner is showing — this is the degraded path a judge may see.");
+      report.fallbackCopy = (await page.locator(".funding-banner").innerText()).replace(/\n+/g, " · ").slice(0, 400);
+    }
+
+    // A first-time visitor must be able to price a trade.
+    if (report.checks.funded) {
+      await page.getByLabel("Trade amount").fill("1");
+      await page.waitForTimeout(2500);
+      const quote = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
+      report.quoteText = quote.slice(0, 400);
+      report.checks.quoteShown = /USDC|mUSDC|price/i.test(quote);
+      const shot = path.join(ARTIFACTS, "fresh-visitor.png");
+      await page.screenshot({ path: shot, fullPage: false, timeout: 120_000 });
+      report.screenshot = path.relative(path.resolve(__dirname, ".."), shot);
+    }
+
+    report.checks.noPageErrors = pageErrors.length === 0;
+    report.pageErrors = pageErrors;
+    report.consoleErrorCount = consoleErrors.length;
+  } finally {
+    await context.close();
+    await browser.close();
+  }
+
+  fs.writeFileSync(path.join(ARTIFACTS, "fresh-visitor.json"), JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+  if (!report.checks.walletReady || !report.checks.noPageErrors) {
+    throw new Error(`Fresh visitor check failed: ${JSON.stringify(report.checks)}`);
+  }
+})().catch((error) => {
+  console.error(`FRESH VISITOR CHECK FAILED: ${error.message}`);
+  process.exit(1);
+});

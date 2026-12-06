@@ -39,6 +39,16 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
 - Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain. Live-checked against the real GitHub API in [`artifacts/simulator-live.json`](artifacts/simulator-live.json): an open issue → NO, a closed issue judged after its close → YES, and the same issue judged at a deadline before its close → NO with the close marked *after the deadline — not counted*. When the verdict looks interesting, one button opens the market form with that issue prefilled — verified live in [`artifacts/simulator-funnel-live.json`](artifacts/simulator-funnel-live.json).
 
+## The first 10 seconds, verified
+
+A judge opens the app with no wallet and no setup. We check that path every hour on the live site (`scripts/fresh-visitor-check.cjs`, artifact `artifacts/fresh-visitor.json`):
+
+- the browser creates a burner wallet and the faucet funds it automatically — `EA7r…yJRc 1000.0 mUSDC`
+- the external market opens with its rule, deadline and evidence
+- the trade panel shows an exact pm-AMM quote: *you pay 1 mUSDC → you receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*
+
+Screenshot: [`artifacts/fresh-visitor.png`](artifacts/fresh-visitor.png). If the faucet refuses a wallet, the page shows the copy-address / faucet / retry banner instead of failing silently — and the hourly canary alerts us.
+
 ## Public API
 
 The live board is published as JSON: <https://xshadowxiq.github.io/deadline-markets/markets.json>

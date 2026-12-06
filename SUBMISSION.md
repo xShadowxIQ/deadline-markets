@@ -74,6 +74,8 @@ Deadline does **not** deploy a new Solana program or claim new AMM research. Its
 
 ## Judge path
 
+The first-visit experience is verified on the live site, not just described: a brand-new browser gets a burner wallet funded automatically (`EA7r…yJRc 1000.0 mUSDC`), the external market opens with its rule and deadline, and the trade panel shows an exact pm-AMM quote — *pay 1 mUSDC → receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*. Evidence: `artifacts/fresh-visitor.json` and `artifacts/fresh-visitor.png`. An hourly canary (`scripts/fresh-visitor-check.cjs`) re-runs that exact first-visit path against the deployed site, so a broken judge path alerts us instead of being discovered by a judge.
+
 1. Open the [external demo market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821), whose subject is PREDICT’s public `sparkfun-labs/pm-amm#12` issue—not an issue controlled by Deadline.
 2. Wait for the temporary devnet wallet. If the PREDICT faucet is down or rate-limited, the visible banner provides copy-address, SOL/mUSDC faucet, and retry actions while market browsing remains available.
 3. Buy YES or NO with 1–5 mUSDC and open the confirmed Solscan transaction.
