@@ -59,6 +59,8 @@ export function writeCachedMarketPdas(
   }
 }
 
+type Fetcher = (input: RequestInfo | URL) => Promise<Response>;
+
 interface MarketAccountResult {
   publicKey: PublicKey;
   account: MarketAccount;
@@ -100,6 +102,35 @@ export function toDeadlineMarket(
     startTs: account.startTs.toNumber(),
     endTs: account.endTs.toNumber(),
   };
+}
+
+/**
+ * Our own published index of Deadline markets (served at /markets.json).
+ * Reading this static file and then fetching each account by PDA avoids the
+ * program-wide scan entirely, which is what makes a cold load fast on a busy
+ * public RPC. Returns null when the index is unavailable or unusable.
+ */
+export function parsePublishedMarketPdas(payload: unknown): string[] | null {
+  if (!payload || typeof payload !== "object") return null;
+  const markets = (payload as { markets?: unknown }).markets;
+  if (!Array.isArray(markets)) return null;
+  const pdas = markets
+    .map((market) => (market && typeof market === "object" ? (market as { pda?: unknown }).pda : null))
+    .filter((pda): pda is string => typeof pda === "string" && pda.length > 20);
+  return pdas.length > 0 ? pdas : null;
+}
+
+export async function fetchPublishedMarketPdas(
+  origin: string,
+  fetcher: Fetcher = fetch,
+): Promise<string[] | null> {
+  try {
+    const response = await fetcher(`${origin.replace(/\/$/, "")}/markets.json`);
+    if (!response.ok) return null;
+    return parsePublishedMarketPdas(await response.json());
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchDeadlineMarkets(

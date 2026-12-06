@@ -11,6 +11,7 @@ import {
   fetchDeadlineMarkets,
   readCachedMarketPdas,
   toDeadlineMarket,
+  parsePublishedMarketPdas,
   writeCachedMarketPdas,
 } from "./markets";
 
@@ -71,6 +72,23 @@ describe("on-chain Deadline market decoding", () => {
     const client = { program: { account: { market: { all } } }, fetchMarket };
     await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
     expect(all).toHaveBeenCalled();
+  });
+});
+
+describe("published market index", () => {
+  it("reads the PDAs from the published JSON document", () => {
+    const pdas = parsePublishedMarketPdas({
+      count: 2,
+      markets: [{ pda: "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf" }, { pda: "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS" }],
+    });
+    expect(pdas).toHaveLength(2);
+  });
+
+  it("returns null for a broken or empty index", () => {
+    expect(parsePublishedMarketPdas(null)).toBeNull();
+    expect(parsePublishedMarketPdas({})).toBeNull();
+    expect(parsePublishedMarketPdas({ markets: [] })).toBeNull();
+    expect(parsePublishedMarketPdas({ markets: [{ pda: "short" }] })).toBeNull();
   });
 });
 

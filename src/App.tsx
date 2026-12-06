@@ -2,7 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PmAmmClient } from "@pm-amm/sdk";
 import { useBurnerWallet } from "./hooks/useBurnerWallet";
 import { DEVNET } from "./lib/burner";
-import { fetchDeadlineMarkets, readCachedMarketPdas, writeCachedMarketPdas } from "./lib/markets";
+import {
+  fetchDeadlineMarkets,
+  fetchPublishedMarketPdas,
+  readCachedMarketPdas,
+  writeCachedMarketPdas,
+} from "./lib/markets";
 import type { DeadlineMarket } from "./lib/markets";
 import { marketState } from "./lib/pm-amm-helpers";
 import { marketRoute, readRoute } from "./lib/route";
@@ -44,11 +49,16 @@ export default function App() {
   }, [readClient]);
 
   useEffect(() => {
-    // Fast path: render the board from the cached PDAs, then refresh in the
-    // background. A full program scan is only needed every few minutes.
+    // Fast path: our own published index (/markets.json) is a static file, so
+    // the board can render from it with light per-account reads. Then the
+    // cached PDAs, then a full program scan in the background.
     const cached = readCachedMarketPdas();
-    if (cached && cached.length > 0) void refreshMarkets({ knownPdas: cached, cacheResult: false });
-    void refreshMarkets({ knownPdas: cached ?? undefined });
+    void (async () => {
+      const published = await fetchPublishedMarketPdas(window.location.origin);
+      const known = published ?? cached ?? undefined;
+      if (known) await refreshMarkets({ knownPdas: known, cacheResult: false });
+      await refreshMarkets({ knownPdas: known });
+    })();
     let ticks = 0;
     const poll = window.setInterval(() => {
       if (document.hidden) return;

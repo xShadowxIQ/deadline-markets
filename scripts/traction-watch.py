@@ -60,6 +60,19 @@ def run_report(attempts=3, delay=45):
 
 try:
     report = run_report()
+    # Keep the public index fresh too: the app renders its board from it.
+    try:
+        subprocess.run(
+            ["node", "scripts/publish-markets-api.cjs"],
+            cwd=ROOT,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            timeout=300,
+            text=True,
+        )
+    except Exception:
+        pass
     current = {
         "uniqueThirdPartyWallets": int(report["uniqueThirdPartyWallets"]),
         "thirdPartySwapCount": int(report["thirdPartySwapCount"]),
