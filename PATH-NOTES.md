@@ -1,0 +1,194 @@
+# PATH-NOTES — Deadline (Solana Perps & Prediction Markets hackathon)
+
+Path journal for this project. Entries are appended, newest last. Each records a finding that landed or a
+blocker that was beaten, in the seven-field format: FINDING / TURN / PATH / RULED OUT / SPAWNED / SURPRISE /
+WORKAROUND. Corrections are appended as new entries, never edits to earlier ones.
+
+Program dir: `/root/hackathons/perps-prediction-2026/deadline`
+Live app: `https://xshadowxiq.github.io/deadline-markets/`
+Upstream engine: `https://github.com/sparkfun-labs/pm-amm` (program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`, devnet)
+
+---
+
+## Entry 1 — GitHub Pages deployment API failed three times in a row
+
+FINDING   The Pages deployment action failed repeatedly ("try again later") while every test and build was green,
+so the submission had no live URL — a total loss of the judge path.
+
+TURN      The failure was in the platform's deployment step, not in our build, and `gh run rerun --failed` failed
+identically each time. Rather than keep retrying the same path, I changed the publishing mechanism: build the
+site, push `dist` to a `gh-pages` branch, and set the Pages API to `build_type=legacy` with that branch as source.
+
+PATH      `gh run view 47504508205 --log-failed` (no error detail) -> `gh run rerun --failed` x3 (same failure) ->
+rewrite `.github/workflows/deploy.yml` to `git push origin gh-pages` with `permissions: contents: write` ->
+`PATCH /repos/:owner/:repo/pages` with `build_type=legacy`, `source.branch=gh-pages`, `source.path=/` ->
+run `47506132880` green.
+
+RULED OUT Retrying the deployment action, re-running the workflow, and waiting for a platform-side recovery —
+none of these are under our control, and three identical failures is a signal to change mechanism, not to wait.
+
+SPAWNED   None; all work was direct.
+
+SURPRISE  Switching from the Pages action to plain git publishing also removed the deploy step's implicit
+authentication dependency, so the workflow became reviewable at a glance and deterministic.
+
+WORKAROUND Build -> `git push origin HEAD:gh-pages` -> Pages API `build_type=legacy` + `source.branch=gh-pages`.
+Verify with `curl -sSL -o /dev/null -w '%{http_code}' <live-url>`.
+
+---
+
+## Entry 2 — The simulator resolved the previous issue URL, not the one on screen
+
+FINDING   Clicking "Run simulation" right after editing the issue field produced a verdict for the *previous*
+issue. Caught by a live browser run against the deployed site, not by unit tests.
+
+TURN      The component read React state inside the click handler. Under a fast edit-then-submit sequence the
+state update had not landed yet, so the handler saw the old value. The fix was to make the DOM the source of
+truth at submit time: the controls became a real `<form>` and the handler reads `FormData` on submit.
+
+PATH      Live run (Playwright, deployed site) -> filled the field and submitted immediately -> verdict referenced
+the earlier issue -> reproduced in jsdom with a regression test -> `RuleSimulator` rewritten to read
+`new FormData(event.currentTarget)` -> test passes.
+
+RULED OUT Adding a debounce or a "wait for state" delay: that trades a correctness bug for a timing heuristic.
+
+SPAWNED   None.
+
+SURPRISE  The same class of bug was later found in a second place (the traction panel refetching on every market
+poll), which confirmed the pattern: anything that derives work from frequently recreated state needs an
+explicit dependency key or a DOM read, not a captured object.
+
+WORKAROUND Submit through a form and read `FormData`; derive effects from a stable key (e.g. joined market PDAs)
+rather than from array identity.
+
+---
+
+## Entry 3 — A rate-limited devnet RPC became an unhandled rejection in the wallet hook
+
+FINDING   When the public devnet RPC returned 429 during burner-wallet funding, the app threw an unhandled
+rejection ("failed to get balance of account ..."), which a judge on a shared IP would have seen as a broken page.
+
+TURN      The funding promise and the balance refresh had no rejection path. I reproduced the exact production
+failure in a hook test (it failed with an *Unhandled Rejection* — the signature of the real bug), then made both
+paths total: funding failures set an error state with plain guidance, and a failed refresh keeps the last known
+balance instead of throwing.
+
+PATH      Demo capture surfaced the page error -> `src/hooks/useBurnerWallet.test.tsx` with a mocked burner module
+-> test failed with an unhandled rejection -> added `.catch()` on funding and a try/catch on refresh, both routed
+through `friendlyError` -> 54/54 tests green, live capture clean.
+
+RULED OUT Pointing the app at a paid RPC: no credentials are available, and the judge path must work on the
+free public endpoint anyway.
+
+SPAWNED   None.
+
+SURPRISE  The SDK already retries 429s with backoff, so the failure surfaced only after the retry budget was
+exhausted — meaning the app appeared healthy until the very last attempt.
+
+WORKAROUND Catch and degrade: `friendlyError` maps 429 to "Devnet RPC is busy. Wait a moment and retry."
+
+---
+
+## Entry 4 — Our own traction audit undercounted the project wallet
+
+FINDING   `artifacts/traction.json` scanned a hardcoded list of two markets while five Deadline markets existed
+on chain. The published figure (4 swaps / 4.95 mUSDC / 0.099 mUSDC fees) was wrong; the true figures are
+5 swaps / 9.90 mUSDC / 0.198 mUSDC fees. A judge checking a third market would have caught it.
+
+TURN      Building the public markets API made the discrepancy visible: the API discovered five markets from
+chain, and the audit still reported two. The fix was to make the audit discover its own targets with the same
+filter the app uses (`dataSize: 443` + `memcmp` on `deadline:` at offset 315), and to treat each market's
+creator authority as project-owned when excluding.
+
+PATH      `scripts/publish-markets-api.cjs` -> chain discovery found 5 markets -> compared with
+`artifacts/traction.json` -> `scripts/traction-report.cjs` rewritten to call `discoverTargets(client)` ->
+regenerated report -> video CTA card, README, SUBMISSION, scorecard and form copy updated -> re-verified by
+reading the rendered frame of the recut video.
+
+RULED OUT Patching the hardcoded list with the three missing market ids: it would re-break the next time a
+market is created, which is the same class of bug.
+
+SPAWNED   None.
+
+SURPRISE  The public API was built as a feature and immediately paid for itself as an audit tool — the artifact
+that proves the board's contents is also what exposed the audit's blind spot.
+
+WORKAROUND One discovery function shared by the app, the API publisher and the audit: `dataSize 443` +
+`memcmp` name-prefix filter, then decode the name and parse `deadline:owner/repo#issue`.
+
+---
+
+## Entry 5 — `deposit_liquidity` exceeds the compute-unit limit away from 50%
+
+FINDING   PREDICT's `depositLiquidity` fails with an exceeded-CU error in pools far from 50% (upstream issue #12),
+so an LP adding liquidity to a tail market gets a raw program error.
+
+TURN      Instead of hiding the failure, we mapped it to plain language ("hit Solana's compute limit… trading
+still works, try a pool nearer 50%"), documented it in the README and the submission, and reported the
+reproduction upstream — a client-side fix plus an honest note that the program limit is inherited, not ours.
+
+PATH      Live `depositLiquidity` on a far-from-50% pool -> raw `exceeded CUs meter` -> `friendlyError` mapping in
+`src/lib/view.ts` with a regression test -> README "Provide liquidity (and the one known pm-AMM limit)" section ->
+upstream comment on pm-amm#12 -> upstream PR #13 documenting the same limitation in our example.
+
+RULED OUT Raising the compute budget client-side and retrying: the ceiling is the program's, and the retry would
+burn fees without changing the outcome.
+
+SPAWNED   None.
+
+SURPRISE  The same upstream issue was also the subject of our showcase market — the bug we documented is the
+market we trade, which made the demo and the engineering note the same story.
+
+WORKAROUND Add liquidity to a pool nearer 50%; surface the failure as guidance, not as a stack trace.
+
+---
+
+## Entry 6 — Playwright's video recorder produced blank frames
+
+FINDING   The first published walkthrough drew a large share of its UI segments as blank white frames. (A first
+pass mis-diagnosed this: a pixel-mean heuristic read our *light-themed* UI as "blank", and a vision check of the
+actual frame disproved it. The recorder output was later confirmed to be genuinely empty in places.)
+
+TURN      Stopped trusting the recorder and rebuilt the video from individually captured screenshots, each
+inspectable before publishing, plus an automated per-second variance check that fails the build on any
+near-uniform frame.
+
+PATH      `scripts/record-frames.cjs` captures named frames -> each frame checked with vision ->
+`scripts/make-video-v3.cjs` renders cards and animates frames with a slow zoom and burned-in captions ->
+`scripts/video-qc.cjs` samples every second and fails on stddev < 6 -> release v1.2.0 onward.
+
+RULED OUT Reading frame brightness to decide whether a shot is empty: our UI is cream/white, so mean luminance
+alone cannot distinguish "blank" from "light theme".
+
+SPAWNED   None.
+
+SURPRISE  The variance check is a better detector than brightness: a real UI frame has structure even when it is
+mostly white, while an empty capture has none.
+
+WORKAROUND `node scripts/video-qc.cjs` must report `blankSeconds: []` before a release is published.
+
+---
+
+## Entry 7 — The public devnet RPC rate-limited our own market page
+
+FINDING   Under load (our recorder, the judge path, the market page), the public RPC returned 429 and the
+trade tape took over 45 seconds to appear; the browser check failed intermittently.
+
+TURN      Two causes, both ours: the market page fetched the same transactions twice (once for the activity
+summary, once for the tape), and the traction panel refetched on every 20-second market poll. Fixing the
+duplicate work cut the RPC load roughly fourfold; the checks were also made resilient (retry with reload)
+because a stalled public RPC is not a product failure.
+
+PATH      Live capture timed out on `.trade-tape li` -> counted the RPC calls (25 signatures x 2 fetches) ->
+single fetch deriving both views, limit 25 -> 12, traction panel keyed on the market set, poll 20s -> 30s ->
+browser check retries -> local suite green, live suite green.
+
+RULED OUT Caching all market activity for the session: it would show stale activity right after a trade, which
+is worse than a slow first load.
+
+SPAWNED   None.
+
+SURPRISE  The same rate limiting that broke our recorder would have hit a judge on a shared IP — the fix was a
+product improvement, not just a test-harness fix.
+
+WORKAROUND One RPC pass per view, small signature limits, and retry-with-reload in every browser check.

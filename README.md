@@ -212,6 +212,10 @@ The self-owned six-minute resolution demo is only a deterministic mechanics test
 - Resolution is creator-submitted, not dispute-protected or trustless.
 - No historical price chart yet; the LP panel shows live pool value, expected daily LVR, your position and pending residuals, and supports deposit, accrual, residual claims and withdrawal.
 
+## Engineering record
+
+[`PATH-NOTES.md`](PATH-NOTES.md) is the project's path journal: every blocker beaten and finding landed, with the decision that produced it and what was ruled out — the Pages deployment that failed three times, a simulator that resolved the previous issue URL, a rate-limited RPC that surfaced as an unhandled rejection, and a traction audit that was undercounting our own activity.
+
 ## Open-source components
 
 Built during the Solana Perps and Prediction Markets Hackathon. PREDICT’s SDK, burner-wallet example, and exact-quote helper are MIT-licensed open-source components; their upstream headers are retained and their use is disclosed here. Everything specific to Deadline—the issue codec, evidence resolver, market discovery, product UI, and tests—was built for this submission.
