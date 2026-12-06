@@ -6,7 +6,13 @@ import { Keypair } from "@solana/web3.js";
 import type { MarketAccount } from "@pm-amm/sdk";
 import { describe, expect, it, vi } from "vitest";
 import bs58 from "bs58";
-import { fetchDeadlineMarkets, toDeadlineMarket } from "./markets";
+import {
+  MARKET_CACHE_KEY,
+  fetchDeadlineMarkets,
+  readCachedMarketPdas,
+  toDeadlineMarket,
+  writeCachedMarketPdas,
+} from "./markets";
 
 function account(name: string): MarketAccount {
   const encoded = Array(64).fill(0);
@@ -45,5 +51,60 @@ describe("on-chain Deadline market decoding", () => {
       { dataSize: 443 },
       { memcmp: { offset: 315, bytes: bs58.encode(new TextEncoder().encode("deadline:")) } },
     ]);
+  });
+
+  it("reads known markets directly instead of scanning the whole program", async () => {
+    const pda = Keypair.generate().publicKey;
+    const all = vi.fn().mockResolvedValue([]);
+    const fetchMarket = vi.fn().mockResolvedValue(account("deadline:acme/rocket#7"));
+    const client = { program: { account: { market: { all } } }, fetchMarket };
+    const markets = await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
+    expect(all).not.toHaveBeenCalled();
+    expect(fetchMarket).toHaveBeenCalledTimes(1);
+    expect(markets[0]?.issue).toEqual({ owner: "acme", repo: "rocket", number: 7 });
+  });
+
+  it("falls back to the full scan when a cached market cannot be read", async () => {
+    const pda = Keypair.generate().publicKey;
+    const all = vi.fn().mockResolvedValue([]);
+    const fetchMarket = vi.fn().mockRejectedValue(new Error("429"));
+    const client = { program: { account: { market: { all } } }, fetchMarket };
+    await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
+    expect(all).toHaveBeenCalled();
+  });
+});
+
+describe("market discovery cache", () => {
+  function fakeStorage(initial: Record<string, string> = {}) {
+    const store = new Map(Object.entries(initial));
+    return {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => { store.set(key, value); },
+    };
+  }
+
+  it("returns the cached PDAs inside the TTL", () => {
+    const storage = fakeStorage();
+    writeCachedMarketPdas(["pdaA", "pdaB"], storage, 1_000);
+    expect(readCachedMarketPdas(storage, 11_000)).toEqual(["pdaA", "pdaB"]);
+  });
+
+  it("ignores a stale cache", () => {
+    const storage = fakeStorage();
+    writeCachedMarketPdas(["pdaA"], storage, 1_000);
+    expect(readCachedMarketPdas(storage, 121_000)).toBeNull();
+  });
+
+  it("returns null when nothing is cached or the payload is broken", () => {
+    expect(readCachedMarketPdas(fakeStorage())).toBeNull();
+    expect(readCachedMarketPdas(fakeStorage({ [MARKET_CACHE_KEY]: "not json" }))).toBeNull();
+    expect(readCachedMarketPdas(fakeStorage({ [MARKET_CACHE_KEY]: JSON.stringify({ discoveredAt: "soon", pdas: [] }) }))).toBeNull();
+  });
+
+  it("survives a storage that refuses to write, and works without storage", () => {
+    const broken = { getItem: () => null, setItem: () => { throw new Error("quota"); } };
+    expect(() => writeCachedMarketPdas(["pdaA"], broken)).not.toThrow();
+    expect(readCachedMarketPdas(undefined)).toBeNull();
+    expect(() => writeCachedMarketPdas(["pdaA"], undefined)).not.toThrow();
   });
 });

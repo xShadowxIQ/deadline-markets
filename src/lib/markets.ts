@@ -1,6 +1,6 @@
 import { decodeName } from "@pm-amm/sdk";
 import type { MarketAccount, PmAmmClient } from "@pm-amm/sdk";
-import type { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@solana/web3.js";
 import { parseMarketName } from "./github";
 import type { IssueRef } from "./github";
 import { marketState } from "./pm-amm-helpers";
@@ -14,6 +14,50 @@ import bs58 from "bs58";
 // account layout before changing the program or SDK revision.
 const MARKET_NAME_OFFSET = 315;
 const MARKET_NAME_PREFIX = bs58.encode(new TextEncoder().encode("deadline:"));
+
+/**
+ * Discovering our markets means asking the RPC to scan every account of the
+ * PREDICT program. On a busy public endpoint that scan can take a minute, so
+ * the PDAs are cached briefly: a returning visitor renders the board from
+ * light per-PDA reads while a full scan refreshes the cache in the background.
+ */
+export const MARKET_CACHE_KEY = "deadline-market-pdas-v1";
+export const MARKET_CACHE_TTL_MS = 90_000;
+
+interface CachedPdas {
+  discoveredAt: number;
+  pdas: string[];
+}
+
+export function readCachedMarketPdas(
+  storage: Pick<Storage, "getItem"> | undefined = typeof localStorage === "undefined" ? undefined : localStorage,
+  now = Date.now(),
+): string[] | null {
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(MARKET_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CachedPdas;
+    if (!parsed || !Array.isArray(parsed.pdas) || typeof parsed.discoveredAt !== "number") return null;
+    if (now - parsed.discoveredAt > MARKET_CACHE_TTL_MS) return null;
+    return parsed.pdas.filter((entry) => typeof entry === "string");
+  } catch {
+    return null;
+  }
+}
+
+export function writeCachedMarketPdas(
+  pdas: string[],
+  storage: Pick<Storage, "setItem"> | undefined = typeof localStorage === "undefined" ? undefined : localStorage,
+  now = Date.now(),
+): void {
+  if (!storage) return;
+  try {
+    storage.setItem(MARKET_CACHE_KEY, JSON.stringify({ discoveredAt: now, pdas }));
+  } catch {
+    // A full disk or private-mode failure must never break the board.
+  }
+}
 
 interface MarketAccountResult {
   publicKey: PublicKey;
@@ -58,7 +102,23 @@ export function toDeadlineMarket(
   };
 }
 
-export async function fetchDeadlineMarkets(client: PmAmmClient): Promise<DeadlineMarket[]> {
+export async function fetchDeadlineMarkets(
+  client: PmAmmClient,
+  knownPdas?: string[],
+): Promise<DeadlineMarket[]> {
+  if (knownPdas && knownPdas.length > 0) {
+    // Light path: one account read per known market, no program-wide scan.
+    const fetched = await Promise.all(knownPdas.map(async (pda) => {
+      try {
+        const account = await client.fetchMarket(new PublicKey(pda));
+        return account ? toDeadlineMarket(new PublicKey(pda), account) : null;
+      } catch {
+        return null;
+      }
+    }));
+    const markets = fetched.filter((market): market is DeadlineMarket => market !== null);
+    if (markets.length > 0) return markets.sort((a, b) => b.startTs - a.startTs);
+  }
   const namespace = client.program.account as unknown as MarketAccountNamespace;
   const accounts = await namespace.market.all([
     { dataSize: 443 },

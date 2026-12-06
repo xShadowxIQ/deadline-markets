@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PmAmmClient } from "@pm-amm/sdk";
 import { useBurnerWallet } from "./hooks/useBurnerWallet";
 import { DEVNET } from "./lib/burner";
-import { fetchDeadlineMarkets } from "./lib/markets";
+import { fetchDeadlineMarkets, readCachedMarketPdas, writeCachedMarketPdas } from "./lib/markets";
 import type { DeadlineMarket } from "./lib/markets";
 import { marketState } from "./lib/pm-amm-helpers";
 import { marketRoute, readRoute } from "./lib/route";
@@ -25,13 +25,16 @@ export default function App() {
   const fetching = useRef(false);
   const readClient = useMemo(() => PmAmmClient.readOnly(wallet.connection, DEVNET.programId, DEVNET.usdcMint), [wallet.connection]);
 
-  const refreshMarkets = useCallback(async () => {
+  const refreshMarkets = useCallback(async (options: { knownPdas?: string[]; cacheResult?: boolean } = {}) => {
     if (fetching.current) return;
     fetching.current = true;
     try {
-      const result = await fetchDeadlineMarkets(readClient);
+      const result = await fetchDeadlineMarkets(readClient, options.knownPdas);
       setMarkets(result);
       setLoadError("");
+      if (options.cacheResult !== false && result.length > 0) {
+        writeCachedMarketPdas(result.map((market) => market.pda.toBase58()));
+      }
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : String(error));
     } finally {
@@ -41,8 +44,19 @@ export default function App() {
   }, [readClient]);
 
   useEffect(() => {
-    void refreshMarkets();
-    const poll = window.setInterval(() => { if (!document.hidden) void refreshMarkets(); }, 30_000);
+    // Fast path: render the board from the cached PDAs, then refresh in the
+    // background. A full program scan is only needed every few minutes.
+    const cached = readCachedMarketPdas();
+    if (cached && cached.length > 0) void refreshMarkets({ knownPdas: cached, cacheResult: false });
+    void refreshMarkets({ knownPdas: cached ?? undefined });
+    let ticks = 0;
+    const poll = window.setInterval(() => {
+      if (document.hidden) return;
+      ticks += 1;
+      const known = readCachedMarketPdas();
+      void refreshMarkets({ knownPdas: known ?? undefined, cacheResult: false });
+      if (ticks % 10 === 0) void refreshMarkets({ knownPdas: undefined, cacheResult: true });
+    }, 30_000);
     return () => window.clearInterval(poll);
   }, [refreshMarkets]);
 
@@ -75,7 +89,7 @@ export default function App() {
     setCreating(false);
     notify("Market created with real devnet liquidity");
     window.location.hash = marketRoute(id);
-    await refreshMarkets();
+    await refreshMarkets({ cacheResult: true });
   };
 
   return <div className="app-shell">
