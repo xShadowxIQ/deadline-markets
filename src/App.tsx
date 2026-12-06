@@ -104,7 +104,16 @@ export default function App() {
 
   return <div className="app-shell">
     <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
-    {(wallet.status === "error" || wallet.status === "funding") && wallet.error && <FundingBanner message={wallet.error} address={wallet.publicKey?.toBase58() ?? null} retrying={wallet.status === "funding"} onRetry={wallet.retryFunding} />}
+    {((wallet.status === "error" || wallet.status === "funding") && wallet.error) || wallet.status === "unfunded" ? (
+      <FundingBanner
+        message={wallet.status === "unfunded"
+          ? "Browsing works without funds. Your first trade asks the devnet faucet for test mUSDC and SOL — it usually takes a few seconds."
+          : wallet.error ?? ""}
+        address={wallet.publicKey?.toBase58() ?? null}
+        retrying={wallet.status === "funding"}
+        onRetry={wallet.retryFunding}
+      />
+    ) : null}
     {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
     {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} client={readClient} /> :
       route.view === "simulate" ? <main className="simulator-page"><RuleSimulator onCreateMarket={(issueUrl) => { setCreatePrefill(issueUrl); setCreating(true); }} /></main> :

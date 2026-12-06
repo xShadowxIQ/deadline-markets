@@ -14,6 +14,7 @@ import { friendlyError } from "../lib/view";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import {
   DEVNET,
+  LOW,
   type Balances,
   createBurnerClient,
   ensureFunded,
@@ -24,7 +25,12 @@ import {
   resetBurner,
 } from "../lib/burner";
 
-export type BurnerStatus = "loading" | "funding" | "ready" | "error";
+export type BurnerStatus = "loading" | "funding" | "ready" | "unfunded" | "error";
+
+/** A wallet is usable when it can pay fees and buy at least a small amount. */
+export function isFunded(balances: Balances | null): boolean {
+  return Boolean(balances && balances.sol >= LOW.sol && balances.usdc >= LOW.usdc);
+}
 
 export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}) {
   const { storageKey, rpc = DEVNET.rpc } = opts;
@@ -42,22 +48,19 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     [connection, keypair],
   );
 
-  // Fund on first load (and whenever the wallet changes), if it is low.
+  // On load we only *read* the balances. Asking the faucet for a top-up is a
+  // burst of RPC traffic that every visitor would pay for, which throttles
+  // the shared public endpoint and slows the board down for everyone. The
+  // top-up happens when the visitor actually wants to trade.
   useEffect(() => {
     if (!keypair) return;
     let cancelled = false;
-    setStatus("funding");
-    ensureFunded(connection, keypair.publicKey).then(({ balances, fund }) => {
+    setStatus("loading");
+    getBalances(connection, keypair.publicKey).then((balances) => {
       if (cancelled) return;
       setBalances(balances);
-      const empty = balances.sol === 0 || balances.usdc === 0;
-      if (fund && !fund.funded && empty) {
-        setError(fund.reason);
-        setStatus("error");
-      } else {
-        setError(null);
-        setStatus("ready");
-      }
+      setError(null);
+      setStatus(isFunded(balances) ? "ready" : "unfunded");
     }).catch((caught) => {
       // The public devnet RPC rate-limits bursts. Never let that become an
       // unhandled rejection: show it and keep the page usable.
@@ -81,13 +84,45 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     }
   }, [connection, keypair]);
 
+  /**
+   * Fund the wallet only when the visitor wants to trade. Returns whether the
+   * wallet is usable afterwards.
+   */
+  const fundIfNeeded = useCallback(async (): Promise<boolean> => {
+    if (!keypair) return false;
+    const current = await getBalances(connection, keypair.publicKey).catch(() => null);
+    if (isFunded(current)) {
+      setBalances(current);
+      setError(null);
+      setStatus("ready");
+      return true;
+    }
+    setStatus("funding");
+    try {
+      const result = await ensureFunded(connection, keypair.publicKey);
+      setBalances(result.balances);
+      if (result.fund && !result.fund.funded && !isFunded(result.balances)) {
+        setError(result.fund.reason);
+        setStatus("error");
+        return false;
+      }
+      setError(null);
+      setStatus("ready");
+      return true;
+    } catch (caught) {
+      setError(friendlyError(caught));
+      setStatus("error");
+      return false;
+    }
+  }, [connection, keypair]);
+
   const retryFunding = useCallback(async () => {
     if (!keypair) return;
     setStatus("funding");
     try {
       const result = await ensureFunded(connection, keypair.publicKey);
       setBalances(result.balances);
-      const empty = result.balances.sol === 0 || result.balances.usdc === 0;
+      const empty = !isFunded(result.balances);
       if (result.fund && !result.fund.funded && empty) {
         setError(result.fund.reason);
         setStatus("error");
@@ -103,6 +138,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
 
   return {
     publicKey: keypair?.publicKey ?? null,
+    fundIfNeeded,
     retryFunding,
     client,
     connection,

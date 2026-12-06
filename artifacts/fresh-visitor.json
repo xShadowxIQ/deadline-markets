@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-06T12:16:01.385Z",
+  "generatedAt": "2026-12-06T13:16:58.347Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "walletReady": true,
-    "funded": true,
-    "quoteShown": true,
+    "funded": false,
     "noPageErrors": true
   },
-  "notes": [],
-  "walletPill": "dAJd…JKey 1000.0 mUSDC",
-  "fundingBannerShown": false,
-  "quoteText": "TRADE THE OUTCOME · Buy · Sell · YES · 50¢ · NO · 50¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.951 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.931 · If YES wins · 1.951 mUSDC payout · Buy YES · Exact pm-AMM quote · 2% fee on the mUSDC leg · devnet funds only",
-  "screenshot": "artifacts/fresh-visitor.png",
+  "notes": [
+    "The faucet refused this wallet, so the funding fallback banner is showing — this is the degraded path a judge may see."
+  ],
+  "walletPill": "BRgJ…eYYZ 0.0 mUSDC",
+  "fundingBannerShown": true,
+  "fallbackCopy": "Devnet wallet needs test funds. The faucet hit its daily cap — try again in 5 h · If the PREDICT faucet is down or rate-limited, you can still browse. For this burner, copy the address, get SOL, then Retry funding for mUSDC. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC. · Copy wallet address · Get devnet SOL · Get test mUSDC · Retry funding",
   "pageErrors": [],
-  "consoleErrorCount": 7
+  "consoleErrorCount": 2
 }

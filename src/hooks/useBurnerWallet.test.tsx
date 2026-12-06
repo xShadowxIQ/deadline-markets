@@ -8,6 +8,7 @@ const getBalances = vi.fn();
 
 vi.mock("../lib/burner", () => ({
   DEVNET: { rpc: "https://api.devnet.solana.com", programId: {}, usdcMint: {}, faucetUrl: "" },
+  LOW: { sol: 0.08, usdc: 10 },
   createBurnerClient: () => null,
   ensureFunded: (...args: unknown[]) => ensureFunded(...args),
   exportBurner: () => "",
@@ -23,20 +24,39 @@ afterEach(() => {
 });
 
 describe("burner wallet resilience", () => {
+  it("does not call the faucet on load: browsing must not spend RPC budget", async () => {
+    getBalances.mockResolvedValue({ sol: 0, usdc: 0 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.status).toBe("unfunded"));
+    expect(ensureFunded).not.toHaveBeenCalled();
+  });
+
+  it("asks the faucet only when the visitor wants to trade", async () => {
+    getBalances.mockResolvedValue({ sol: 0, usdc: 0 });
+    ensureFunded.mockResolvedValue({ balances: { sol: 0.2, usdc: 1000 }, fund: { funded: true, signature: "sig", usdc: 1000, sol: 0.2 } });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.status).toBe("unfunded"));
+    await expect(result.current.fundIfNeeded()).resolves.toBe(true);
+    expect(ensureFunded).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(result.current.status).toBe("ready"));
+  });
+
   it("reports an RPC failure while funding instead of throwing an unhandled error", async () => {
+    getBalances.mockResolvedValue({ sol: 0, usdc: 0 });
     ensureFunded.mockRejectedValue(new Error("429 : Connection rate limits exceeded"));
     const { result } = renderHook(() => useBurnerWallet());
-    await waitFor(() => expect(result.current.status).toBe("error"));
+    await waitFor(() => expect(result.current.status).toBe("unfunded"));
+    await expect(result.current.fundIfNeeded()).resolves.toBe(false);
     // friendlyError turns the raw 429 into guidance instead of a stack message.
-    expect(result.current.error).toMatch(/devnet rpc is busy/i);
+    await waitFor(() => expect(result.current.error).toMatch(/devnet rpc is busy/i));
     expect(result.current.error).not.toMatch(/stack|at Object/i);
   });
 
   it("keeps the page usable when a balance refresh fails", async () => {
-    ensureFunded.mockResolvedValue({ balances: { sol: 0.2, usdc: 1000 }, fund: { funded: true, signature: "sig", usdc: 1000, sol: 0.2 } });
-    getBalances.mockRejectedValue(new Error("429 : Connection rate limits exceeded"));
+    getBalances.mockResolvedValue({ sol: 0.2, usdc: 1000 });
     const { result } = renderHook(() => useBurnerWallet());
     await waitFor(() => expect(result.current.status).toBe("ready"));
+    getBalances.mockRejectedValue(new Error("429 : Connection rate limits exceeded"));
     await expect(result.current.refresh()).resolves.toBeUndefined();
     expect(result.current.balances).toEqual({ sol: 0.2, usdc: 1000 });
     expect(result.current.status).toBe("ready");

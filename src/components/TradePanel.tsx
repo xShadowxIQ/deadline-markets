@@ -59,6 +59,12 @@ export function TradePanel({ market, wallet, onChanged, notify }: {
     setLoading(true);
     setError("");
     try {
+      // First trade funds the burner wallet; browsing never does.
+      const funded = await wallet.fundIfNeeded();
+      if (!funded) {
+        setError("Your test wallet could not be funded. Use the banner above to retry, or copy the address and fund it from the devnet faucets.");
+        return;
+      }
       const signature = await client.send.swap(market.pda, direction, rawAmount, minOutput(quote));
       setLastTx(signature);
       notify(`${mode === "buy" ? "Bought" : "Sold"} ${side.toUpperCase()} · transaction confirmed`);
