@@ -117,10 +117,17 @@ fs.mkdirSync(artifacts, { recursive: true });
     report.checks.activityStrip = await page.locator(".activity-strip").isVisible();
     report.checks.shareControls = await page.getByRole("link", { name: /share on x/i }).isVisible();
     report.checks.lpPanel = await page.locator(".lp-panel").isVisible();
-    report.checks.tradeTape = await page.locator(".trade-tape").isVisible();
+
+    // The trade tape needs a market that actually traded: the external demo market.
+    await page.goto(`${APP_URL}#/market/202847948557821`, { waitUntil: "domcontentloaded" });
+    await page.locator(".activity-strip").waitFor();
+    await page.waitForSelector(".trade-tape li", { timeout: 45_000 });
     const tapeRows = await page.locator(".trade-tape li").allInnerTexts();
     report.checks.tradeTapeRows = tapeRows.length;
     report.checks.tradeTapeHasDirection = tapeRows.some((row) => /USDC → (YES|NO)|YES → USDC|NO → USDC/.test(row));
+    report.checks.tradeTape = tapeRows.length > 0;
+    await page.goto(`${APP_URL}#/market/161751696497201`, { waitUntil: "domcontentloaded" });
+    await page.locator(".resolution-limitations").waitFor();
 
     await page.goto(`${APP_URL}#/simulate`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".simulator-panel");

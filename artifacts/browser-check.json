@@ -1,5 +1,5 @@
 {
-  "appUrl": "http://127.0.0.1:4173/",
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "publicAppRendered": "Will it ship?",
     "openMarketVisible": "sparkfun-labs/pm-amm#12\nWill it close by Dec 12, 2026, 04:37 PM UTC?\nMARKET #202847948557821\n50%\nYES\nYES 50%\nNO 50%\nTIME LEFT\n6d 12h",
@@ -8,7 +8,6 @@
     "judgePathLink": true,
     "simulatorLink": true,
     "pmAmmSection": true,
-    "stalePreviewRejected": true,
     "realGithubPreview": "xShadowxIQ/deadline-markets#2 · Ship a dispute-protected resolution adapter · OPEN · @xShadowxIQ",
     "createActionPresent": true,
     "trustBoundaryCopy": true,
@@ -16,6 +15,9 @@
     "activityStrip": true,
     "shareControls": true,
     "lpPanel": true,
+    "tradeTapeRows": 3,
+    "tradeTapeHasDirection": true,
+    "tradeTape": true,
     "simulatorPanel": true,
     "simulatorControls": true,
     "mobileHasNoOverflow": true,
@@ -33,5 +35,9 @@
   },
   "pageErrors": [],
   "consoleErrors": [],
-  "screenshots": []
+  "screenshots": [
+    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-desktop.png",
+    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-create-modal.png",
+    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-mobile.png"
+  ]
 }
