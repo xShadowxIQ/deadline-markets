@@ -124,6 +124,7 @@ export function TradePanel({ market, wallet, onChanged, notify }: {
       <div><span>pm-AMM swap fee</span><span>{quote ? `${tokens(quote.fee)} mUSDC` : "—"}</span></div>
       <div><span>Minimum received · 1% slippage</span><span>{quote ? tokens(minOutput(quote)) : "—"}</span></div>
       {mode === "buy" && quote && <div className="potential-payout"><span>If {side.toUpperCase()} wins</span><span>{tokens(quote.out)} mUSDC payout</span></div>}
+    {wallet.status === "unfunded" && <p className="muted-note">Your temporary test wallet funds itself from the devnet faucet when you trade — usually a few seconds.</p>}
     </div>
     {balanceError && <p className="form-error">You only hold {tokens(positions[side])} {side.toUpperCase()} tokens.</p>}
     {error && <p className="form-error" role="alert">{error}</p>}

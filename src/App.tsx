@@ -110,11 +110,9 @@ export default function App() {
 
   return <div className="app-shell">
     <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
-    {((wallet.status === "error" || wallet.status === "funding") && wallet.error) || wallet.status === "unfunded" ? (
+    {((wallet.status === "error" || wallet.status === "funding") && wallet.error) ? (
       <FundingBanner
-        message={wallet.status === "unfunded"
-          ? "Browsing works without funds. Your first trade asks the devnet faucet for test mUSDC and SOL — it usually takes a few seconds."
-          : wallet.error ?? ""}
+        message={wallet.error ?? ""}
         address={wallet.publicKey?.toBase58() ?? null}
         retrying={wallet.status === "funding"}
         onRetry={wallet.retryFunding}

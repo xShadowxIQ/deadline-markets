@@ -38,6 +38,8 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
     report.checks.walletReady = /mUSDC/.test(wallet) && !/Preparing/.test(wallet);
     report.checks.funded = /[1-9]\d*(\.\d+)?\s*mUSDC/.test(wallet);
 
+    // The banner is the failure path (the faucet refused); the ordinary path
+    // funds the wallet on the first trade.
     const banner = await page.locator(".funding-banner").count();
     report.fundingBannerShown = banner > 0;
     if (banner > 0) {
@@ -46,16 +48,15 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
     }
 
     // A first-time visitor must be able to price a trade.
-    if (report.checks.funded) {
-      await page.getByLabel("Trade amount").fill("1");
-      await page.waitForTimeout(2500);
-      const quote = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
-      report.quoteText = quote.slice(0, 400);
-      report.checks.quoteShown = /USDC|mUSDC|price/i.test(quote);
-      const shot = path.join(ARTIFACTS, "fresh-visitor.png");
-      await page.screenshot({ path: shot, fullPage: false, timeout: 120_000 });
-      report.screenshot = path.relative(path.resolve(__dirname, ".."), shot);
-    }
+    await page.getByLabel("Trade amount").fill("1");
+    await page.waitForTimeout(2500);
+    const quote = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
+    report.quoteText = quote.slice(0, 400);
+    report.checks.quoteShown = /USDC|mUSDC|price/i.test(quote);
+    report.checks.unfundedNoteShown = await page.locator(".trade-panel .muted-note").count() > 0;
+    const shot = path.join(ARTIFACTS, "fresh-visitor.png");
+    await page.screenshot({ path: shot, fullPage: false, timeout: 120_000 });
+    report.screenshot = path.relative(path.resolve(__dirname, ".."), shot);
 
     report.checks.noPageErrors = pageErrors.length === 0;
     report.pageErrors = pageErrors;
@@ -67,7 +68,7 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
 
   fs.writeFileSync(path.join(ARTIFACTS, "fresh-visitor.json"), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
-  if (!report.checks.walletReady || !report.checks.noPageErrors) {
+  if (!report.checks.walletReady || !report.checks.noPageErrors || !report.checks.quoteShown) {
     throw new Error(`Fresh visitor check failed: ${JSON.stringify(report.checks)}`);
   }
 })().catch((error) => {
