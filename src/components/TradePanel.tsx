@@ -65,7 +65,18 @@ export function TradePanel({ market, wallet, onChanged, notify }: {
         setError("Your test wallet could not be funded. Use the banner above to retry, or copy the address and fund it from the devnet faucets.");
         return;
       }
-      const signature = await client.send.swap(market.pda, direction, rawAmount, minOutput(quote));
+      // Funding can take seconds, and so can any pause before the click. Re-read
+      // the market and quote again so the 1% slippage bound matches the price
+      // we actually send at, instead of the one shown on screen.
+      let finalQuote = quote;
+      try {
+        const account = await client.fetchMarket(market.pda);
+        if (account) finalQuote = quoteSwap(account, direction, rawAmount);
+      } catch {
+        // Keep the displayed quote if the re-read fails; the swap still carries
+        // its slippage bound.
+      }
+      const signature = await client.send.swap(market.pda, direction, rawAmount, minOutput(finalQuote));
       setLastTx(signature);
       notify(`${mode === "buy" ? "Bought" : "Sold"} ${side.toUpperCase()} · transaction confirmed`);
       await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
