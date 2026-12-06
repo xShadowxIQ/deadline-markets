@@ -4,6 +4,8 @@ import type { DeadlineMarket } from "../lib/markets";
 import { formatCountdown } from "../lib/format";
 import { formatDate } from "../lib/view";
 import { marketRoute } from "../lib/route";
+import type { PmAmmClient } from "@pm-amm/sdk";
+import { TractionPanel } from "./TractionPanel";
 
 type Filter = "open" | "resolved" | "all";
 
@@ -35,7 +37,7 @@ function MarketRow({ market }: { market: DeadlineMarket }) {
   </a>;
 }
 
-export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]; loading: boolean; onCreate: () => void }) {
+export function Home({ markets, loading, onCreate, client }: { markets: DeadlineMarket[]; loading: boolean; onCreate: () => void; client: PmAmmClient | null }) {
   const [filter, setFilter] = useState<Filter>("open");
   const filtered = markets.filter((market) => filter === "all" || (filter === "resolved" ? market.state.resolved : !market.state.resolved));
   const openCount = markets.filter((market) => !market.state.resolved).length;
@@ -91,6 +93,8 @@ export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]
           </div>}
       </div>
     </section>
+
+    <TractionPanel markets={markets} client={client} />
 
     <section className="resolution-section" id="how-it-works">
       <div className="resolution-lead">

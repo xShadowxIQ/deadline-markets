@@ -63,6 +63,8 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.getByRole("tab", { name: /^Open/ }).click();
     report.checks.desktopHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     report.checks.judgePathLink = await page.getByRole("link", { name: /external demo market/i }).isVisible();
+    report.checks.tractionPanel = await page.locator(".traction-panel").isVisible();
+    report.checks.tractionExcludesProjectWallet = await page.getByText(/project wallet \(excluded\)/i).isVisible();
     report.checks.simulatorLink = await page.getByRole("link", { name: /test the resolution rule/i }).isVisible();
     report.checks.pmAmmSection = await page.locator("#why-pmamm").isVisible();
     if (!process.env.SKIP_SCREENSHOTS) {
@@ -121,7 +123,16 @@ fs.mkdirSync(artifacts, { recursive: true });
     // The trade tape needs a market that actually traded: the external demo market.
     await page.goto(`${APP_URL}#/market/202847948557821`, { waitUntil: "domcontentloaded" });
     await page.locator(".activity-strip").waitFor();
-    await page.waitForSelector(".trade-tape li", { timeout: 45_000 });
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        await page.waitForSelector(".trade-tape li", { timeout: 30_000 });
+        break;
+      } catch {
+        if (attempt === 2) throw new Error("Browser check failed: trade tape never rendered");
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await page.locator(".activity-strip").waitFor();
+      }
+    }
     const tapeRows = await page.locator(".trade-tape li").allInnerTexts();
     report.checks.tradeTapeRows = tapeRows.length;
     report.checks.tradeTapeHasDirection = tapeRows.some((row) => /USDC → (YES|NO)|YES → USDC|NO → USDC/.test(row));
@@ -185,7 +196,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     const required = [
       "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
-      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip", "shareControls", "lpPanel", "simulatorLink", "simulatorPanel", "simulatorControls", "tradeTape", "tradeTapeHasDirection",
+      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip", "shareControls", "lpPanel", "simulatorLink", "simulatorPanel", "simulatorControls", "tradeTape", "tradeTapeHasDirection", "tractionPanel", "tractionExcludesProjectWallet",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
     if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {

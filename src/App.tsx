@@ -42,7 +42,7 @@ export default function App() {
 
   useEffect(() => {
     void refreshMarkets();
-    const poll = window.setInterval(() => { if (!document.hidden) void refreshMarkets(); }, 20_000);
+    const poll = window.setInterval(() => { if (!document.hidden) void refreshMarkets(); }, 30_000);
     return () => window.clearInterval(poll);
   }, [refreshMarkets]);
 
@@ -82,7 +82,7 @@ export default function App() {
     <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
     {(wallet.status === "error" || wallet.status === "funding") && wallet.error && <FundingBanner message={wallet.error} address={wallet.publicKey?.toBase58() ?? null} retrying={wallet.status === "funding"} onRetry={wallet.retryFunding} />}
     {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
-    {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} /> :
+    {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} client={readClient} /> :
       route.view === "simulate" ? <main className="simulator-page"><RuleSimulator onCreateMarket={(issueUrl) => { setCreatePrefill(issueUrl); setCreating(true); }} /></main> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
       <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span><h1>{loading ? "Reading the market…" : "Market not found."}</h1><p>{loading ? "Looking for its public rule on Solana." : "It may use another application’s rule format, or the link is incorrect."}</p><a className="button button-primary" href="#/">Back to markets</a></main>}
