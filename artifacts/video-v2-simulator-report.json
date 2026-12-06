@@ -1,0 +1,12 @@
+{
+  "mode": "simulator",
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "pageErrors": [],
+  "checks": {
+    "simulatorVerdictShown": true,
+    "simulatorCaveatShown": true
+  },
+  "simulatorVerdict": "YES",
+  "simulatorReason": "GitHub recorded the issue closed at 2026-12-04T19:56:50Z, before the deadline.",
+  "video": "/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v2-simulator.webm"
+}

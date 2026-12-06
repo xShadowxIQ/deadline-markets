@@ -73,6 +73,20 @@ fs.mkdirSync(rawDir, { recursive: true });
       await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
       await page.locator(".market-row").first().waitFor();
       await page.waitForTimeout(2500);
+    } else if (mode === "simulator") {
+      await page.goto(`${APP_URL}#/simulate`, { waitUntil: "domcontentloaded" });
+      await page.locator(".simulator-panel").waitFor();
+      await page.waitForTimeout(1500);
+      await page.getByLabel("Issue URL").fill("https://github.com/xShadowxIQ/deadline-markets/issues/1");
+      await page.locator(".simulator-controls select").selectOption("now");
+      await page.waitForTimeout(700);
+      await page.getByRole("button", { name: /run simulation/i }).click();
+      await page.locator(".simulator-verdict strong").waitFor({ timeout: 60_000 });
+      report.simulatorVerdict = (await page.locator(".simulator-verdict strong").innerText()).trim();
+      report.simulatorReason = (await page.locator(".simulator-verdict p").innerText()).trim();
+      report.checks.simulatorVerdictShown = report.simulatorVerdict === "YES";
+      report.checks.simulatorCaveatShown = (await page.locator(".simulator-caveat").innerText()).includes("Nothing was submitted on-chain");
+      await page.waitForTimeout(3500);
     } else {
       await page.goto(resolution.appUrl, { waitUntil: "domcontentloaded" });
       await page.locator(".resolution-panel").waitFor();

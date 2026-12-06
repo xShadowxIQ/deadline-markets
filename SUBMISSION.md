@@ -13,7 +13,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 ## Links
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
-- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4
+- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.2.0/deadline-demo-v3.mp4
 - Source: https://github.com/xShadowxIQ/deadline-markets
 - External demo market (PREDICT issue #12): https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 - External-market proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/external-demo.json
@@ -94,7 +94,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - Real GitHub issue preview verified; zero page errors or unexpected console errors.
 - `npm run test:devnet` exercises real create → trade → GitHub close → resolve → claim and writes transaction signatures to `artifacts/devnet-e2e.json`.
 - A separate external market on `sparkfun-labs/pm-amm#12` has confirmed creation and trade signatures in `artifacts/external-demo.json`.
-- The 88-second captioned walkthrough shows the external market, a real UI trade, GitHub evidence proposing YES, a successful on-chain resolution, Solscan links, why Solana, why the pm-AMM, and the incentive caveat.
+- The 87-second captioned walkthrough shows the external market, a real UI trade, the pm-AMM liquidity panel, the rule simulator (verdict plus the GitHub events it counted), a settled market with its on-chain outcome, Solscan links, why Solana, why the pm-AMM, and the incentive caveat. Every shot is a captured frame that passes an automated blank-frame check (`artifacts/deadline-demo-v3-qc.json`: zero blank seconds).
 - `artifacts/traction.json` counts successful third-party swap instructions only; creator swaps and failed transactions are excluded.
 - The market page shows live pm-AMM activity read from chain—traders, swaps, USDC volume and swap fees—using the same methodology, so the product and the repo report cannot drift apart.
 - Every market page has one-click share links (X intent, Telegram, copy link) so visitors can bring other traders in without needing an account on our side.

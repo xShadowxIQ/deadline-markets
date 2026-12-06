@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-12-06T02:24:39.711Z",
+  "output": "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-demo-v3.mp4",
+  "durationSeconds": 87,
+  "segments": [
+    "01-title.mp4",
+    "02-problem.mp4",
+    "03-solana.mp4",
+    "03b-pmamm.mp4",
+    "04-external.mp4",
+    "01-board.mp4",
+    "02-market.mp4",
+    "03-activity.mp4",
+    "04-liquidity.mp4",
+    "05-simulator.mp4",
+    "06-resolution.mp4",
+    "07-create.mp4",
+    "07-proof.mp4",
+    "08-caveat.mp4",
+    "09-cta.mp4"
+  ],
+  "source": {
+    "external": {
+      "verifiedAt": "2026-12-05T16:37:45.952Z",
+      "network": "devnet",
+      "wallet": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+      "walletRole": "project-authority-excluded-from-traction",
+      "externalIssue": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+      "externalIssueTitle": "deposit_liquidity exceeds the 1.4M compute-unit limit for pools far from 50% (25 of 400 devnet pools)",
+      "externalIssueAuthor": "Degenapetrader",
+      "marketId": "202847948557821",
+      "marketPda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+      "endTs": 1797093464,
+      "createSignature": "5KMV9nHotQvYG64VmSvrxxQmBdnDUmnPhXN91RcmZo6ZNQWabUJN3qikQjay9QNSpwUwANXKectLM9zN8PXrsif8",
+      "creatorSanityTradeSignature": "3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy",
+      "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821"
+    },
+    "lpProof": {
+      "hypothesis": "A user can add pm-AMM liquidity to a live Deadline market and the LP position is credited on-chain",
+      "proof_label": "PROVEN",
+      "proof_basis": "executed-live",
+      "actor": "project devnet wallet (our own market, devnet only)",
+      "owner": "project devnet wallet",
+      "object_id": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+      "canary": "HERMES-CANARY-202847948557821",
+      "actor_mutations": {
+        "create": 0,
+        "update": 1,
+        "delete": 0
+      },
+      "baseline": {
+        "totalLpSharesRaw": 50000000,
+        "lZero": 161158.80803237605,
+        "lpSharesRaw": 50000000,
+        "lpCollateralRaw": 50000000,
+        "lpSharesRawBits": "14073748835532800000000"
+      },
+      "mutation": {
+        "instruction": "depositLiquidity",
+        "amountUsdc": 10,
+        "signature": "3wKvfnqnPn7QDzXTo7ZjJqFf2syWrB9VxmATJnyEfTfub2cNBQgUNM8pwm5NdAeVFd8iL9gX7iatg3NQNaw1ndx2",
+        "explorer": "https://solscan.io/tx/3wKvfnqnPn7QDzXTo7ZjJqFf2syWrB9VxmATJnyEfTfub2cNBQgUNM8pwm5NdAeVFd8iL9gX7iatg3NQNaw1ndx2?cluster=devnet"
+      },
+      "read_back": {
+        "snapshot": {
+          "totalLpSharesRaw": 60197454.304767445,
+          "lZero": 194026.9996467949,
+          "lpSharesRaw": 60197454.304767445,
+          "lpCollateralRaw": 60000000,
+          "lpSharesRawBits": "16944077048475194384296"
+        },
+        "diff": {
+          "lpSharesDeltaRaw": 10197454.304767445,
+          "lpSharesDeltaHuman": 10.197454304767446,
+          "collateralDeltaRaw": 10000000,
+          "collateralDeltaHuman": 10,
+          "totalSharesDeltaRaw": 10197454.304767445,
+          "totalSharesDeltaHuman": 10.197454304767446
+        }
+      },
+      "measured_impact": "LP shares +10.197454304767446 and collateral +10 mUSDC on market #202847948557821; total LP shares +10.197454304767446",
+      "counterevidence": "none: the read-back shows the credited position and increased total LP shares",
+      "cleanup": "not attempted: withdrawLiquidity burns the entire LP position (seeded 50 mUSDC included); an additive devnet deposit is harmless and keeps the market more liquid",
+      "evidence_refs": [
+        "artifacts/lp-proof.json",
+        "https://solscan.io/tx/3wKvfnqnPn7QDzXTo7ZjJqFf2syWrB9VxmATJnyEfTfub2cNBQgUNM8pwm5NdAeVFd8iL9gX7iatg3NQNaw1ndx2?cluster=devnet"
+      ]
+    },
+    "traction": {
+      "generatedAt": "2026-12-05T20:40:55.545Z",
+      "network": "devnet",
+      "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
+      "excludedWallets": [
+        "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
+      ],
+      "thirdPartySwapCount": 0,
+      "uniqueThirdPartyWallets": 0,
+      "projectWalletSwapCount": 4,
+      "pmAmmMetrics": {
+        "thirdPartyVolumeUsdc": 0,
+        "thirdPartySwapFeesUsdc": 0,
+        "thirdPartyProtocolFeesUsdc": 0,
+        "thirdPartyCreatorFeesUsdc": 0,
+        "projectVolumeUsdc": 4.95,
+        "projectSwapFeesUsdc": 0.099
+      },
+      "marketsScanned": [
+        {
+          "marketId": "202847948557821",
+          "pda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+          "issue": "https://github.com/sparkfun-labs/pm-amm/issues/12"
+        },
+        {
+          "marketId": "161751696497201",
+          "pda": "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS",
+          "issue": "https://github.com/xShadowxIQ/deadline-markets/issues/2"
+        }
+      ],
+      "thirdPartySwaps": []
+    }
+  }
+}

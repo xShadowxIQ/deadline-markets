@@ -4,7 +4,7 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 
 - **Live app:** https://xshadowxiq.github.io/deadline-markets/
 - **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
-- **Demo video:** [88-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4)
+- **Demo video:** [87-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.2.0/deadline-demo-v3.mp4) — built from individually verified frames; an automated check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
 - **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 4.95 mUSDC pm-AMM volume and 0.099 mUSDC in swap fees. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
 - **Network:** Solana devnet only — test assets have no value.
 - **Paste-ready submission copy:** [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md) — tagline, short/full descriptions, links, tech stack, and a pre-submit checklist.
@@ -179,7 +179,7 @@ The self-owned six-minute resolution demo is only a deterministic mechanics test
 - **Why the pm-AMM:** [Why the pm-AMM](#why-the-pm-amm-not-a-side-feature) above, and the same comparison is in-app at `#why-pmamm`.
 - **Narrative:** [Why now](#why-now) plus the real-user section above.
 - **Depth of pm-AMM integration:** every market, quote, swap, resolution, and claim goes through PREDICT’s SDK and program; the market rule itself lives in the on-chain market name.
-- **Product today:** the five-minute judge path, the 88-second walkthrough, and `npm run test:devnet` (real create → trade → resolve → claim).
+- **Product today:** the five-minute judge path, the 87-second walkthrough, and `npm run test:devnet` (real create → trade → resolve → claim).
 - **Standalone potential:** [Standalone potential](#standalone-potential) above.
 
 ## Project status and limits
