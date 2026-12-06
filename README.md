@@ -218,6 +218,7 @@ The self-owned resolution demo (a scripted create → close → resolve run on a
 - Devnet proof of concept, not audited and not intended for real funds.
 - Burner secret keys live in browser `localStorage`; do not import a mainnet wallet or reuse the key for real assets.
 - GitHub’s unauthenticated API rate limit is 60 requests/hour/IP. A 403/rate-limit during an evidence check produces a visible error, submits no outcome, and suggests retrying later or from another network; chain reading still works.
+- The live traction panel reads chain directly; when the public RPC is busy it falls back to the **audited** report we publish at `/traction.json` (timestamped in the panel), so it never shows a fabricated zero and never shows nothing at all.
 - The public devnet RPC and PREDICT faucet can rate-limit visitors. Chain reads are bounded by a timeout, so a busy RPC shows "live activity is unavailable right now" instead of a spinner that never resolves — trading and settlement keep working.
 - The board itself never depends on the RPC: it renders from our published index (`/markets.json`, refreshed every 30 minutes) and upgrades to live chain state when the read succeeds. A cold load measured **2.1 s** with no program-wide scan (`artifacts/board-load-check.json`), and the board still lists every market when the RPC is refusing (`artifacts/mobile-keyboard-qa.json`).
 - The temporary wallet funds itself from the faucet on the **first trade**, not on page load, so browsing never spends the shared faucet quota (the faucet is capped globally for all apps).
