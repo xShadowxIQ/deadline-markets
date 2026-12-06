@@ -7,7 +7,7 @@ import type { GitHubIssue } from "../lib/resolution";
 import { formatCountdown } from "../lib/format";
 import { formatDate, friendlyError, shortKey } from "../lib/view";
 import { fetchMarketTransactions, summarizeActivity, summarizeTrades } from "../lib/activity";
-import { withTimeout } from "../lib/async";
+import { withRetries, withTimeout } from "../lib/async";
 import type { MarketActivity, Trade } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
 import { LpPanel } from "./LpPanel";
@@ -43,7 +43,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
     let active = true;
     if (!wallet.client) return () => { active = false; };
     // One RPC pass: derive the activity summary and the trade tape from it.
-    withTimeout(fetchMarketTransactions(wallet.client, market.pda), 25_000, "market activity")
+    withRetries(() => withTimeout(fetchMarketTransactions(wallet.client, market.pda), 25_000, "market activity"), 3, 10_000)
       .then((result) => {
         if (!active) return;
         setActivity(summarizeActivity(result, { creatorWallet: market.authority }));

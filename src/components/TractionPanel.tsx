@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Activity, ExternalLink, ShieldCheck } from "lucide-react";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import { fetchMarketTransactions } from "../lib/activity";
-import { withTimeout } from "../lib/async";
+import { withRetries, withTimeout } from "../lib/async";
 import { summarizeTraction } from "../lib/traction";
 import type { TractionSummary } from "../lib/traction";
 import type { DeadlineMarket } from "../lib/markets";
@@ -29,10 +29,10 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
     setReading(true);
     const run = async () => {
       try {
-        const perMarket = await withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
+        const perMarket = await withRetries(() => withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
           transactions: await fetchMarketTransactions(client, market.pda, 8),
-        }))), 30_000, "traction read");
+        }))), 30_000, "traction read"), 3, 12_000);
         if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
         if (active) { setSummary(null); setStalled(true); }
