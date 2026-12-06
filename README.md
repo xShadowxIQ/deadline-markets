@@ -201,6 +201,12 @@ Built during the Solana Perps and Prediction Markets Hackathon. PREDICT’s SDK,
 - Hackathon brief: https://hackathons.solana.com/hackathons/perps-and-prediction-markets
 - pm-AMM paper: https://www.paradigm.xyz/writing/pm-amm
 
+## Upstream contribution
+
+We contribute back rather than only consuming the engine. Open pull request to PREDICT: **[sparkfun-labs/pm-amm#13](https://github.com/sparkfun-labs/pm-amm/pull/13)** — a runnable example for the use case the sponsor’s own brief names (*“a market on every GitHub issue or tweet”*): `examples/github-issue-market/` parses an issue URL, encodes the resolution rule in the market name, and creates the market on devnet with a dry-run default and duplicate protection. It also documents the creator-submits trust boundary and the known compute-unit limit. Status: **open, not merged** — the sponsor lists merged contributors as authors on [predict-pm-amm.dev](https://predict-pm-amm.dev/), and we are not claiming credit we have not received.
+
+Our findings on the program are public too: a reproduction and client-side handling of the `deposit_liquidity` compute-unit limit in [pm-amm#12](https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7448742190).
+
 ## License
 
 MIT. See `LICENSE` and `NOTICE`.

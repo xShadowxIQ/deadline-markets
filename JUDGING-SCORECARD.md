@@ -36,6 +36,7 @@ The sponsor's brief asks for **a working app anyone can open and use** (deployed
 | Product today | A deployed app with real markets, real trades, real liquidity and real settlement on devnet | [App](https://xshadowxiq.github.io/deadline-markets/) | [`artifacts/traction.json`](artifacts/traction.json), [`artifacts/traction-live.json`](artifacts/traction-live.json) | **Proven** |
 | Standalone potential | Any public issue in any repo is a market candidate; the codec and resolver are generic, so the same front end could point at the mainnet program with no code change. Open-sourced under MIT | [Standalone potential](README.md#standalone-potential) | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) | **Partial** — mainnet deployment is out of scope for this devnet submission |
 | Third-party traction | **0 third-party wallets, 0 swaps, 0 volume, 0 fees.** The project's own 4 swaps (4.95 mUSDC volume, 0.099 mUSDC fees) are excluded and labelled | [`artifacts/traction.json`](artifacts/traction.json) | Chain-decoded, regenerated on every publish | **GAP — ours, and the largest one** |
+| Community contribution | We contribute upstream instead of only consuming the engine: an open PR adds a runnable example for the sponsor's own "market on every GitHub issue" idea | [sparkfun-labs/pm-amm#13](https://github.com/sparkfun-labs/pm-amm/pull/13) | Verified against the live devnet market it resolves; **open, not merged** — the sponsor lists merged contributors as authors, and we claim nothing before that happens | **Partial** |
 
 ---
 
