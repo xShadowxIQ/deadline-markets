@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T22:26:25.095Z",
+  "generatedAt": "2026-12-06T22:53:32.691Z",
   "video": "artifacts/deadline-demo-v3.mp4",
   "durationSeconds": 89,
   "method": "One frame sampled per second, downscaled to 64x36 greyscale; stddev measures pixel variation. A blank or single-colour shot scores near zero.",
   "minStddev": 20.7,
-  "meanStddev": 33,
+  "meanStddev": 30,
   "blankSeconds": [],
   "lowVariationSeconds": [],
   "samples": [
@@ -140,43 +140,43 @@
     },
     {
       "t": 26,
-      "mean": 230,
-      "stddev": 36.1
+      "mean": 235.5,
+      "stddev": 29.2
     },
     {
       "t": 27,
-      "mean": 230,
-      "stddev": 36.1
+      "mean": 235.5,
+      "stddev": 29.2
     },
     {
       "t": 28,
-      "mean": 230,
-      "stddev": 36.1
+      "mean": 235.5,
+      "stddev": 29.2
     },
     {
       "t": 29,
-      "mean": 203.4,
-      "stddev": 75.4
+      "mean": 236.9,
+      "stddev": 26.1
     },
     {
       "t": 30,
-      "mean": 203.4,
-      "stddev": 75.4
+      "mean": 236.9,
+      "stddev": 26.1
     },
     {
       "t": 31,
-      "mean": 203.4,
-      "stddev": 75.4
+      "mean": 236.9,
+      "stddev": 26.1
     },
     {
       "t": 32,
-      "mean": 203.4,
-      "stddev": 75.4
+      "mean": 236.9,
+      "stddev": 26.1
     },
     {
       "t": 33,
-      "mean": 203.4,
-      "stddev": 75.4
+      "mean": 236.9,
+      "stddev": 26.1
     },
     {
       "t": 34,
@@ -300,27 +300,27 @@
     },
     {
       "t": 58,
-      "mean": 234.8,
+      "mean": 234.9,
       "stddev": 31.6
     },
     {
       "t": 59,
-      "mean": 234.8,
+      "mean": 234.9,
       "stddev": 31.6
     },
     {
       "t": 60,
-      "mean": 234.8,
+      "mean": 234.9,
       "stddev": 31.6
     },
     {
       "t": 61,
-      "mean": 234.8,
+      "mean": 234.9,
       "stddev": 31.6
     },
     {
       "t": 62,
-      "mean": 234.8,
+      "mean": 234.9,
       "stddev": 31.6
     },
     {

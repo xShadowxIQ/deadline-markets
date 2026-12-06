@@ -1,7 +1,7 @@
 # Artifacts — what each file proves
 
 Everything here is regenerated from Solana, GitHub or a live browser run. The current demo video is
-`deadline-demo-v3.mp4` (89 seconds, also published as release **v1.5.0**).
+`deadline-demo-v3.mp4` (89 seconds, also published as release **v1.6.0**).
 
 ## The demo video
 

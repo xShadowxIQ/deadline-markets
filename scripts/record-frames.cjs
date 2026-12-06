@@ -60,9 +60,12 @@ const report = { appUrl: APP_URL, frames: [], pageErrors: [], checks: {} };
 
     // 1b. Live traction panel on the board.
     await page.locator(".traction-panel").waitFor();
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    // Wait for a number: either the live chain read or the audited fallback
+    // (which appears with its timestamp when the RPC is busy).
+    for (let attempt = 0; attempt < 10; attempt += 1) {
       const value = await page.locator(".traction-primary strong").innerText();
-      if (value && value !== "—") break;
+      const stamped = await page.locator(".traction-stamp").count();
+      if ((value && value !== "—") || stamped > 0) break;
       await page.waitForTimeout(8000);
     }
     report.checks.tractionPanelVisible = await page.locator(".traction-panel").isVisible();

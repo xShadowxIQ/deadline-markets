@@ -38,7 +38,7 @@ Deadline is a prediction market for public bounties and cross-team GitHub deadli
 Every market, quote, swap and settlement runs through PREDICT's pm-AMM: uniform loss-versus-rebalancing, dynamic L_t = L₀√(T−t) liquidity, continuous LP yield and 1:1 collateralized settlement. The market rule lives on-chain as deadline:owner/repo#issue, so there is no private registry.
 
 Live devnet demo: https://xshadowxiq.github.io/deadline-markets/
-89s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.5.0/deadline-demo-v3.mp4
+89s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4
 ```
 
 ## Full description (use if the field is generous)
@@ -65,7 +65,7 @@ Known limits, stated up front: resolution is creator-submitted rather than dispu
 
 ```
 Live app:      https://xshadowxiq.github.io/deadline-markets/
-Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.5.0/deadline-demo-v3.mp4
+Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4
 Source:        https://github.com/xShadowxIQ/deadline-markets
 External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
