@@ -118,8 +118,17 @@ export async function fundBurner(connection: Connection, owner: PublicKey): Prom
   }
 }
 
-/** Below these, `ensureFunded` asks the faucet for a top-up. */
-export const LOW = { sol: 0.08, usdc: 10 };
+/**
+ * Balances below these, `ensureFunded` asks the faucet for a top-up.
+ *
+ * The SOL floor is what a *trade* needs, not a round number: a swap costs
+ * ~0.0005 SOL in fees plus a one-time ~0.002 SOL for the user's outcome-token
+ * account, so 0.02 SOL funds the first trade and many more. Creating a market
+ * is far heavier (four new accounts, ~0.04 SOL), so it carries its own floor.
+ */
+export const LOW = { sol: 0.02, usdc: 10 };
+/** Creating a market rents several accounts: it needs more than a swap does. */
+export const LOW_FOR_CREATE = { sol: 0.05, usdc: 10 };
 
 /** Fund the wallet if it is low on SOL or mUSDC. */
 export async function ensureFunded(connection: Connection, owner: PublicKey) {

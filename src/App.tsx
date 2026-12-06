@@ -166,7 +166,7 @@ export default function App() {
           : <a className="button button-primary" href="#/">Back to markets</a>}
       </main>}
     <Footer />
-    {creating && <CreateMarket client={wallet.client} fund={wallet.fundIfNeeded} initialIssueUrl={createPrefill} onClose={() => { setCreating(false); setCreatePrefill(undefined); }} onCreated={created} />}
+    {creating && <CreateMarket client={wallet.client} fund={wallet.fundIfNeeded} solBalance={wallet.balances?.sol ?? null} initialIssueUrl={createPrefill} onClose={() => { setCreating(false); setCreatePrefill(undefined); }} onCreated={created} />}
     {toast && <Toast tone={toast.tone}>{toast.message}</Toast>}
   </div>;
 }

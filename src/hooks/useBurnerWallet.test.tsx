@@ -8,7 +8,8 @@ const getBalances = vi.fn();
 
 vi.mock("../lib/burner", () => ({
   DEVNET: { rpc: "https://api.devnet.solana.com", programId: {}, usdcMint: {}, faucetUrl: "" },
-  LOW: { sol: 0.08, usdc: 10 },
+  LOW: { sol: 0.02, usdc: 10 },
+  LOW_FOR_CREATE: { sol: 0.05, usdc: 10 },
   createBurnerClient: () => null,
   ensureFunded: (...args: unknown[]) => ensureFunded(...args),
   exportBurner: () => "",
@@ -24,6 +25,14 @@ afterEach(() => {
 });
 
 describe("burner wallet resilience", () => {
+  it("treats a wallet with enough SOL for a trade as funded", async () => {
+    // A swap needs ~0.0005 SOL in fees plus ~0.002 SOL for the token account.
+    getBalances.mockResolvedValue({ sol: 0.03, usdc: 1000 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.status).toBe("ready"));
+    expect(ensureFunded).not.toHaveBeenCalled();
+  });
+
   it("does not call the faucet on load: browsing must not spend RPC budget", async () => {
     getBalances.mockResolvedValue({ sol: 0, usdc: 0 });
     const { result } = renderHook(() => useBurnerWallet());

@@ -4,13 +4,16 @@ import type { PmAmmClient } from "@pm-amm/sdk";
 import { encodeMarketName, parseGitHubIssue } from "../lib/github";
 import type { IssueRef } from "../lib/github";
 import { fetchGitHubIssue } from "../lib/github-api";
+import { LOW_FOR_CREATE } from "../lib/burner";
 import type { GitHubIssue } from "../lib/resolution";
 import { friendlyError } from "../lib/view";
 
-export function CreateMarket({ client, fund, onClose, onCreated, initialIssueUrl }: {
+export function CreateMarket({ client, fund, solBalance, onClose, onCreated, initialIssueUrl }: {
   client: PmAmmClient | null;
   /** Funds the temporary wallet on demand (creating a market costs fees + rent). */
   fund?: () => Promise<boolean>;
+  /** The wallet's devnet SOL balance, if known (creating a market rents accounts). */
+  solBalance?: number | null;
   onClose: () => void;
   onCreated: (id: string) => void;
   initialIssueUrl?: string;
@@ -121,6 +124,10 @@ export function CreateMarket({ client, fund, onClose, onCreated, initialIssueUrl
           setError("Your test wallet could not be funded. Close this, use the banner to fund it, and try again.");
           return;
         }
+      }
+      if (solBalance !== null && solBalance !== undefined && solBalance < LOW_FOR_CREATE.sol) {
+        setError(`Creating a market needs about ${LOW_FOR_CREATE.sol} devnet SOL for rent and fees — this wallet has ${solBalance.toFixed(4)}. Fund it from the banner, then try again.`);
+        return;
       }
       const result = await client.send.createMarket({
         name: encodeMarketName(checked.ref),
