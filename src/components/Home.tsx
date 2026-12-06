@@ -69,7 +69,7 @@ export function Home({ markets, loading, onCreate, client }: { markets: Deadline
         <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.5.0/deadline-demo-v3.mp4">Watch the 89s demo</a>
         <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
         <a href="#why-pmamm">Why the pm-AMM</a>
-        <a href="#/simulate">Test the resolution rule</a>
+        <a href="#/simulate?issue=sparkfun-labs%2Fpm-amm%2312">Test the resolution rule</a>
       </div>
     </section>
 

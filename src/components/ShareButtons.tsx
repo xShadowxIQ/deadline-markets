@@ -8,7 +8,7 @@ export function buildShareLinks(marketUrl: string, text: string) {
   };
 }
 
-export function ShareButtons({ marketUrl, text }: { marketUrl: string; text: string }) {
+export function ShareButtons({ marketUrl, text, label = "SHARE THIS MARKET" }: { marketUrl: string; text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   const links = buildShareLinks(marketUrl, text);
 
@@ -23,7 +23,7 @@ export function ShareButtons({ marketUrl, text }: { marketUrl: string; text: str
   };
 
   return <div className="share-row">
-    <span className="share-label"><Share2 size={14} /> SHARE THIS MARKET</span>
+    <span className="share-label"><Share2 size={14} /> {label}</span>
     <button className="share-button" onClick={() => void copy()} aria-label={copied ? "Copied" : "Copy link"}>
       {copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "Copied" : "Copy link"}
     </button>

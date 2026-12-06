@@ -6,6 +6,9 @@ import { parseGitHubIssue } from "../lib/github";
 import { deadlinePresets, simulateOutcome } from "../lib/simulator";
 import type { SimulationResult } from "../lib/simulator";
 import { friendlyError } from "../lib/view";
+import { ShareButtons } from "./ShareButtons";
+
+const APP_ORIGIN = "https://xshadowxiq.github.io/deadline-markets";
 
 export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssueUrl?: string; onCreateMarket?: (issueUrl: string) => void }) {
   const [url, setUrl] = useState(defaultIssueUrl ?? "");
@@ -13,6 +16,9 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
   const [custom, setCustom] = useState("");
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [issueUrl, setIssueUrl] = useState("");
+  const [issueOwner, setIssueOwner] = useState("");
+  const [issueRepo, setIssueRepo] = useState("");
+  const [issueNumber, setIssueNumber] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -64,6 +70,9 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
       const { issue, events } = await fetchIssueResolution(ref, deadlineTs);
       setResult(simulateOutcome(issue, events, deadlineTs));
       setIssueUrl(issue.html_url);
+      setIssueOwner(ref.owner);
+      setIssueRepo(ref.repo);
+      setIssueNumber(String(ref.number));
     } catch (caught) {
       setError(friendlyError(caught));
       setResult(null);
@@ -146,6 +155,11 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
         resolved by its creator submitting the outcome on-chain — this panel only shows what the public record
         says the rule would produce.
       </p>
+      <ShareButtons
+        label="SHARE THIS CHECK"
+        marketUrl={`${APP_ORIGIN}#/simulate?issue=${encodeURIComponent(`${issueOwner}/${issueRepo}#${issueNumber}`)}`}
+        text={`Will ${issueOwner}/${issueRepo}#${issueNumber} close by the deadline? Check it against the same deterministic rule Deadline settles with — PREDICT pm-AMM, Solana devnet.`}
+      />
       {onCreateMarket && (
         <div className="simulator-actions">
           <button className="button button-primary" onClick={() => onCreateMarket(issueUrl || url.trim())}>

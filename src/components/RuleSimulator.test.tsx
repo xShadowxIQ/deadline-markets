@@ -100,6 +100,19 @@ describe("rule simulator", () => {
     expect(calledUrls.some((url) => url.includes("/sparkfun-labs/pm-amm/issues/12"))).toBe(false);
   });
 
+  it("shares the simulation with a deep link to the same issue", async () => {
+    vi.stubGlobal("fetch", mockGitHub());
+    render(<RuleSimulator defaultIssueUrl="https://github.com/sparkfun-labs/pm-amm/issues/12" />);
+
+    fireEvent.click(screen.getByRole("button", { name: /run simulation/i }));
+    await waitFor(() => expect(screen.getByText(/verdict/i)).toBeTruthy());
+
+    const xLink = screen.getByRole("link", { name: /share on x/i });
+    const href = xLink.getAttribute("href") ?? "";
+    expect(href).toContain("simulate");
+    expect(href).toContain(encodeURIComponent("sparkfun-labs/pm-amm#12"));
+  });
+
   it("offers to open a market on the simulated issue", async () => {
     vi.stubGlobal("fetch", mockGitHub());
     const onCreateMarket = vi.fn();
