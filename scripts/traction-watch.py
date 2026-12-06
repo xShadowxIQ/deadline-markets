@@ -11,6 +11,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -34,18 +35,31 @@ def fetch_replies():
     ]
 
 
+def run_report(attempts=3, delay=45):
+    """Run the chain report, retrying while the public RPC is busy."""
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            subprocess.run(
+                ["node", "scripts/traction-report.cjs"],
+                cwd=ROOT,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+                timeout=300,
+                text=True,
+                env={**os.environ, "TRACTION_REPORT_FILE": str(REPORT)},
+            )
+            return json.loads(REPORT.read_text())
+        except Exception as error:  # noqa: BLE001
+            last_error = error
+            if attempt < attempts - 1:
+                time.sleep(delay)
+    raise last_error
+
+
 try:
-    subprocess.run(
-        ["node", "scripts/traction-report.cjs"],
-        cwd=ROOT,
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        timeout=150,
-        text=True,
-        env={**os.environ, "TRACTION_REPORT_FILE": str(REPORT)},
-    )
-    report = json.loads(REPORT.read_text())
+    report = run_report()
     current = {
         "uniqueThirdPartyWallets": int(report["uniqueThirdPartyWallets"]),
         "thirdPartySwapCount": int(report["thirdPartySwapCount"]),
@@ -53,9 +67,18 @@ try:
         "thirdPartyVolumeUsdc": report.get("pmAmmMetrics", {}).get("thirdPartyVolumeUsdc", 0),
     }
     replies = fetch_replies()
-except Exception as error:
-    print(f"Deadline monitor failed: {error}", file=sys.stderr)
-    raise SystemExit(1)
+except Exception as error:  # noqa: BLE001
+    # A busy public RPC must not break the monitor: keep the last known report,
+    # say plainly that it is stale, and let the next tick pick it up.
+    stale = ""
+    if REPORT.exists():
+        try:
+            previous_report = json.loads(REPORT.read_text())
+            stale = f" Keeping the last known report from {previous_report.get('generatedAt')}."
+        except Exception:
+            stale = ""
+    print(f"Deadline monitor: chain read failed ({error}).{stale}", file=sys.stderr)
+    raise SystemExit(0)
 
 previous = None
 if STATE.exists():

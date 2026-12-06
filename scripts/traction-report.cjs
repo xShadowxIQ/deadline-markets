@@ -20,10 +20,10 @@ const MARKET_DATA_SIZE = 443;
 async function discoverTargets(client) {
   const bs58Module = require("bs58");
   const bs58 = bs58Module.default || bs58Module;
-  const accounts = await client.program.account.market.all([
+  const accounts = await withRpcRetry(() => client.program.account.market.all([
     { dataSize: MARKET_DATA_SIZE },
     { memcmp: { offset: MARKET_NAME_OFFSET, bytes: bs58.encode(Buffer.from("deadline:")) } },
-  ]);
+  ]));
   const targets = [];
   for (const entry of accounts) {
     const bytes = entry.account.name;
@@ -43,6 +43,23 @@ async function discoverTargets(client) {
 }
 const excluded = new Set([external.wallet, lifecycle.wallet, ...(process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)]);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Retry an RPC call while the public devnet endpoint rate-limits us. */
+async function withRpcRetry(operation, attempts = 6, baseDelay = 800) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error;
+      const message = String(error?.message ?? error);
+      const retryable = message.includes("429") || message.includes("rate limit") || message.includes("Too many requests");
+      if (!retryable || attempt === attempts - 1) throw error;
+      await sleep(baseDelay * (2 ** attempt));
+    }
+  }
+  throw lastError;
+}
 
 function usdcLegRawDelta(tx, owner) {
   const mint = USDC_MINT.toBase58();
@@ -74,7 +91,7 @@ async function main() {
     const signatures = [];
     let before;
     while (true) {
-      const page = await connection.getSignaturesForAddress(new PublicKey(target.pda), { limit: 1000, before });
+      const page = await withRpcRetry(() => connection.getSignaturesForAddress(new PublicKey(target.pda), { limit: 1000, before }));
       signatures.push(...page);
       if (page.length < 1000) break;
       before = page[page.length - 1].signature;
@@ -82,17 +99,10 @@ async function main() {
     for (const item of signatures) {
       if (item.err || scannedSignatures.has(item.signature)) continue;
       scannedSignatures.add(item.signature);
-      let tx;
-      for (let attempt = 0; attempt < 4; attempt += 1) {
-        try {
-          tx = await connection.getParsedTransaction(item.signature, { maxSupportedTransactionVersion: 0 });
-          break;
-        } catch (error) {
-          if (attempt === 3) throw error;
-          await sleep(500 * (2 ** attempt));
-        }
-      }
+      const tx = await withRpcRetry(() => connection.getParsedTransaction(item.signature, { maxSupportedTransactionVersion: 0 }));
       if (!tx || tx.meta?.err) continue;
+      // Pace the public RPC: a burst of transaction reads is what triggers 429s.
+      await sleep(150);
       const feePayer = tx.transaction.message.accountKeys[0]?.pubkey?.toBase58();
       if (!feePayer) continue;
       const txSwaps = [];
