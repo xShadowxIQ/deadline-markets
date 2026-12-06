@@ -81,6 +81,20 @@ describe("trade slippage bound", () => {
     expect(swap.mock.calls[0][3]).toBe(Math.floor(1_951_000 * 0.99));
   });
 
+  it("tells the page when it is using the chain", async () => {
+    quoteSwap.mockReturnValue({ out: 1_951_000, fee: 20_000 });
+    const swap = vi.fn(async (..._args: unknown[]) => "swapSignature");
+    const client = { fetchMarket: vi.fn(async () => "fresh"), send: { swap } };
+    const onTradingChange = vi.fn();
+    render(<TradePanel market={makeMarket() as never} wallet={makeWallet(client) as never} onChanged={vi.fn(async () => {})} notify={vi.fn()} onTradingChange={onTradingChange} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /buy yes/i }));
+
+    await waitFor(() => expect(swap).toHaveBeenCalledTimes(1));
+    expect(onTradingChange).toHaveBeenCalledWith(true);
+    await waitFor(() => expect(onTradingChange).toHaveBeenCalledWith(false));
+  });
+
   it("funds the wallet first and stops when funding fails", async () => {
     quoteSwap.mockReturnValue({ out: 1_951_000, fee: 20_000 });
     const swap = vi.fn(async (..._args: unknown[]) => "swapSignature");

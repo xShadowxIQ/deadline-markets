@@ -11,11 +11,13 @@ type Wallet = ReturnType<typeof useBurnerWallet>;
 type Side = "yes" | "no";
 type Mode = "buy" | "sell";
 
-export function TradePanel({ market, wallet, onChanged, notify }: {
+export function TradePanel({ market, wallet, onChanged, notify, onTradingChange }: {
   market: DeadlineMarket;
   wallet: Wallet;
   onChanged: () => Promise<void>;
   notify: (message: string, tone?: "success" | "error") => void;
+  /** Lets the page pause its background chain reads while a trade is in flight. */
+  onTradingChange?: (busy: boolean) => void;
 }) {
   const [side, setSide] = useState<Side>("yes");
   const [mode, setMode] = useState<Mode>("buy");
@@ -58,6 +60,7 @@ export function TradePanel({ market, wallet, onChanged, notify }: {
     if (!client || !quote || rawAmount <= 0 || balanceError) return;
     setLoading(true);
     setError("");
+    onTradingChange?.(true);
     try {
       // First trade funds the burner wallet; browsing never does.
       const funded = await wallet.fundIfNeeded();
@@ -82,11 +85,12 @@ export function TradePanel({ market, wallet, onChanged, notify }: {
       await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
     } catch (caught) {
       setError(friendlyError(caught));
-    } finally { setLoading(false); }
+    } finally { setLoading(false); onTradingChange?.(false); }
   };
 
   const claim = async () => {
     if (!client) return;
+    onTradingChange?.(true);
     setLoading(true);
     setError("");
     try {
@@ -95,7 +99,7 @@ export function TradePanel({ market, wallet, onChanged, notify }: {
       notify("Winnings claimed · mUSDC is back in your wallet");
       await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
     } catch (caught) { setError(friendlyError(caught)); }
-    finally { setLoading(false); }
+    finally { setLoading(false); onTradingChange?.(false); }
   };
 
   if (market.state.resolved) {
