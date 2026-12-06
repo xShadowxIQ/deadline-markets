@@ -41,9 +41,10 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
 
   useEffect(() => {
     let active = true;
-    if (!wallet.client) return () => { active = false; };
+    const client = wallet.client;
+    if (!client) return () => { active = false; };
     // One RPC pass: derive the activity summary and the trade tape from it.
-    withRetries(() => withTimeout(fetchMarketTransactions(wallet.client, market.pda), 25_000, "market activity"), 3, 10_000)
+    withRetries(() => withTimeout(fetchMarketTransactions(client, market.pda), 25_000, "market activity"), 3, 10_000)
       .then((result) => {
         if (!active) return;
         setActivity(summarizeActivity(result, { creatorWallet: market.authority }));
