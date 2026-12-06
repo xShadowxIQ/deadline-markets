@@ -37,6 +37,10 @@ PREDICT’s MIT-licensed SDK, burner-wallet example, and exact-quote helper are 
 
 PREDICT supplies the financial primitive: instant two-sided liquidity, time-decaying AMM reserves, outcome tokens, collateralized settlement, and claims. Deadline adds the user and evidence layer instead of rebuilding an AMM. This submission targets both the main track and the **Best use of the pm-AMM by PREDICT** bounty.
 
+The wedge is on the sponsor’s own list: PREDICT’s builder brief names, under **Apps**, *"a market on every GitHub issue or tweet"* ([predict-pm-amm.dev/hackathon.md](https://predict-pm-amm.dev/hackathon.md)). We built the issue half, end to end.
+
+`JUDGING-SCORECARD.md` in the repo maps every published judging criterion — main track and sponsor bounty — to the surface and artifact that answers it, including the one criterion we currently fail (third-party traction).
+
 ## Why the pm-AMM (PREDICT bounty criteria)
 
 PREDICT’s pm-AMM prices binary outcome tokens with **uniform loss-versus-rebalancing**: an LP’s expected loss to arbitrage stays a constant fraction of pool value at any price. The dynamic schedule `Lₜ = L₀√(T−t)` withdraws liquidity as expiry nears, so expected pool value decays linearly instead of collapsing, and the withdrawn liquidity is released to LPs continuously.
@@ -46,7 +50,7 @@ PREDICT’s pm-AMM prices binary outcome tokens with **uniform loss-versus-rebal
 - **vs. LMSR:** Hanson-style scoring rules price a state from a scalar pool; they do not give binary outcome tokens continuous two-sided LP liquidity that earns a fee while the market runs.
 - **vs. parimutuel:** parimutuel needs stakes pooled and odds equalized at settlement; pm-AMM markets trade continuously, settle 1 winning token = 1 USDC, and check vault solvency on every swap.
 
-Depth of integration: `createMarket` (binary, custom deadline, seeded liquidity) · exact time-aware quote from the SDK math · `swap` with a 1% slippage bound · `resolve` · `claim`—PREDICT’s 34 instructions and 266 tests, same program ID on devnet and mainnet.
+Depth of integration: `createMarket` (binary, custom deadline, seeded liquidity) · exact time-aware quote from the SDK math · `swap` with a 1% slippage bound · `depositLiquidity` / `withdrawLiquidity` / permissionless `accrue` (dC_t release) / `claimLpResiduals` · `resolve` · `claim`—PREDICT’s 34 instructions and 266 tests, same program ID on devnet and mainnet. A live 10 mUSDC liquidity deposit credited **+10.197 LP shares** with a baseline → mutation → read-back diff in `artifacts/lp-proof.json`; the app’s pre-deposit quote (~10.19 shares) matched the chain.
 
 Model caveat, stated plainly: the pm-AMM paper notes it is optimal for random-walk-like scores and less so for one-off surprises. We use it for its liquidity and LVR properties on binary markets with deterministic, verifiable resolution—not because a deadline close is a perfect random walk. Sources: [pm-AMM docs](https://predict-pm-amm.dev/) and the [Paradigm paper](https://www.paradigm.xyz/writing/pm-amm).
 

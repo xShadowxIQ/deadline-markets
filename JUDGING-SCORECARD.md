@@ -1,0 +1,58 @@
+# Judging scorecard
+
+How this submission answers each **published** criterion, where the evidence lives, and what is still missing. Nothing here is a self-assessment of quality — every row points at something a judge can open.
+
+Sources, re-read on **Dec 5, 2026**:
+
+- Main track rules and judging: <https://hackathons.solana.com/hackathons/perps-and-prediction-markets#rules>
+- Sponsor brief and judging notes (PREDICT): <https://predict-pm-amm.dev/hackathon.md>
+- Sponsor project page (paper, deployed program, limitations): <https://predict-pm-amm.dev/>
+
+---
+
+## Main track — Solana Foundation, $50,000
+
+Published judging question: *"could this be a real product that people will actually use?"* Judges look for **a real user and problem, a working end-to-end demo, a reason it belongs on Solana, and quality of execution**.
+
+| Criterion | Our answer | Surface | Evidence | Status |
+|---|---|---|---|---|
+| Real user and problem | Teams, bounty hunters and open-source maintainers who need a market on **someone else's** deadline — not their own | [App](https://xshadowxiq.github.io/deadline-markets/), [Why this exists](README.md#why-this-exists) | The live board's first market is on `sparkfun-labs/pm-amm#12`, an issue Deadline does not control | **Proven** (problem); **gap** (users — see traction) |
+| Working end-to-end demo | Burner wallet → create market → swap → provide liquidity → evidence check → on-chain resolution → claim | [App](https://xshadowxiq.github.io/deadline-markets/), [88-second walkthrough](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4) | [`artifacts/devnet-e2e.json`](artifacts/devnet-e2e.json) (create → trade → resolve → claim, 0 YES tokens left), [`artifacts/lp-proof.json`](artifacts/lp-proof.json) (one deposit, read-back diff), [`artifacts/external-demo.json`](artifacts/external-demo.json) | **Proven** |
+| Reason it belongs on Solana | Market state, settlement, fees and the outcome are public on-chain; the resolution rule travels inside the on-chain market name; no private database needed for the market lifecycle; every swap is solvency-checked by the program | [Why Solana + PREDICT](README.md#why-solana--predict), in-app `#why-pmamm` | [`artifacts/external-demo.json`](artifacts/external-demo.json), Solscan links in-product | **Proven** |
+| Quality of execution | 36 unit/component tests, browser suites at 1440/390/320 px, CI that builds and publishes, per-market on-chain activity read live, honest limits named before judges find them | [Repo](https://github.com/xShadowxIQ/deadline-markets), [Verify](README.md#verify) | CI run `47584999371` green, `artifacts/browser-check.json` | **Proven** |
+
+---
+
+## Sponsor bounty — "Best use of the pm-AMM by PREDICT" ($1,000)
+
+The sponsor's brief asks for **a working app anyone can open and use** (deployed URL, burner wallets so the jury can trade in one tap) with **an interesting use case for prediction markets**, and names the areas it wants built on: *"resolution, multi-outcome coherence, apps, tooling"*.
+
+| Criterion | Our answer | Surface | Evidence | Status |
+|---|---|---|---|---|
+| Working app, one tap | Deployed devnet app; the browser burner wallet is created and funded automatically on first load, so no extension and no manual devnet setup | App header, funding banner | [`src/lib/burner.ts`](src/lib/burner.ts), visible fallback if the faucet refuses | **Proven** |
+| Interesting use case | Any public GitHub issue becomes a YES/NO "will it close by the deadline?" market. The sponsor's own brief lists this idea under **Apps**: *"a market on every GitHub issue or tweet"* — we built the issue half | [Why this exists](README.md#why-this-exists), in-app | Live external market on `sparkfun-labs/pm-amm#12` | **Proven** |
+| Depth of pm-AMM integration | `createMarket`, `swap` (both legs), `depositLiquidity`, `withdrawLiquidity`, permissionless `accrue` (dC_t release), `claimLpResiduals`, `resolve`, `claimWinnings`, `redeemPair` — all through PREDICT's SDK, with the PM math used for quotes, pool value, daily LVR and LP shares | [LP panel](README.md#provide-liquidity-and-the-one-known-pm-amm-limit) | [`artifacts/lp-proof.json`](artifacts/lp-proof.json): one 10 mUSDC deposit credited **+10.197 LP shares**, and the app's pre-sign quote (~10.19 shares) matched the chain | **Proven** |
+| Why the pm-AMM | Uniform LVR across price and time, `Lₜ = L₀√(T−t)` decay, liquidity released to LPs continuously, on-chain solvency check per swap — plus the honest caveat that the model is weaker for one-off surprises | [Why the pm-AMM](README.md#why-the-pm-amm-not-a-side-feature), in-app `#why-pmamm` | Video card and app section | **Proven** |
+| Product today | A deployed app with real markets, real trades, real liquidity and real settlement on devnet | [App](https://xshadowxiq.github.io/deadline-markets/) | [`artifacts/traction.json`](artifacts/traction.json), [`artifacts/traction-live.json`](artifacts/traction-live.json) | **Proven** |
+| Standalone potential | Any public issue in any repo is a market candidate; the codec and resolver are generic, so the same front end could point at the mainnet program with no code change. Open-sourced under MIT | [Standalone potential](README.md#standalone-potential) | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) | **Partial** — mainnet deployment is out of scope for this devnet submission |
+| Third-party traction | **0 third-party wallets, 0 swaps, 0 volume, 0 fees.** The project's own 4 swaps (4.95 mUSDC volume, 0.099 mUSDC fees) are excluded and labelled | [`artifacts/traction.json`](artifacts/traction.json) | Chain-decoded, regenerated on every publish | **GAP — ours, and the largest one** |
+
+---
+
+## Known risks to our own score
+
+Stated here so a judge does not have to find them:
+
+- **Traction is zero outside our own wallets.** The chain contains no third-party trade yet. The chain-decoded number is published rather than described, and it updates automatically.
+- **Self-referential risk.** A team trading its own issue can influence both the forecast and the outcome. V1 therefore focuses on public bounty and cross-team issues, and the self-owned case in the demo is labelled a mechanics test, not external usage.
+- **The resolution authority is centralized.** The UI proposes the GitHub-derived outcome, but the creator can still submit the other outcome on-chain from another client. There is no dispute or timeout path in V1.
+- **The faucet and public RPC can rate-limit a visitor.** The funding banner shows a copy-address, a SOL faucet, the PREDICT faucet and a retry, so the judge path cannot die silently at step 1.
+- **PREDICT's own limits are inherited.** Single-key upgrade authority, no third-party audit, centralized resolution, and a `deposit_liquidity` compute-unit limit in pools far from 50% ([pm-amm#12](https://github.com/sparkfun-labs/pm-amm/issues/12)). Deadline explains the last one in plain language instead of showing a raw program error.
+
+---
+
+## Verify in three minutes
+
+1. Open the external market: <https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821> — its subject is an issue Deadline does not control.
+2. Buy YES or NO with a few test mUSDC, then open the Solscan link in the app.
+3. Read the traction artifact: [`artifacts/traction.json`](artifacts/traction.json) — the honest number, including the zeros and the exclusions.

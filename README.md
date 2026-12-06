@@ -13,6 +13,12 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 
 ## Why this exists
 
+**Software teams miss their own deadlines constantly, and nothing on-chain prices that risk.** A GitHub issue is a public, dated, verifiable promise. Deadline turns any public issue into a YES/NO market on PREDICT's pm-AMM: *"will `owner/repo#issue` close by `<UTC date>`?"*
+
+The wedge is on the sponsor's own list: PREDICT's builder brief names, under **Apps**, *"a market on every GitHub issue or tweet"* ([predict-pm-amm.dev/hackathon.md](https://predict-pm-amm.dev/hackathon.md)). We built the issue half, end to end.
+
+See [`JUDGING-SCORECARD.md`](JUDGING-SCORECARD.md) for how each published judging criterion is answered, and which one we still fail.
+
 Public bounties and cross-team dependencies have a forecast problem: contributors and downstream teams need a signal about whether promised work will land. Deadline makes that forecast explicit and priced, with a public issue receipt for the evidence check. The target user is a bounty funder, an external contributor, or a team waiting on another team’s deliverable.
 
 The wedge is deliberately narrow: **a market on a public bounty or cross-team GitHub issue, with its resolution rule stored in the market itself.** This focus reduces the most direct self-dealing incentive of betting on work you completely control, although maintainers still control issue state.
@@ -185,7 +191,7 @@ The self-owned six-minute resolution demo is only a deterministic mechanics test
 - GitHub’s unauthenticated API rate limit is 60 requests/hour/IP. A 403/rate-limit during an evidence check produces a visible error, submits no outcome, and suggests retrying later or from another network; chain reading still works.
 - The public devnet RPC and PREDICT faucet can rate-limit visitors.
 - Resolution is creator-submitted, not dispute-protected or trustless.
-- No LP dashboard or historical chart yet; the shipped wedge is issue markets and their complete settlement loop.
+- No historical price chart yet; the LP panel shows live pool value, expected daily LVR, your position and pending residuals, and supports deposit, accrual, residual claims and withdrawal.
 
 ## Open-source components
 

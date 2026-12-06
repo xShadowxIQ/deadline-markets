@@ -46,7 +46,7 @@ Live devnet demo: https://xshadowxiq.github.io/deadline-markets/
 ```
 Deadline is a prediction market for public bounties and cross-team GitHub deadlines: a market on one issue answers "will this close by the deadline?"
 
-Why it exists: bounty funders, dependent teams and contributors price delivery risk differently, but today the forecast lives in a status update. Deadline makes it explicit and tradable, with the evidence public.
+Why it exists: bounty funders, dependent teams and contributors price delivery risk differently, but today the forecast lives in a status update. Deadline makes it explicit and tradable, with the evidence public. The wedge is on the sponsor's own list: PREDICT's builder brief names, under Apps, "a market on every GitHub issue or tweet" — we built the issue half.
 
 How it works: a public GitHub issue becomes a PREDICT binary market whose name encodes the resolution rule (deadline:owner/repo#issue). Traders buy YES or NO through PREDICT's pm-AMM with exact time-aware quotes and a 1% slippage bound. After expiry, the app replays the issue's closed/reopened timeline through the exact on-chain deadline and proposes the outcome; the market creator submits it on-chain and winners claim 1 USDC per winning token.
 
@@ -54,7 +54,7 @@ Why the pm-AMM, and not something else: outcome tokens pay $1 or $0, and a Unisw
 
 Why Solana: market state, liquidity, settlement and the resolution rule are public on-chain, there is no private market registry, small markets stay cheap, and anyone can discover and price them.
 
-Built during the hackathon: everything — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer, the test suite (22 tests), the devnet create→trade→resolve→claim harness, the 88-second walkthrough and the deployment.
+Built during the hackathon: everything — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (36 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the 88-second walkthrough and the deployment.
 
 Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own wallet's 4 swaps / 4.95 mUSDC volume / 0.099 mUSDC in fees are excluded and labelled as such in artifacts/traction.json. We publish the raw numbers rather than projections, and a 30-minute monitor reports real on-chain changes.
 
@@ -69,6 +69,7 @@ Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/
 Source:        https://github.com/xShadowxIQ/deadline-markets
 External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
+Scorecard:     https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md
 ```
 
 ## Tech stack
@@ -76,7 +77,7 @@ Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifact
 ```
 React 19 + TypeScript + Vite · @pm-amm/sdk 0.2.0 (PREDICT) · @solana/web3.js · @anchor-lang/core
 Solana devnet (program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y) · GitHub REST API
-Vitest + Testing Library (22 tests) · Playwright browser regressions · GitHub Actions + Pages
+Vitest + Testing Library (36 tests) · Playwright browser regressions · GitHub Actions + Pages
 ```
 
 ## Before you hit submit
