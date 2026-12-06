@@ -54,22 +54,41 @@ describe("on-chain Deadline market decoding", () => {
     ]);
   });
 
-  it("reads known markets directly instead of scanning the whole program", async () => {
+  it("reads known markets in one batched request instead of scanning the program", async () => {
     const pda = Keypair.generate().publicKey;
     const all = vi.fn().mockResolvedValue([]);
-    const fetchMarket = vi.fn().mockResolvedValue(account("deadline:acme/rocket#7"));
-    const client = { program: { account: { market: { all } } }, fetchMarket };
+    const fetchMultiple = vi.fn().mockResolvedValue([account("deadline:acme/rocket#7")]);
+    const client = { program: { account: { market: { all, fetchMultiple } } } };
     const markets = await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
     expect(all).not.toHaveBeenCalled();
-    expect(fetchMarket).toHaveBeenCalledTimes(1);
+    expect(fetchMultiple).toHaveBeenCalledTimes(1);
+    expect(fetchMultiple.mock.calls[0][0]).toHaveLength(1);
     expect(markets[0]?.issue).toEqual({ owner: "acme", repo: "rocket", number: 7 });
   });
 
-  it("falls back to the full scan when a cached market cannot be read", async () => {
+  it("lets a throttled batched read through so the caller can retry", async () => {
     const pda = Keypair.generate().publicKey;
     const all = vi.fn().mockResolvedValue([]);
-    const fetchMarket = vi.fn().mockRejectedValue(new Error("429"));
-    const client = { program: { account: { market: { all } } }, fetchMarket };
+    const fetchMultiple = vi.fn().mockRejectedValue(new Error("429 Connection rate limits exceeded"));
+    const client = { program: { account: { market: { all, fetchMultiple } } } };
+    await expect(fetchDeadlineMarkets(client as never, [pda.toBase58()])).rejects.toThrow("429");
+    expect(all).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the full scan when the batched read fails permanently", async () => {
+    const pda = Keypair.generate().publicKey;
+    const all = vi.fn().mockResolvedValue([]);
+    const fetchMultiple = vi.fn().mockRejectedValue(new Error("Invalid public key"));
+    const client = { program: { account: { market: { all, fetchMultiple } } } };
+    await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
+    expect(all).toHaveBeenCalled();
+  });
+
+  it("falls back to the full scan when the batched read returns nothing", async () => {
+    const pda = Keypair.generate().publicKey;
+    const all = vi.fn().mockResolvedValue([]);
+    const fetchMultiple = vi.fn().mockResolvedValue([null]);
+    const client = { program: { account: { market: { all, fetchMultiple } } } };
     await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
     expect(all).toHaveBeenCalled();
   });

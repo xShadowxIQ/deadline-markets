@@ -71,6 +71,8 @@ interface MarketAccountNamespace {
     all(filters: (
       { dataSize: number } | { memcmp: { offset: number; bytes: string } }
     )[]): Promise<MarketAccountResult[]>;
+    /** Anchor's batched account read: one RPC request for many accounts. */
+    fetchMultiple(pdas: PublicKey[]): Promise<(MarketAccount | null)[]>;
   };
 }
 
@@ -138,16 +140,24 @@ export async function fetchDeadlineMarkets(
   knownPdas?: string[],
 ): Promise<DeadlineMarket[]> {
   if (knownPdas && knownPdas.length > 0) {
-    // Light path: one account read per known market, no program-wide scan.
-    const fetched = await Promise.all(knownPdas.map(async (pda) => {
-      try {
-        const account = await client.fetchMarket(new PublicKey(pda));
-        return account ? toDeadlineMarket(new PublicKey(pda), account) : null;
-      } catch {
-        return null;
-      }
-    }));
-    const markets = fetched.filter((market): market is DeadlineMarket => market !== null);
+    // Light path: one batched account read for every known market. A single
+    // request keeps us well inside the public RPC's request budget, which a
+    // per-market read loop would not.
+    const namespace = client.program.account as unknown as MarketAccountNamespace;
+    const pdas = knownPdas.map((pda) => new PublicKey(pda));
+    let accounts: (MarketAccount | null)[];
+    try {
+      accounts = await namespace.market.fetchMultiple(pdas);
+    } catch (error) {
+      // A throttled endpoint will not be helped by the heavier program scan:
+      // let the caller retry with backoff. A permanent failure falls back.
+      const message = String((error as Error)?.message ?? error);
+      if (message.includes("429") || message.toLowerCase().includes("rate limit")) throw error;
+      accounts = [];
+    }
+    const markets = accounts
+      .map((account, index) => (account ? toDeadlineMarket(pdas[index], account) : null))
+      .filter((market): market is DeadlineMarket => market !== null);
     if (markets.length > 0) return markets.sort((a, b) => b.startTs - a.startTs);
   }
   const namespace = client.program.account as unknown as MarketAccountNamespace;

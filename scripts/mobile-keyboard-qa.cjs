@@ -18,14 +18,19 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
   const report = { generatedAt: new Date().toISOString(), target: APP, viewport: "390x844", checks: {}, notes: [] };
 
   try {
+    console.log("step: goto home");
     await page.goto(APP, { waitUntil: "domcontentloaded" });
+    console.log("step: wait for market rows");
     await page.locator(".market-row").first().waitFor({ timeout: 120_000 });
+    console.log("step: market rows present");
     await page.waitForTimeout(3000);
     report.checks.mobileHomeWidthFits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     await page.screenshot({ path: path.join(ARTIFACTS, "mobile-home.png"), fullPage: false, timeout: 120_000 });
 
+    console.log("step: goto market");
     await page.goto(`${APP}#/market/202847948557821`, { waitUntil: "domcontentloaded" });
-    await page.locator(".trade-panel").waitFor({ timeout: 60_000 });
+    await page.locator(".trade-panel").waitFor({ timeout: 120_000 });
+    console.log("step: trade panel present");
     await page.waitForTimeout(3000);
     report.checks.mobileMarketWidthFits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     await page.screenshot({ path: path.join(ARTIFACTS, "mobile-market.png"), fullPage: false, timeout: 120_000 });
@@ -39,8 +44,20 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
 
     // Keyboard reachability on a desktop viewport.
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    console.log("step: desktop home");
+    const consoleLines = [];
+    desktop.on("console", (message) => consoleLines.push(`${message.type()}: ${message.text().slice(0, 160)}`));
+    desktop.on("pageerror", (error) => consoleLines.push(`pageerror: ${error.message.slice(0, 160)}`));
     await desktop.goto(APP, { waitUntil: "domcontentloaded" });
-    await desktop.locator(".market-row").first().waitFor({ timeout: 60_000 });
+    try {
+      await desktop.locator(".market-row").first().waitFor({ timeout: 45_000 });
+      console.log("step: desktop rows present");
+    } catch {
+      console.log("step: desktop board did not render");
+      console.log("desktop body:", (await desktop.locator("body").innerText()).replace(/\n+/g, " | ").slice(0, 400));
+      console.log("desktop console:", consoleLines.slice(0, 8));
+      throw new Error("desktop board did not render");
+    }
     const focusOrder = [];
     for (let i = 0; i < 12; i += 1) {
       await desktop.keyboard.press("Tab");
