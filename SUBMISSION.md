@@ -89,6 +89,8 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 
 ## Verification evidence
 
+`artifacts/README.md` indexes every proof file with the command that regenerates it, so a reviewer can go straight from a claim to the artifact that supports it.
+
 - 20 unit and component tests passing locally and in GitHub Actions.
 - Server-side RPC filtering returns only Deadline markets instead of downloading thousands of unrelated PREDICT accounts.
 - Strict TypeScript and production Vite build passing.

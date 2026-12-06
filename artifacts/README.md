@@ -1,0 +1,56 @@
+# Artifacts — what each file proves
+
+Everything here is regenerated from Solana, GitHub or a live browser run. The current demo video is
+`deadline-demo-v3.mp4` (89 seconds, also published as release **v1.5.0**).
+
+## The demo video
+
+| File | What it is |
+|---|---|
+| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 89-second walkthrough.** Cards plus ten captured app frames: board, live traction panel, external market with a pm-AMM quote, chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
+| [`deadline-demo-v3.json`](deadline-demo-v3.json) | Manifest: duration, segment list, and the source numbers the cards were built from. |
+| [`deadline-demo-v3-qc.json`](deadline-demo-v3-qc.json) | Automated QC: one frame sampled per second, pixel-variance check, `blankSeconds: []`. |
+
+## On-chain proof
+
+| File | What it proves |
+|---|---|
+| [`devnet-e2e.json`](devnet-e2e.json) | Full lifecycle: create → trade YES → close the GitHub issue → resolve YES → claim (0 YES tokens left afterwards). Real signatures. |
+| [`lp-proof.json`](lp-proof.json) | One liquidity deposit: baseline → mutation → read-back diff. 10 mUSDC credited **+10.197 LP shares**; the app's pre-deposit quote (~10.19 shares) matched the chain. |
+| [`external-demo.json`](external-demo.json) | The external market on `sparkfun-labs/pm-amm#12` — an issue Deadline does not control. |
+| [`resolution-demo-final.json`](resolution-demo-final.json) | The controlled self-owned resolution case (labelled a mechanics test, not external adoption). |
+
+## Auditable numbers
+
+| File | What it measures |
+|---|---|
+| [`traction.json`](traction.json) | Chain-decoded traction across **all** Deadline markets: third-party wallets/swaps/volume/fees, with project-wallet trades excluded and listed separately. Regenerate with `node scripts/traction-report.cjs`. |
+| [`traction-live.json`](traction-live.json) | The monitor's latest run of the same report; only written from a complete chain read. |
+| [`markets.json`](markets.json) | The public API payload (also served live at `/markets.json`): market id, PDA, on-chain rule, issue URL, deadline, price, resolution state, creator, explorer link, activity. |
+
+## Live browser evidence
+
+| File | What it shows |
+|---|---|
+| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 20 checks, per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. |
+| [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser gets a funded burner wallet and a live pm-AMM quote. |
+| [`simulator-live.json`](simulator-live.json) | The rule simulator against the real GitHub API: open issue → NO, closed issue after its close → YES, the same issue at a deadline before its close → NO marked *after the deadline — not counted*. |
+| [`simulator-funnel-live.json`](simulator-funnel-live.json) / [`simulator-to-market.png`](simulator-to-market.png) | One click from a simulated issue to a market form prefilled with it. |
+| [`trade-tape-live.png`](trade-tape-live.png) | The trade tape on the live site: each swap decoded from chain with direction, size, trader and time. |
+| [`traction-panel-live.png`](traction-panel-live.png) | The in-product traction panel: third-party numbers and the project's own trades shown as excluded. |
+| [`browser-check.json`](browser-check.json) | The standing browser suite: overflow at 1440/390/320, trust-boundary copy, judge path, pm-AMM section, activity, share controls, LP panel, simulator, trade tape, traction panel. |
+| `browser-faucet-check.json`, `browser-race-check.json` | Simulated faucet-cap and create-race regressions. |
+| `deadline-desktop.png`, `deadline-mobile.png`, `deadline-create-modal.png` | Screenshots of the current UI. |
+
+## Regenerating
+
+```bash
+node scripts/traction-report.cjs        # -> artifacts/traction.json
+node scripts/publish-markets-api.cjs     # -> public/markets.json + artifacts/markets.json
+node scripts/judge-path-check.cjs        # -> artifacts/judge-path-report.json (+ screenshots)
+node scripts/fresh-visitor-check.cjs     # -> artifacts/fresh-visitor.json
+node scripts/simulator-live-check.cjs    # -> artifacts/simulator-live.json
+node scripts/simulator-funnel-check.cjs  # -> artifacts/simulator-funnel-live.json
+node scripts/lp-proof.cjs                # -> artifacts/lp-proof.json (writes on-chain)
+node scripts/record-frames.cjs && node scripts/make-video-v3.cjs && node scripts/video-qc.cjs
+```
