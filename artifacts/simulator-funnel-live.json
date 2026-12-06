@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-06T02:57:50.433Z",
+  "target": "https://xshadowxiq.github.io/deadline-markets/#/simulate",
+  "methodology": "Live browser run against the deployed app and the real GitHub REST API: simulate a real issue, then use the in-panel action to open the market form and check the issue URL was prefilled.",
+  "issue": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+  "verdict": "NO",
+  "checks": {
+    "simulationRan": true,
+    "createActionVisible": true,
+    "marketFormOpenedPrefilled": true,
+    "noPageErrors": true
+  },
+  "prefilledIssueUrl": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+  "screenshot": "artifacts/simulator-to-market.png",
+  "pageErrors": []
+}

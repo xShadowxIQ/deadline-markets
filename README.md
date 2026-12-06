@@ -36,7 +36,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Read live pm-AMM activity per market—traders, swaps, USDC volume and swap fees—straight from on-chain swap instructions.
 - Share any market in one click to X or Telegram, or copy its link—built so visitors can pull other traders in.
 - Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
-- Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain. Live-checked against the real GitHub API in [`artifacts/simulator-live.json`](artifacts/simulator-live.json): an open issue → NO, a closed issue judged after its close → YES, and the same issue judged at a deadline before its close → NO with the close marked *after the deadline — not counted*.
+- Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain. Live-checked against the real GitHub API in [`artifacts/simulator-live.json`](artifacts/simulator-live.json): an open issue → NO, a closed issue judged after its close → YES, and the same issue judged at a deadline before its close → NO with the close marked *after the deadline — not counted*. When the verdict looks interesting, one button opens the market form with that issue prefilled — verified live in [`artifacts/simulator-funnel-live.json`](artifacts/simulator-funnel-live.json).
 
 ## Deterministic resolution rule
 
@@ -168,7 +168,7 @@ The claim left **0 YES tokens** in the integration wallet, confirming that settl
 2. Wait for the temporary devnet wallet. If automatic funding is rate-limited, follow the visible copy-address, faucet, and retry banner.
 3. Buy YES or NO with 1–5 mUSDC and open the confirmed Solscan transaction.
 4. Inspect the external GitHub issue, the exact UTC deadline, and the evidence-resolution trust boundary.
-5. Open the [rule simulator](#/simulate) and paste any public issue — it replays the close/reopen history against a date you choose and shows the verdict with the events it counted.
+5. Open the [rule simulator](#/simulate) and paste any public issue — it replays the close/reopen history against a date you choose and shows the verdict with the events it counted; hit **Create a market on this issue** and the market form opens prefilled.
 6. Optionally create a separate market on another open public issue. After expiry, the creator can check GitHub evidence and submit a resolution; winners can then claim.
 
 The self-owned six-minute resolution demo is only a deterministic mechanics test. It is not presented as external usage or as proof that self-controlled incentives are sound.
