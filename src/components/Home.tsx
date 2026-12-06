@@ -66,7 +66,7 @@ export function Home({ markets, loading, onCreate, client }: { markets: Deadline
         <li><span>3</span><p>Open the Solscan transaction and the GitHub issue it prices</p></li>
       </ol>
       <div className="judge-links">
-        <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.4.0/deadline-demo-v3.mp4">Watch the 89s demo</a>
+        <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.5.0/deadline-demo-v3.mp4">Watch the 89s demo</a>
         <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
         <a href="#why-pmamm">Why the pm-AMM</a>
         <a href="#/simulate">Test the resolution rule</a>

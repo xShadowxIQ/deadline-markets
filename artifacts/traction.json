@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T20:40:55.545Z",
+  "generatedAt": "2026-12-06T05:23:10.663Z",
   "network": "devnet",
   "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
   "excludedWallets": [
@@ -7,25 +7,45 @@
   ],
   "thirdPartySwapCount": 0,
   "uniqueThirdPartyWallets": 0,
-  "projectWalletSwapCount": 4,
+  "projectWalletSwapCount": 5,
   "pmAmmMetrics": {
     "thirdPartyVolumeUsdc": 0,
     "thirdPartySwapFeesUsdc": 0,
     "thirdPartyProtocolFeesUsdc": 0,
     "thirdPartyCreatorFeesUsdc": 0,
-    "projectVolumeUsdc": 4.95,
-    "projectSwapFeesUsdc": 0.099
+    "projectVolumeUsdc": 9.9,
+    "projectSwapFeesUsdc": 0.198
   },
   "marketsScanned": [
     {
+      "marketId": "154135206939723",
+      "pda": "VNo9oZeiyKUsVo5DGP2dmDfXwm3GyuVsJbLLZSzpBfa",
+      "issue": "https://github.com/xShadowxIQ/deadline-markets/issues/3",
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
+    },
+    {
       "marketId": "202847948557821",
       "pda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
-      "issue": "https://github.com/sparkfun-labs/pm-amm/issues/12"
+      "issue": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
     },
     {
       "marketId": "161751696497201",
       "pda": "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS",
-      "issue": "https://github.com/xShadowxIQ/deadline-markets/issues/2"
+      "issue": "https://github.com/xShadowxIQ/deadline-markets/issues/2",
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
+    },
+    {
+      "marketId": "160259475347661",
+      "pda": "GhvoLvsJa5YobubV6spFBGD4vKUJz7vzZZygZUbVetZA",
+      "issue": "https://github.com/xShadowxIQ/deadline-markets/issues/4",
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
+    },
+    {
+      "marketId": "233482415536131",
+      "pda": "Gx8zX2fRPK67rArbfiYdWTkWcwQ7x3Ea3EmFMGZzB93b",
+      "issue": "https://github.com/xShadowxIQ/deadline-markets/issues/1",
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
     }
   ],
   "thirdPartySwaps": []

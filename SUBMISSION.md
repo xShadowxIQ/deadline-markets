@@ -13,7 +13,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 ## Links
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
-- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.4.0/deadline-demo-v3.mp4
+- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.5.0/deadline-demo-v3.mp4
 - Source: https://github.com/xShadowxIQ/deadline-markets
 - External demo market (PREDICT issue #12): https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 - External-market proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/external-demo.json
@@ -21,7 +21,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 - Resolved mechanics test: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
 - Verified chain proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json
 
-**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 4.95 mUSDC pm-AMM volume and 0.099 mUSDC in swap fees. The auditable report is `artifacts/traction.json`.
+**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 9.90 mUSDC pm-AMM volume and 0.198 mUSDC in swap fees across all five markets. The auditable report is `artifacts/traction.json`.
 
 ## Short description
 
@@ -96,7 +96,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - A separate external market on `sparkfun-labs/pm-amm#12` has confirmed creation and trade signatures in `artifacts/external-demo.json`.
 - The 89-second captioned walkthrough shows the external market, a real UI trade, the pm-AMM liquidity panel, the rule simulator (verdict plus the GitHub events it counted), the on-chain trade tape, the live traction panel decoded from chain, the one-click path from a simulated issue to a market form, a settled market with its on-chain outcome, Solscan links, why Solana, why the pm-AMM, and the incentive caveat. Every shot is a captured frame that passes an automated blank-frame check (`artifacts/deadline-demo-v3-qc.json`: zero blank seconds).
 - `artifacts/traction.json` counts successful third-party swap instructions only; creator swaps and failed transactions are excluded.
-- The **product shows the same number**: the home page decodes swaps from chain for every market and reports third-party wallets, swaps, volume and fees, with the project's own trades in a separate, visibly excluded row (live evidence: `artifacts/traction-panel-live.png` — 0 third-party wallets, and 4 project swaps / 4.95 mUSDC / 0.099 mUSDC fees shown as excluded). The product and the audit use one rule, so they cannot disagree.
+- The **product shows the same number**: the home page decodes swaps from chain for every market and reports third-party wallets, swaps, volume and fees, with the project's own trades in a separate, visibly excluded row (live evidence: `artifacts/traction-panel-live.png` — 0 third-party wallets, with the project's own swaps shown in a separate excluded row). The product and the audit use one rule, so they cannot disagree.
 - The market page shows live pm-AMM activity read from chain—traders, swaps, USDC volume and swap fees—using the same methodology, so the product and the repo report cannot drift apart. A **recent-trades tape** decodes each successful swap instruction's direction and size (`USDC → NO 1.00`, `USDC → YES 2.00`) and shows the trader and timestamp; failed transactions never appear. Live evidence: `artifacts/trade-tape-live.png`.
 - Every market page has one-click share links (X intent, Telegram, copy link) so visitors can bring other traders in without needing an account on our side.
 - The LP panel uses PREDICT's `depositLiquidity`, `withdrawLiquidity`, permissionless `accrue` (dC_t release) and `claimLpResiduals`. A live 10 mUSDC deposit credited +10.197 LP shares with a baseline → mutation → read-back diff in `artifacts/lp-proof.json`; the app's pre-deposit quote (~10.19 shares) matched the chain.

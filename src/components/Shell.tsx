@@ -62,7 +62,7 @@ export function Footer() {
   return <footer className="site-footer">
     <Logo />
     <p>Software deadlines, settled with public evidence.</p>
-    <div><span>Solana devnet</span><span>Built on PREDICT pm-AMM</span><span>No real funds</span></div>
+    <div><span>Solana devnet</span><span>Built on PREDICT pm-AMM</span><span>No real funds</span><a href="/markets.json" target="_blank" rel="noreferrer">Public JSON API</a></div>
   </footer>;
 }
 

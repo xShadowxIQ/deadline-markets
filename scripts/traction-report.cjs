@@ -13,10 +13,34 @@ const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y")
 const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 const external = JSON.parse(fs.readFileSync(path.join(ROOT, "artifacts/external-demo.json"), "utf8"));
 const lifecycle = JSON.parse(fs.readFileSync(path.join(ROOT, "artifacts/devnet-e2e.json"), "utf8"));
-const targets = [
-  { marketId: external.marketId, pda: external.marketPda, issue: external.externalIssue },
-  { marketId: lifecycle.openDemo.marketId, pda: lifecycle.openDemo.marketPda, issue: lifecycle.openDemo.issue },
-];
+const MARKET_NAME_OFFSET = 315;
+const MARKET_DATA_SIZE = 443;
+
+/** Every market whose on-chain name carries our `deadline:` rule, discovered from chain. */
+async function discoverTargets(client) {
+  const bs58Module = require("bs58");
+  const bs58 = bs58Module.default || bs58Module;
+  const accounts = await client.program.account.market.all([
+    { dataSize: MARKET_DATA_SIZE },
+    { memcmp: { offset: MARKET_NAME_OFFSET, bytes: bs58.encode(Buffer.from("deadline:")) } },
+  ]);
+  const targets = [];
+  for (const entry of accounts) {
+    const bytes = entry.account.name;
+    const end = bytes.indexOf(0);
+    const name = Buffer.from(end === -1 ? bytes : bytes.slice(0, end)).toString("utf8");
+    const match = /^deadline:([^/]+)\/([^#]+)#(\d+)$/.exec(name);
+    if (!match) continue;
+    const [, owner, repo, number] = match;
+    targets.push({
+      marketId: entry.account.marketId.toString(),
+      pda: entry.publicKey.toBase58(),
+      issue: `https://github.com/${owner}/${repo}/issues/${number}`,
+      creator: entry.account.authority.toBase58(),
+    });
+  }
+  return targets;
+}
 const excluded = new Set([external.wallet, lifecycle.wallet, ...(process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)]);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -42,6 +66,9 @@ async function main() {
   const client = PmAmmClient.fromProvider(new AnchorProvider(connection, new Wallet(wallet), { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
   const swaps = [];
   const scannedSignatures = new Set();
+
+  const targets = await discoverTargets(client);
+  console.log(`scanning ${targets.length} Deadline markets from chain`);
 
   for (const target of targets) {
     const signatures = [];
@@ -79,7 +106,7 @@ async function main() {
           issue: target.issue,
           signature: item.signature,
           wallet: feePayer,
-          projectWallet: excluded.has(feePayer),
+          projectWallet: excluded.has(feePayer) || feePayer === target.creator,
           direction: Object.keys(decoded.data.direction || {})[0] || "unknown",
           blockTime: tx.blockTime ? new Date(tx.blockTime * 1000).toISOString() : null,
           explorer: `https://solscan.io/tx/${item.signature}?cluster=devnet`,

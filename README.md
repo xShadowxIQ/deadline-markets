@@ -4,8 +4,8 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 
 - **Live app:** https://xshadowxiq.github.io/deadline-markets/
 - **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
-- **Demo video:** [89-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.4.0/deadline-demo-v3.mp4) — built from individually verified frames (including the on-chain trade tape and the simulator's create action); an automated per-second check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
-- **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 4.95 mUSDC pm-AMM volume and 0.099 mUSDC in swap fees. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
+- **Demo video:** [89-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.5.0/deadline-demo-v3.mp4) — built from individually verified frames (including the on-chain trade tape and the simulator's create action); an automated per-second check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
+- **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 9.90 mUSDC pm-AMM volume and 0.198 mUSDC in swap fees across all five markets. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
 - **Network:** Solana devnet only — test assets have no value.
 - **Paste-ready submission copy:** [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md) — tagline, short/full descriptions, links, tech stack, and a pre-submit checklist.
 
@@ -38,6 +38,12 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Share any market in one click to X or Telegram, or copy its link—built so visitors can pull other traders in.
 - Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
 - Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain. Live-checked against the real GitHub API in [`artifacts/simulator-live.json`](artifacts/simulator-live.json): an open issue → NO, a closed issue judged after its close → YES, and the same issue judged at a deadline before its close → NO with the close marked *after the deadline — not counted*. When the verdict looks interesting, one button opens the market form with that issue prefilled — verified live in [`artifacts/simulator-funnel-live.json`](artifacts/simulator-funnel-live.json).
+
+## Public API
+
+The live board is published as JSON: <https://xshadowxiq.github.io/deadline-markets/markets.json>
+
+Each entry carries the market id, PDA, the on-chain resolution rule (`deadline:owner/repo#issue`), the issue URL, the UTC deadline, the current YES price, the resolution state, the creator, an explorer link, and the chain-decoded activity (swaps, traders, volume, fees). Other builders can consume it to price, display or settle against the same markets. Regenerate with `node scripts/publish-markets-api.cjs`; the copy in [`artifacts/markets.json`](artifacts/markets.json) is committed for the repo.
 
 ## Deterministic resolution rule
 
@@ -176,7 +182,7 @@ The self-owned six-minute resolution demo is only a deterministic mechanics test
 
 ## PREDICT bounty criteria — where to look
 
-- **Traction (biggest weight):** [`artifacts/traction.json`](artifacts/traction.json) measures third-party wallets, swaps, pm-AMM volume, and swap fees from chain state. Current honest numbers: 0 third-party wallets, 0 swaps, 0 volume, 0 fees; the project wallet’s 4.95 mUSDC volume and 0.099 mUSDC in fees are excluded and labelled as such.
+- **Traction (biggest weight):** [`artifacts/traction.json`](artifacts/traction.json) measures third-party wallets, swaps, pm-AMM volume, and swap fees from chain state. Current honest numbers: 0 third-party wallets, 0 swaps, 0 volume, 0 fees; the project wallet’s 9.90 mUSDC volume and 0.198 mUSDC in fees are excluded and labelled as such.
 - **Why the pm-AMM:** [Why the pm-AMM](#why-the-pm-amm-not-a-side-feature) above, and the same comparison is in-app at `#why-pmamm`.
 - **Narrative:** [Why now](#why-now) plus the real-user section above.
 - **Depth of pm-AMM integration:** every market, quote, swap, resolution, and claim goes through PREDICT’s SDK and program; the market rule itself lives in the on-chain market name.
