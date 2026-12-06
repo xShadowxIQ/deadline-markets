@@ -99,4 +99,16 @@ describe("rule simulator", () => {
     expect(calledUrls.some((url) => url.includes("/xShadowxIQ/deadline-markets/issues/1"))).toBe(true);
     expect(calledUrls.some((url) => url.includes("/sparkfun-labs/pm-amm/issues/12"))).toBe(false);
   });
+
+  it("offers to open a market on the simulated issue", async () => {
+    vi.stubGlobal("fetch", mockGitHub());
+    const onCreateMarket = vi.fn();
+    render(<RuleSimulator defaultIssueUrl="https://github.com/sparkfun-labs/pm-amm/issues/12" onCreateMarket={onCreateMarket} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /run simulation/i }));
+    await waitFor(() => expect(screen.getByText(/verdict/i)).toBeTruthy());
+
+    fireEvent.click(screen.getByRole("button", { name: /create a market on this issue/i }));
+    expect(onCreateMarket).toHaveBeenCalledWith("https://github.com/sparkfun-labs/pm-amm/issues/12");
+  });
 });

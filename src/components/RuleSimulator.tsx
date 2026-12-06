@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { ExternalLink, FlaskConical, Github } from "lucide-react";
+import { ExternalLink, FlaskConical, Github, Plus } from "lucide-react";
 import { fetchIssueResolution } from "../lib/github-api";
 import { parseGitHubIssue } from "../lib/github";
 import { deadlinePresets, simulateOutcome } from "../lib/simulator";
 import type { SimulationResult } from "../lib/simulator";
 import { friendlyError } from "../lib/view";
 
-export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string }) {
+export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssueUrl?: string; onCreateMarket?: (issueUrl: string) => void }) {
   const [url, setUrl] = useState(defaultIssueUrl ?? "");
   const [presetId, setPresetId] = useState<string>("now");
   const [custom, setCustom] = useState("");
@@ -146,6 +146,14 @@ export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string })
         resolved by its creator submitting the outcome on-chain — this panel only shows what the public record
         says the rule would produce.
       </p>
+      {onCreateMarket && (
+        <div className="simulator-actions">
+          <button className="button button-primary" onClick={() => onCreateMarket(issueUrl || url.trim())}>
+            <Plus size={16} /> Create a market on this issue
+          </button>
+          <span className="simulator-actions-hint">Opens the market form with this issue prefilled — you set the deadline and seed liquidity.</span>
+        </div>
+      )}
     </div>}
   </section>;
 }

@@ -21,6 +21,12 @@ afterEach(() => {
 });
 
 describe("CreateMarket transaction state", () => {
+  it("prefills the issue URL when opened from the simulator", () => {
+    render(<CreateMarket client={null as never} onClose={vi.fn()} onCreated={vi.fn()} initialIssueUrl="https://github.com/acme/rocket/issues/7" />);
+    const input = screen.getByLabelText("PUBLIC GITHUB ISSUE") as HTMLInputElement;
+    expect(input.value).toBe("https://github.com/acme/rocket/issues/7");
+  });
+
   it("locks issue editing while the create transaction is pending", async () => {
     let resolveTransaction!: (value: { marketId: number }) => void;
     const createMarket = vi.fn(() => new Promise<{ marketId: number }>((resolve) => {

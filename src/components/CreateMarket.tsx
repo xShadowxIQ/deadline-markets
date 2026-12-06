@@ -7,12 +7,13 @@ import { fetchGitHubIssue } from "../lib/github-api";
 import type { GitHubIssue } from "../lib/resolution";
 import { friendlyError } from "../lib/view";
 
-export function CreateMarket({ client, onClose, onCreated }: {
+export function CreateMarket({ client, onClose, onCreated, initialIssueUrl }: {
   client: PmAmmClient | null;
   onClose: () => void;
   onCreated: (id: string) => void;
+  initialIssueUrl?: string;
 }) {
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(initialIssueUrl ?? "");
   const [duration, setDuration] = useState(360);
   const [liquidity, setLiquidity] = useState("50");
   const [issueRef, setIssueRef] = useState<IssueRef | null>(null);

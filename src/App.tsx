@@ -19,6 +19,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [creating, setCreating] = useState(false);
+  const [createPrefill, setCreatePrefill] = useState<string | undefined>(undefined);
   const [route, setRoute] = useState<Route>(() => readRoute());
   const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
   const fetching = useRef(false);
@@ -82,11 +83,11 @@ export default function App() {
     {(wallet.status === "error" || wallet.status === "funding") && wallet.error && <FundingBanner message={wallet.error} address={wallet.publicKey?.toBase58() ?? null} retrying={wallet.status === "funding"} onRetry={wallet.retryFunding} />}
     {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
     {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} /> :
-      route.view === "simulate" ? <main className="simulator-page"><RuleSimulator /></main> :
+      route.view === "simulate" ? <main className="simulator-page"><RuleSimulator onCreateMarket={(issueUrl) => { setCreatePrefill(issueUrl); setCreating(true); }} /></main> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
       <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span><h1>{loading ? "Reading the market…" : "Market not found."}</h1><p>{loading ? "Looking for its public rule on Solana." : "It may use another application’s rule format, or the link is incorrect."}</p><a className="button button-primary" href="#/">Back to markets</a></main>}
     <Footer />
-    {creating && <CreateMarket client={wallet.client} onClose={() => setCreating(false)} onCreated={created} />}
+    {creating && <CreateMarket client={wallet.client} initialIssueUrl={createPrefill} onClose={() => { setCreating(false); setCreatePrefill(undefined); }} onCreated={created} />}
     {toast && <Toast tone={toast.tone}>{toast.message}</Toast>}
   </div>;
 }
