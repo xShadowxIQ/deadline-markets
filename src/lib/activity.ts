@@ -8,6 +8,22 @@ export interface ActivityTransaction {
   swaps: number;
   usdcDeltaRaw: number;
   blockTime: number | null;
+  /** One entry per swap instruction, in instruction order. */
+  legs?: SwapLeg[];
+}
+
+export interface SwapLeg {
+  /** pm-AMM swap direction, e.g. "usdcToYes". */
+  direction: string;
+  /** Input amount in raw token units (6 decimals). */
+  amountInRaw: number;
+}
+
+export interface Trade {
+  at: string;
+  label: string;
+  size: number;
+  wallet: string;
 }
 
 export interface MarketActivity {
@@ -24,6 +40,19 @@ export interface MarketActivity {
 const USDC_DECIMALS = 6;
 /** PREDICT charges 2% on the USDC leg, split 50/50 protocol and market creator. */
 export const SWAP_FEE_RATE = 0.02;
+
+const DIRECTION_LABELS: Record<string, string> = {
+  usdcToYes: "USDC → YES",
+  usdcToNo: "USDC → NO",
+  yesToUsdc: "YES → USDC",
+  noToUsdc: "NO → USDC",
+  yesToNo: "YES → NO",
+  noToYes: "NO → YES",
+};
+
+export function directionLabel(direction: string): string {
+  return DIRECTION_LABELS[direction] ?? direction;
+}
 
 export function summarizeActivity(
   transactions: ActivityTransaction[],
@@ -57,22 +86,67 @@ export function summarizeActivity(
   };
 }
 
+/** Builds the trade tape: one row per successful swap, newest first. */
+export function summarizeTrades(transactions: ActivityTransaction[]): Trade[] {
+  const trades: Trade[] = [];
+  for (const transaction of transactions) {
+    if (transaction.failed) continue;
+    for (const leg of transaction.legs ?? []) {
+      trades.push({
+        at: new Date((transaction.blockTime ?? 0) * 1000).toISOString(),
+        label: directionLabel(leg.direction),
+        size: Number((leg.amountInRaw / 10 ** USDC_DECIMALS).toFixed(6)),
+        wallet: transaction.feePayer,
+      });
+    }
+  }
+  return trades.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+}
+
+function parseRawAmount(raw: unknown): number | null {
+  if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
+  if (raw === null || raw === undefined) return null;
+  const text = String(raw);
+  try {
+    // Anchor returns BN instances (decimal via toString); tolerate hex strings too.
+    return Number(BigInt(/^0x/i.test(text) ? text : text));
+  } catch {
+    return null;
+  }
+}
+
+function decodeSwapLeg(decoded: unknown): SwapLeg | null {
+  if (!decoded || typeof decoded !== "object") return null;
+  const record = decoded as { name?: string; data?: { direction?: Record<string, unknown>; amountIn?: unknown } };
+  if (record.name !== "swap") return null;
+  const direction = Object.keys(record.data?.direction ?? {})[0];
+  if (!direction) return null;
+  const amountInRaw = parseRawAmount(record.data?.amountIn);
+  if (amountInRaw === null) return null;
+  return { direction, amountInRaw };
+}
+
 export function extractSwapActivity(
   transaction: ParsedTransactionWithMeta,
   options: {
     programId: PublicKey;
     usdcMint: string;
-    decodeInstruction: (data: string) => { name: string } | null;
+    decodeInstruction: (data: string) => unknown;
   },
 ): ActivityTransaction {
   const feePayer = transaction.transaction.message.accountKeys[0]?.pubkey?.toBase58() ?? "unknown";
   let swaps = 0;
+  const legs: SwapLeg[] = [];
   for (const instruction of transaction.transaction.message.instructions) {
     if (!("programId" in instruction) || !instruction.programId) continue;
     if (!instruction.programId.equals(options.programId) || !("data" in instruction) || !instruction.data) continue;
-    let decoded: { name: string } | null = null;
+    let decoded: unknown = null;
     try { decoded = options.decodeInstruction(instruction.data); } catch { decoded = null; }
-    if (decoded?.name === "swap") swaps += 1;
+    const name = (decoded as { name?: string } | null)?.name;
+    if (name !== "swap") continue;
+    swaps += 1;
+    const leg = decodeSwapLeg(decoded);
+    if (leg) legs.push(leg);
   }
 
   const pre = new Map<number, number>();
@@ -95,6 +169,7 @@ export function extractSwapActivity(
     swaps,
     usdcDeltaRaw: Math.abs(delta),
     blockTime: transaction.blockTime ?? null,
+    legs,
   };
 }
 
@@ -105,6 +180,25 @@ export async function fetchMarketActivity(
   creatorWallet?: string,
   limit = 25,
 ): Promise<MarketActivity> {
+  const activity = await fetchMarketTransactions(client, marketPda, limit);
+  return summarizeActivity(activity, { creatorWallet });
+}
+
+/** Reads the recent swap tape for one market straight from Solana. */
+export async function fetchMarketTrades(
+  client: PmAmmClient,
+  marketPda: PublicKey,
+  limit = 25,
+): Promise<Trade[]> {
+  const activity = await fetchMarketTransactions(client, marketPda, limit);
+  return summarizeTrades(activity);
+}
+
+async function fetchMarketTransactions(
+  client: PmAmmClient,
+  marketPda: PublicKey,
+  limit: number,
+): Promise<ActivityTransaction[]> {
   const connection = client.connection;
   const signatures = await connection.getSignaturesForAddress(marketPda, { limit });
   const transactions = await Promise.all(signatures.map(async (signature) => {
@@ -115,7 +209,7 @@ export async function fetchMarketActivity(
       return null;
     }
   }));
-  const activity = transactions
+  return transactions
     .filter((transaction): transaction is ParsedTransactionWithMeta => transaction !== null)
     .map((transaction) => extractSwapActivity(transaction, {
       programId: client.programId,
@@ -127,5 +221,4 @@ export async function fetchMarketActivity(
         return coder.decode(data, "base58") as { name: string };
       },
     }));
-  return summarizeActivity(activity, { creatorWallet });
 }

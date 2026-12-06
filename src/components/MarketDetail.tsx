@@ -6,8 +6,8 @@ import { fetchGitHubIssue } from "../lib/github-api";
 import type { GitHubIssue } from "../lib/resolution";
 import { formatCountdown } from "../lib/format";
 import { formatDate, friendlyError, shortKey } from "../lib/view";
-import { fetchMarketActivity } from "../lib/activity";
-import type { MarketActivity } from "../lib/activity";
+import { fetchMarketActivity, fetchMarketTrades } from "../lib/activity";
+import type { MarketActivity, Trade } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
 import { LpPanel } from "./LpPanel";
 import { ShareButtons } from "./ShareButtons";
@@ -25,6 +25,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
   const [issue, setIssue] = useState<GitHubIssue | null>(null);
   const [issueError, setIssueError] = useState("");
   const [activity, setActivity] = useState<MarketActivity | null>(null);
+  const [trades, setTrades] = useState<Trade[] | null>(null);
   const issueUrl = `https://github.com/${market.issue.owner}/${market.issue.repo}/issues/${market.issue.number}`;
   const yes = market.state.price * 100;
 
@@ -42,6 +43,9 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
     fetchMarketActivity(wallet.client, market.pda, market.authority)
       .then((result) => { if (active) setActivity(result); })
       .catch(() => { if (active) setActivity(null); });
+    fetchMarketTrades(wallet.client, market.pda)
+      .then((result) => { if (active) setTrades(result); })
+      .catch(() => { if (active) setTrades(null); });
     return () => { active = false; };
   }, [wallet.client, market.pda, market.authority]);
 
@@ -82,6 +86,18 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% USDC leg</small></div>
           </div> : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
           <p className="activity-note">PREDICT charges 2% on the USDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
+          {trades && trades.length > 0 ? <div className="trade-tape">
+            <div className="trade-tape-head"><span>RECENT TRADES</span><span>{trades.length} latest</span></div>
+            <ul>
+              {trades.slice(0, 6).map((trade, index) => <li key={`${trade.at}-${index}`}>
+                <span className={`trade-side ${trade.label.startsWith("USDC") ? "is-buy" : "is-sell"}`}>{trade.label}</span>
+                <span className="trade-size">{trade.size.toFixed(2)}</span>
+                <span className="trade-wallet">{shortKey(trade.wallet)}</span>
+                <span className="trade-time">{new Date(trade.at).toLocaleString()}</span>
+              </li>)}
+            </ul>
+            <p className="activity-note">Each row is one successful swap instruction decoded from chain, with its direction and input size.</p>
+          </div> : null}
         </section>
 
         <LpPanel market={market} wallet={wallet} onChanged={onChanged} notify={notify} />

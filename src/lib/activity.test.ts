@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractSwapActivity, summarizeActivity } from "./activity";
+import { extractSwapActivity, summarizeActivity, summarizeTrades } from "./activity";
 import type { ActivityTransaction } from "./activity";
 
 const creator = "CreatorWallet1111111111111111111111111111111";
@@ -59,6 +59,61 @@ describe("market activity summarizer", () => {
       swaps: 1,
       usdcDeltaRaw: 2_000_000,
       blockTime: 1_700_000_000,
+      legs: [],
     });
+  });
+});
+
+describe("trade tape", () => {
+  it("reads the direction and size of each swap instruction", () => {
+    const mint = "MockUsdc11111111111111111111111111111111";
+    const transaction = {
+      transaction: {
+        message: {
+          accountKeys: [{ pubkey: { toBase58: () => "TraderA" } }],
+          instructions: [
+            { programId: { equals: () => true }, data: "swap1" },
+            { programId: { equals: () => true }, data: "swap2" },
+          ],
+        },
+      },
+      meta: {
+        err: null,
+        preTokenBalances: [{ accountIndex: 1, mint, owner: "TraderA", uiTokenAmount: { amount: "10000000" } }],
+        postTokenBalances: [{ accountIndex: 1, mint, owner: "TraderA", uiTokenAmount: { amount: "7000000" } }],
+      },
+      blockTime: 1_700_000_000,
+    };
+    const extracted = extractSwapActivity(transaction as never, {
+      programId: {} as never,
+      usdcMint: mint,
+      decodeInstruction: (data) => data === "swap1"
+        ? { name: "swap", data: { direction: { usdcToNo: {} }, amountIn: { toString: () => "1000000" } } }
+        : { name: "swap", data: { direction: { noToUsdc: {} }, amountIn: "1000000" } },
+    });
+    expect(extracted.legs).toEqual([
+      { direction: "usdcToNo", amountInRaw: 1_000_000 },
+      { direction: "noToUsdc", amountInRaw: 1_000_000 },
+    ]);
+  });
+
+  it("labels each trade leg in human terms and keeps the newest first", () => {
+    const trades = summarizeTrades([
+      { feePayer: "TraderA", failed: false, swaps: 1, usdcDeltaRaw: 1_000_000, blockTime: 1_000, legs: [{ direction: "usdcToYes", amountInRaw: 1_000_000 }] },
+      { feePayer: "TraderB", failed: false, swaps: 1, usdcDeltaRaw: 500_000, blockTime: 2_000, legs: [{ direction: "yesToUsdc", amountInRaw: 500_000 }] },
+    ]);
+    expect(trades).toHaveLength(2);
+    expect(trades[0].at).toBe(new Date(2_000 * 1000).toISOString());
+    expect(trades[0].label).toBe("YES → USDC");
+    expect(trades[0].size).toBeCloseTo(0.5, 6);
+    expect(trades[1].label).toBe("USDC → YES");
+    expect(trades[1].size).toBeCloseTo(1, 6);
+  });
+
+  it("never lists failed trades", () => {
+    const trades = summarizeTrades([
+      { feePayer: "TraderA", failed: true, swaps: 1, usdcDeltaRaw: 1_000_000, blockTime: 1_000, legs: [{ direction: "usdcToYes", amountInRaw: 1_000_000 }] },
+    ]);
+    expect(trades).toHaveLength(0);
   });
 });

@@ -117,6 +117,10 @@ fs.mkdirSync(artifacts, { recursive: true });
     report.checks.activityStrip = await page.locator(".activity-strip").isVisible();
     report.checks.shareControls = await page.getByRole("link", { name: /share on x/i }).isVisible();
     report.checks.lpPanel = await page.locator(".lp-panel").isVisible();
+    report.checks.tradeTape = await page.locator(".trade-tape").isVisible();
+    const tapeRows = await page.locator(".trade-tape li").allInnerTexts();
+    report.checks.tradeTapeRows = tapeRows.length;
+    report.checks.tradeTapeHasDirection = tapeRows.some((row) => /USDC → (YES|NO)|YES → USDC|NO → USDC/.test(row));
 
     await page.goto(`${APP_URL}#/simulate`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".simulator-panel");
@@ -174,7 +178,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     const required = [
       "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
-      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip", "shareControls", "lpPanel", "simulatorLink", "simulatorPanel", "simulatorControls",
+      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip", "shareControls", "lpPanel", "simulatorLink", "simulatorPanel", "simulatorControls", "tradeTape", "tradeTapeHasDirection",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
     if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {
