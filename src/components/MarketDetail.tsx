@@ -7,6 +7,7 @@ import type { GitHubIssue } from "../lib/resolution";
 import { formatCountdown } from "../lib/format";
 import { formatDate, friendlyError, shortKey } from "../lib/view";
 import { fetchMarketTransactions, summarizeActivity, summarizeTrades } from "../lib/activity";
+import { withTimeout } from "../lib/async";
 import type { MarketActivity, Trade } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
 import { LpPanel } from "./LpPanel";
@@ -26,6 +27,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
   const [issueError, setIssueError] = useState("");
   const [activity, setActivity] = useState<MarketActivity | null>(null);
   const [trades, setTrades] = useState<Trade[] | null>(null);
+  const [activityStalled, setActivityStalled] = useState(false);
   const issueUrl = `https://github.com/${market.issue.owner}/${market.issue.repo}/issues/${market.issue.number}`;
   const yes = market.state.price * 100;
 
@@ -41,13 +43,19 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
     let active = true;
     if (!wallet.client) return () => { active = false; };
     // One RPC pass: derive the activity summary and the trade tape from it.
-    fetchMarketTransactions(wallet.client, market.pda)
+    withTimeout(fetchMarketTransactions(wallet.client, market.pda), 25_000, "market activity")
       .then((result) => {
         if (!active) return;
         setActivity(summarizeActivity(result, { creatorWallet: market.authority }));
         setTrades(summarizeTrades(result));
+        setActivityStalled(false);
       })
-      .catch(() => { if (active) { setActivity(null); setTrades(null); } });
+      .catch(() => {
+        if (!active) return;
+        setActivity(null);
+        setTrades(null);
+        setActivityStalled(true);
+      });
     return () => { active = false; };
   }, [wallet.client, market.pda, market.authority]);
 
@@ -86,7 +94,9 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             <div><span>Swaps</span><strong>{activity.swaps}</strong><small>successful</small></div>
             <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
             <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% USDC leg</small></div>
-          </div> : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
+          </div> : activityStalled
+            ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC is busy. Trading and settlement still work.</p>
+            : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
           <p className="activity-note">PREDICT charges 2% on the USDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
           {trades && trades.length > 0 ? <div className="trade-tape">
             <div className="trade-tape-head"><span>RECENT TRADES</span><span>{trades.length} latest</span></div>

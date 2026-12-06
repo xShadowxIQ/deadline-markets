@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Activity, ExternalLink, ShieldCheck } from "lucide-react";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import { fetchMarketTransactions } from "../lib/activity";
+import { withTimeout } from "../lib/async";
 import { summarizeTraction } from "../lib/traction";
 import type { TractionSummary } from "../lib/traction";
 import type { DeadlineMarket } from "../lib/markets";
@@ -15,6 +16,7 @@ const TRACTION_ARTIFACT = "https://github.com/xShadowxIQ/deadline-markets/blob/m
 export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; client: PmAmmClient | null }) {
   const [summary, setSummary] = useState<TractionSummary | null>(null);
   const [reading, setReading] = useState(false);
+  const [stalled, setStalled] = useState(false);
   const marketsRef = useRef(markets);
   marketsRef.current = markets;
   // The market list is re-created on every poll, so depend on the market set
@@ -27,13 +29,13 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
     setReading(true);
     const run = async () => {
       try {
-        const perMarket = await Promise.all(marketsRef.current.map(async (market) => ({
+        const perMarket = await withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
           transactions: await fetchMarketTransactions(client, market.pda, 8),
-        })));
-        if (active) setSummary(summarizeTraction(perMarket));
+        }))), 30_000, "traction read");
+        if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
-        if (active) setSummary(null);
+        if (active) { setSummary(null); setStalled(true); }
       } finally {
         if (active) setReading(false);
       }
@@ -50,7 +52,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       <div className="traction-primary">
         <span>Third-party wallets</span>
         <strong>{summary ? summary.thirdPartyWallets : "—"}</strong>
-        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
+        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled ? "chain read timed out — retry shortly" : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
       </div>
       <div>
         <span>Third-party swap fees</span>

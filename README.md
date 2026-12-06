@@ -208,7 +208,7 @@ The self-owned six-minute resolution demo is only a deterministic mechanics test
 - Devnet proof of concept, not audited and not intended for real funds.
 - Burner secret keys live in browser `localStorage`; do not import a mainnet wallet or reuse the key for real assets.
 - GitHub’s unauthenticated API rate limit is 60 requests/hour/IP. A 403/rate-limit during an evidence check produces a visible error, submits no outcome, and suggests retrying later or from another network; chain reading still works.
-- The public devnet RPC and PREDICT faucet can rate-limit visitors.
+- The public devnet RPC and PREDICT faucet can rate-limit visitors. Chain reads are bounded by a timeout, so a busy RPC shows "live activity is unavailable right now" instead of a spinner that never resolves — trading and settlement keep working.
 - Resolution is creator-submitted, not dispute-protected or trustless.
 - No historical price chart yet; the LP panel shows live pool value, expected daily LVR, your position and pending residuals, and supports deposit, accrual, residual claims and withdrawal.
 
