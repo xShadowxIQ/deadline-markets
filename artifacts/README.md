@@ -44,10 +44,17 @@ Everything here is regenerated from Solana, GitHub or a live browser run. The cu
 | [`board-load-check.json`](board-load-check.json) | Cold-load timing of the board on the live site. |
 | `deadline-desktop.png`, `deadline-mobile.png`, `deadline-create-modal.png` | Screenshots of the current UI. |
 
+## Keeping the numbers honest
+
+`node scripts/docs-number-audit.cjs` compares every numeric claim in the judge-facing docs against the
+artifacts and the live test suite, and prints `NO STALE NUMERIC CLAIMS` when they agree. Run it after any
+change to the traction report, the market count or the test suite.
+
 ## Regenerating
 
 ```bash
 node scripts/traction-report.cjs        # -> artifacts/traction.json
+node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
 node scripts/publish-markets-api.cjs     # -> public/markets.json + artifacts/markets.json
 node scripts/judge-path-check.cjs        # -> artifacts/judge-path-report.json (+ screenshots)
 node scripts/fresh-visitor-check.cjs     # -> artifacts/fresh-visitor.json

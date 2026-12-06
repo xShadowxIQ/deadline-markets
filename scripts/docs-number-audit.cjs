@@ -1,0 +1,46 @@
+
+const fs = require("fs");
+const path = require("path");
+const { execSync } = require("child_process");
+
+const root = path.resolve(__dirname, "..");
+const docs = ["README.md", "SUBMISSION.md", "SUBMISSION-FORM.md", "JUDGING-SCORECARD.md", "OUTREACH.md"];
+
+const traction = JSON.parse(fs.readFileSync(path.join(root, "artifacts/traction.json"), "utf8"));
+const markets = JSON.parse(fs.readFileSync(path.join(root, "artifacts/markets.json"), "utf8"));
+const vitest = execSync("npx vitest run --reporter=dot 2>&1 | tail -8", { cwd: root, encoding: "utf8", timeout: 300000 });
+const testCount = Number(/Tests\s+(\d+) passed/.exec(vitest)?.[1] ?? -1);
+
+const truth = {
+  tests: testCount,
+  markets: markets.count,
+  thirdPartyWallets: traction.uniqueThirdPartyWallets,
+  thirdPartySwaps: traction.thirdPartySwapCount,
+  projectSwaps: traction.projectWalletSwapCount,
+};
+console.log("ground truth:", JSON.stringify(truth));
+
+const claims = [];
+for (const doc of docs) {
+  const lines = fs.readFileSync(path.join(root, doc), "utf8").split("\n");
+  lines.forEach((line, index) => {
+    const patterns = [
+      [/(\d+) unit and component tests/, "tests"],
+      [/\((\d+) tests\)/, "tests"],
+      [/(\d+) unit\/component tests/, "tests"],
+      [/all (\d+) markets/, "markets"],
+      [/(\d+) third-party wallets/, "thirdPartyWallets"],
+      [/(\d+) third-party swaps/, "thirdPartySwaps"],
+      [/(\d+) swaps, (\d+\.\d+) mUSDC/, "projectSwaps"],
+    ];
+    for (const [pattern, key] of patterns) {
+      const match = pattern.exec(line);
+      if (!match) continue;
+      const claimed = Number(match[1]);
+      if (claimed !== truth[key]) {
+        claims.push({ doc, line: index + 1, key, claimed, actual: truth[key], text: line.trim().slice(0, 130) });
+      }
+    }
+  });
+}
+console.log(claims.length ? JSON.stringify(claims, null, 2) : "NO STALE NUMERIC CLAIMS");

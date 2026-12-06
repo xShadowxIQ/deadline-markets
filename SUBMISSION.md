@@ -21,7 +21,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 - Resolved mechanics test: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
 - Verified chain proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json
 
-**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 5 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 9.90 mUSDC pm-AMM volume and 0.198 mUSDC in swap fees across all five markets. The auditable report is `artifacts/traction.json`.
+**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 9.90 mUSDC pm-AMM volume and 0.198 mUSDC in swap fees across all five markets. The auditable report is `artifacts/traction.json`.
 
 ## Short description
 
