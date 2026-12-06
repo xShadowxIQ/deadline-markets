@@ -42,7 +42,7 @@ const cards = [
     html: cardHtml({ kicker: "Why Solana?", title: "Public state. Instant liquidity.<br/>No private registry.", body: "<div class='stats'><div class='stat'><b>Public</b><span>market + settlement state</span></div><div class='stat'><b>Instant</b><span>PREDICT pm-AMM liquidity</span></div><div class='stat'><b>Low fees</b><span>small markets work</span></div></div>", code: "deadline:owner/repo#issue", footer: "PREDICT's deployed program owns the AMM, tokens, collateral, and settlement." }),
   },
   {
-    file: "03b-pmamm.png", duration: 7,
+    file: "03b-pmamm.png", duration: 6,
     html: cardHtml({ kicker: "Why the pm-AMM — not a side feature", title: "Outcome tokens need an AMM<br/>built for outcome tokens.", body: "<div class='stats'><div class='stat'><b>Uniform</b><span>loss-vs-rebalancing</span></div><div class='stat'><b>Lₜ = L₀√(T−t)</b><span>time-decaying liquidity</span></div><div class='stat'><b>1:1</b><span>winning token = 1 USDC</span></div></div>", detail: "vs. order books, constant-product curves, LMSR and parimutuel: the pm-AMM fills both sides instantly from pooled liquidity, keeps LP loss uniform across prices, pays LPs continuously via dC_t, and checks vault solvency on every swap.", code: "PREDICT · createMarket → quote → swap → provide liquidity → resolve → claim — 34 instructions, 266 tests", footer: "Caveat stated up front: the paper notes the model is less suited to one-off surprises. We use it for liquidity + LVR on binary markets with deterministic resolution." }),
   },
   {
@@ -58,16 +58,17 @@ const cards = [
     html: cardHtml({ kicker: "The incentive caveat — stated up front", title: "We don't pretend self-prediction is clean.", body: "We scope V1 to cross-team and public-bounty issues because betting on your own deadline is a weak incentive.", detail: "Maintainers still control issue state. Resolution is creator-submitted, not dispute-protected yet. The settled market shown earlier uses a self-owned issue only to prove mechanics — not external adoption.", footer: "Saying the weakness first is better than letting a judge discover it." }),
   },
   {
-    file: "09-cta.png", duration: 7,
+    file: "09-cta.png", duration: 6,
     html: cardHtml({ kicker: "Try it · trade it", title: "Make a stranger's forecast useful.", body: "<div>Live app: <b>xshadowxiq.github.io/deadline-markets/</b></div><div style='margin-top:14px'>External market: <b>…/#/market/202847948557821</b></div><div style='margin-top:14px'>Rule simulator: <b>…/#/simulate</b></div>", detail: `<div class='stats'><div class='stat'><b>${traction.uniqueThirdPartyWallets}</b><span>third-party wallets</span></div><div class='stat'><b>${traction.thirdPartySwapCount}</b><span>third-party swaps</span></div><div class='stat'><b>${traction.projectWalletSwapCount}</b><span>project trades excluded</span></div></div><div style='margin-top:18px;font-size:22px'>Project wallet (excluded): ${traction.pmAmmMetrics?.projectVolumeUsdc ?? 0} mUSDC pm-AMM volume · ${traction.pmAmmMetrics?.projectSwapFeesUsdc ?? 0} mUSDC swap fees</div>`, code: "Counts come from successful on-chain swap instructions — not impressions, likes, or creator trades.", footer: "Devnet only · test funds have no value · full counts: artifacts/traction.json" }),
   },
 ];
 
 // Verified screenshots, each with a burned-in caption.
 const frameShots = [
-  { file: "01-board.png", duration: 4, caption: "Every market is a public GitHub issue" },
+  { file: "01-board.png", duration: 3, caption: "Every market is a public GitHub issue" },
+  { file: "01b-traction.png", duration: 5, caption: "Live traction, decoded from chain — our own trades excluded" },
   { file: "02-market.png", duration: 5, caption: "sparkfun-labs/pm-amm#12 — a market we don't control" },
-  { file: "03-activity.png", duration: 4, caption: "Live pm-AMM activity read from chain" },
+  { file: "03-activity.png", duration: 3, caption: "Live pm-AMM activity read from chain" },
   { file: "04-liquidity.png", duration: 5, caption: "Provide liquidity: pool value, daily LVR, dC_t accrual" },
   { file: "05-simulator.png", duration: 6, caption: "Test the rule on any issue — verdict and the events it counted" },
   { file: "06-resolution.png", duration: 5, caption: "Settled on Solana with the GitHub evidence" },

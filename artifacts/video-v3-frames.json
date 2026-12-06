@@ -5,31 +5,37 @@
       "name": "01-board",
       "file": "artifacts/video-v3-frames/01-board.png",
       "description": "Market board with the external issue market",
-      "bytes": 99786
+      "bytes": 99778
+    },
+    {
+      "name": "01b-traction",
+      "file": "artifacts/video-v3-frames/01b-traction.png",
+      "description": "Live traction decoded from chain, with project trades excluded",
+      "bytes": 76525
     },
     {
       "name": "02-market",
       "file": "artifacts/video-v3-frames/02-market.png",
       "description": "External issue market with the pm-AMM quote",
-      "bytes": 105460
+      "bytes": 105133
     },
     {
       "name": "03-activity",
       "file": "artifacts/video-v3-frames/03-activity.png",
       "description": "Live pm-AMM activity read from chain",
-      "bytes": 87637
+      "bytes": 92919
     },
     {
       "name": "04-liquidity",
       "file": "artifacts/video-v3-frames/04-liquidity.png",
       "description": "pm-AMM liquidity panel: pool value, daily LVR, LP position",
-      "bytes": 99025
+      "bytes": 98889
     },
     {
       "name": "05-simulator",
       "file": "artifacts/video-v3-frames/05-simulator.png",
       "description": "Rule simulator: verdict and the GitHub events it counted",
-      "bytes": 71896
+      "bytes": 71874
     },
     {
       "name": "06-resolution",
@@ -38,21 +44,42 @@
       "bytes": 58809
     },
     {
+      "name": "07-trade-tape",
+      "file": "artifacts/video-v3-frames/07-trade-tape.png",
+      "description": "Recent trades decoded from on-chain swap instructions",
+      "bytes": 97619
+    },
+    {
+      "name": "08-simulator-action",
+      "file": "artifacts/video-v3-frames/08-simulator-action.png",
+      "description": "Simulated verdict with a one-click market action",
+      "bytes": 56555
+    },
+    {
       "name": "07-create",
       "file": "artifacts/video-v3-frames/07-create.png",
       "description": "Creating a market from any public issue",
-      "bytes": 126758
+      "bytes": 126630
     }
   ],
   "pageErrors": [],
   "checks": {
     "boardVisible": true,
+    "tractionPanelVisible": true,
     "externalIssueVisible": true,
     "activityVisible": true,
     "lpVisible": true,
     "simulatorVerdictShown": true,
+    "tradeTapeVisible": true,
+    "simulatorCreateActionVisible": true,
     "previewVisible": true
   },
+  "tractionText": "THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · THIRD-PARTY SWAP FEES · 0.000 · mUSDC to the protocol · CREATOR FEES · 0.000 · mUSDC to market creators · PROJECT WALLET (EXCLUDED) · 4 · 8.91 mUSDC volume · 0.178 mUSDC fees",
   "simulatorVerdict": "YES",
-  "generatedAt": "2026-12-06T02:18:29.348Z"
+  "tradeTapeRows": [
+    "USDC → NO\n1.00\n8EJd…hYtn\n12/5/2026, 12:31:58 PM",
+    "USDC → NO\n1.00\n8EJd…hYtn\n12/5/2026, 12:26:26 PM",
+    "USDC → YES\n2.00\n8EJd…hYtn\n12/5/2026, 11:37:45 AM"
+  ],
+  "generatedAt": "2026-12-06T04:55:22.237Z"
 }

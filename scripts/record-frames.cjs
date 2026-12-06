@@ -55,6 +55,19 @@ const report = { appUrl: APP_URL, frames: [], pageErrors: [], checks: {} };
     report.checks.boardVisible = (await page.locator("body").innerText()).includes("sparkfun-labs/pm-amm#12");
     await shoot("01-board", "Market board with the external issue market");
 
+    // 1b. Live traction panel on the board.
+    await page.locator(".traction-panel").waitFor();
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const value = await page.locator(".traction-primary strong").innerText();
+      if (value && value !== "—") break;
+      await page.waitForTimeout(8000);
+    }
+    report.checks.tractionPanelVisible = await page.locator(".traction-panel").isVisible();
+    report.tractionText = (await page.locator(".traction-grid").innerText()).replace(/\n+/g, " · ");
+    await page.locator(".traction-panel").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await shoot("01b-traction", "Live traction decoded from chain, with project trades excluded");
+
     // 2. The external market page: price, activity, LP panel.
     await page.goto(external.appUrl, { waitUntil: "domcontentloaded" });
     await page.locator(".trade-panel").waitFor();
