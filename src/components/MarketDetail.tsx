@@ -49,7 +49,9 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
     setTrades(null);
     setActivityStalled(false);
     // One RPC pass: derive the activity summary and the trade tape from it.
-    withRetries(() => withTimeout(fetchMarketTransactions(client, market.pda), 25_000, "market activity"), 3, 10_000)
+    // Bounded: a judge must not stare at a spinner for two minutes. Two
+    // attempts, then the explicit "unavailable" message.
+    withRetries(() => withTimeout(fetchMarketTransactions(client, market.pda), 15_000, "market activity"), 2, 8_000)
       .then((result) => {
         if (!active) return;
         setActivity(summarizeActivity(result, { creatorWallet: market.authority }));

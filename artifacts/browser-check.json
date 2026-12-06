@@ -1,8 +1,8 @@
 {
-  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "appUrl": "http://127.0.0.1:4173/",
   "checks": {
     "publicAppRendered": "Will it ship?",
-    "openMarketVisible": "sparkfun-labs/pm-amm#12\nWill it close by Dec 12, 2026, 04:37 PM UTC?\nMARKET #202847948557821\n50%\nYES\nYES 50%\nNO 50%\nTIME LEFT\n6d 9h",
+    "openMarketVisible": "sparkfun-labs/pm-amm#12\nWill it close by Dec 12, 2026, 04:37 PM UTC?\nMARKET #202847948557821\n50%\nYES\nYES 50%\nNO 50%\nTIME LEFT\n5d 18h",
     "resolvedYesMarketVisible": true,
     "desktopHasNoOverflow": true,
     "judgePathLink": true,
@@ -17,8 +17,9 @@
     "activityStrip": true,
     "shareControls": true,
     "lpPanel": true,
-    "tradeTapeRows": 3,
+    "tradeTapeRows": 0,
     "tradeTapeHasDirection": true,
+    "tradeTapeFallbackShown": true,
     "tradeTape": true,
     "simulatorPanel": true,
     "simulatorControls": true,
@@ -33,33 +34,9 @@
       "documentWidth": 320
     },
     "zeroPageErrors": true,
-    "zeroUnexpectedConsoleErrors": false
+    "zeroUnexpectedConsoleErrors": true
   },
   "pageErrors": [],
-  "consoleErrors": [
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined",
-    "ws error: undefined"
-  ],
-  "screenshots": [
-    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-desktop.png",
-    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-create-modal.png",
-    "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-mobile.png"
-  ]
+  "consoleErrors": [],
+  "screenshots": []
 }

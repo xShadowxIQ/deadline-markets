@@ -33,7 +33,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
         const perMarket = await withRetries(() => withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
           transactions: await fetchMarketTransactions(client, market.pda, 4),
-        }))), 25_000, "traction read"), 2, 10_000);
+        }))), 18_000, "traction read"), 2, 8_000);
         if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
         if (active) { setSummary(null); setStalled(true); }
