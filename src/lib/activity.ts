@@ -216,6 +216,13 @@ export async function fetchMarketTransactions(
       return null;
     }
   }));
+  // A partial read must never look like "no trading happened": if any
+  // transaction could not be fetched, the caller gets an error and shows an
+  // honest "unavailable" state instead of a misleading zero.
+  const unreadable = transactions.filter((transaction) => transaction === null).length;
+  if (unreadable > 0) {
+    throw new Error(`Incomplete chain read: ${unreadable} of ${signatures.length} transactions were unavailable`);
+  }
   return transactions
     .filter((transaction): transaction is ParsedTransactionWithMeta => transaction !== null)
     .map((transaction) => extractSwapActivity(transaction, {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractSwapActivity, summarizeActivity, summarizeTrades } from "./activity";
+import { extractSwapActivity, fetchMarketTransactions, summarizeActivity, summarizeTrades } from "./activity";
 import type { ActivityTransaction } from "./activity";
 
 const creator = "CreatorWallet1111111111111111111111111111111";
@@ -61,6 +61,28 @@ describe("market activity summarizer", () => {
       blockTime: 1_700_000_000,
       legs: [],
     });
+  });
+});
+
+describe("chain read completeness", () => {
+  it("throws instead of reporting zero activity when a transaction cannot be read", async () => {
+    const market = { publicKey: { toBase58: () => "MarketPda" } };
+    const client = {
+      programId: {} as never,
+      collateralMint: { toBase58: () => "mint" },
+      connection: {
+        getSignaturesForAddress: async () => [{ signature: "sig1" }, { signature: "sig2" }],
+        getParsedTransaction: async (signature: string) => {
+          if (signature === "sig2") throw new Error("429");
+          return {
+            transaction: { message: { accountKeys: [{ pubkey: { toBase58: () => "TraderA" } }], instructions: [] } },
+            meta: { err: null, preTokenBalances: [], postTokenBalances: [] },
+            blockTime: 1,
+          };
+        },
+      },
+    };
+    await expect(fetchMarketTransactions(client as never, market.publicKey as never)).rejects.toThrow(/Incomplete chain read/);
   });
 });
 

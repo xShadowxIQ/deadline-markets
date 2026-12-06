@@ -1,0 +1,174 @@
+// One consolidated judge-path run against the deployed site.
+//
+// Walks every surface a judge will touch in order and records a single report
+// plus screenshots: board -> external market -> live quote -> simulator verdict
+// -> create-market funnel -> trade tape -> LP panel -> live traction panel ->
+// settled market -> public JSON API.
+const fs = require("fs");
+const path = require("path");
+const { chromium } = require("playwright-core");
+
+const APP = "https://xshadowxiq.github.io/deadline-markets/";
+const EXTERNAL_MARKET = "202847948557821";
+const API_URL = `${APP}markets.json`;
+const ARTIFACTS = path.resolve(__dirname, "..", "artifacts");
+const SHOTS = path.join(ARTIFACTS, "judge-path");
+const HOST_CHROME = "/root/.hermes/tools/chromium-1208/chrome-linux64/chrome";
+const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHROME : undefined);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  target: APP,
+  method: "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
+  steps: [],
+  pageErrors: [],
+};
+
+function step(name, ok, detail) {
+  report.steps.push({ name, ok: Boolean(ok), detail: detail ?? "" });
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` — ${detail}` : ""}`);
+}
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  page.on("pageerror", (error) => report.pageErrors.push(error.message));
+
+  const shoot = async (name) => {
+    const file = path.join(SHOTS, `${name}.png`);
+    await page.screenshot({ path: file, fullPage: false, timeout: 120_000 });
+    return path.relative(path.resolve(__dirname, ".."), file);
+  };
+
+  try {
+    // 1. Board
+    await page.goto(APP, { waitUntil: "domcontentloaded" });
+    await page.locator(".market-row").first().waitFor({ timeout: 60_000 });
+    const boardCount = await page.locator(".market-row").count();
+    const boardText = await page.locator("body").innerText();
+    step("board renders markets", boardCount > 0, `${boardCount} markets visible`);
+    step("board includes the external issue", boardText.includes("sparkfun-labs/pm-amm#12"));
+    step("board shows a judge path", boardText.includes("JUDGE PATH"));
+    const boardShot = await shoot("01-board");
+
+    // 2. External market + quote
+    await page.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
+    await page.locator(".trade-panel").waitFor({ timeout: 60_000 });
+    await page.waitForTimeout(3000);
+    const marketText = await page.locator("body").innerText();
+    step("external market shows its rule", marketText.includes("sparkfun-labs/pm-amm#12"));
+    await page.getByLabel("Trade amount").fill("1");
+    await page.waitForTimeout(2500);
+    const quoteText = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
+    step("live pm-AMM quote shown", /You receive/.test(quoteText), quoteText.slice(0, 120));
+    step("slippage bound shown", /slippage/i.test(quoteText));
+    const marketShot = await shoot("02-market-quote");
+
+    // 3. Trade tape (or a graceful message when the public RPC is busy)
+    let tapeRows = [];
+    let degradedMessage = 0;
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      tapeRows = await page.locator(".trade-tape li").allInnerTexts();
+      if (tapeRows.length > 0) break;
+      degradedMessage = await page.locator(".receipt-loading").filter({ hasText: /unavailable right now/i }).count();
+      if (degradedMessage > 0) break;
+      await page.waitForTimeout(5000);
+    }
+    step(
+      "trade tape decoded from chain (or degrades gracefully)",
+      tapeRows.length > 0 || degradedMessage > 0,
+      tapeRows.length > 0 ? `${tapeRows.length} rows` : (degradedMessage > 0 ? "public RPC busy: readable fallback shown" : "neither tape nor fallback after 60s"),
+    );
+    if (tapeRows.length > 0) {
+      await page.locator(".trade-tape").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600);
+    }
+    const tapeShot = await shoot("03-trade-tape");
+
+    // 4. LP panel
+    await page.locator(".lp-panel").waitFor({ timeout: 60_000 });
+    await page.locator(".lp-panel").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    const lpText = (await page.locator(".lp-panel").innerText()).replace(/\n+/g, " · ");
+    step("LP panel shows pool value and LVR", /Pool value/i.test(lpText), lpText.slice(0, 110));
+    step("LP actions present", /Accrue dC_t/i.test(lpText));
+    const lpShot = await shoot("04-liquidity");
+
+    // 5. Simulator verdict + funnel
+    await page.goto(`${APP}#/simulate?issue=${encodeURIComponent("sparkfun-labs/pm-amm#12")}`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".simulator-panel");
+    await page.waitForTimeout(1500);
+    const prefilled = await page.getByLabel("Issue URL").inputValue();
+    step("simulator deep link prefills the issue", prefilled.includes("pm-amm/issues/12"), prefilled);
+    await page.getByRole("button", { name: /run simulation/i }).click();
+    await page.waitForSelector(".simulator-verdict strong", { timeout: 60_000 });
+    const verdict = (await page.locator(".simulator-verdict strong").innerText()).trim();
+    const evidence = await page.locator(".simulator-evidence li").allInnerTexts();
+    step("simulator returns a verdict", ["YES", "NO"].includes(verdict), verdict);
+    step("simulator lists the evidence it used", evidence.length > 0, evidence.join(" | ").slice(0, 100));
+    step("simulator states it submits nothing", /Nothing was submitted on-chain/i.test(await page.locator(".simulator-caveat").innerText()));
+    const simulatorShot = await shoot("05-simulator");
+
+    // 6. Funnel into the market form
+    await page.getByRole("button", { name: /create a market on this issue/i }).click();
+    await page.waitForSelector("#issue-url", { timeout: 30_000 });
+    const funnelValue = await page.locator("#issue-url").inputValue();
+    step("one click opens the market form prefilled", funnelValue.includes("pm-amm/issues/12"), funnelValue);
+    const funnelShot = await shoot("06-funnel");
+    await page.getByRole("button", { name: "Close" }).click();
+
+    // 7. Live traction panel
+    await page.goto(APP, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".traction-panel", { timeout: 60_000 });
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const value = await page.locator(".traction-primary strong").innerText();
+      if (value && value !== "—") break;
+      await page.waitForTimeout(6000);
+    }
+    const tractionText = (await page.locator(".traction-panel").innerText()).replace(/\n+/g, " · ");
+    step("live traction panel populated", /\d/.test(tractionText), tractionText.slice(0, 150));
+    step("project trades shown as excluded", /excluded/i.test(tractionText));
+    await page.locator(".traction-panel").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const tractionShot = await shoot("07-traction");
+
+    // 8. Settled market
+    await page.goto(`${APP}#/market/233482415536131`, { waitUntil: "domcontentloaded" });
+    await page.locator(".resolution-panel").waitFor({ timeout: 60_000 });
+    await page.waitForTimeout(2500);
+    const settledText = await page.locator("body").innerText();
+    step("settled market shows its outcome", /MARKET SETTLED/i.test(settledText));
+    const solscanLinks = await page.locator('a[href*="solscan.io"]').count();
+    step("settlement links the on-chain receipt", solscanLinks > 0, `${solscanLinks} explorer links`);
+    const settledShot = await shoot("08-settled");
+
+    // 9. Public API
+    const apiResponse = await fetch(API_URL);
+    const api = await apiResponse.json();
+    step("public API responds", apiResponse.ok, `${api.count} markets`);
+    step("API carries the on-chain rule", (api.markets || []).some((market) => market.name?.startsWith("deadline:")));
+
+    report.screenshots = [boardShot, marketShot, tapeShot, lpShot, simulatorShot, funnelShot, tractionShot, settledShot];
+  } finally {
+    await context.close();
+    await browser.close();
+  }
+
+  report.checks = {
+    allStepsPassed: report.steps.every((entry) => entry.ok),
+    noPageErrors: report.pageErrors.length === 0,
+    passed: report.steps.filter((entry) => entry.ok).length,
+    total: report.steps.length,
+  };
+  fs.writeFileSync(path.join(ARTIFACTS, "judge-path-report.json"), JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report.checks, null, 2));
+  if (!report.checks.allStepsPassed || !report.checks.noPageErrors) {
+    const failed = report.steps.filter((entry) => !entry.ok).map((entry) => entry.name);
+    throw new Error(`Judge path failed: ${failed.join(", ")}`);
+  }
+})().catch((error) => {
+  console.error(`JUDGE PATH CHECK FAILED: ${error.message}`);
+  process.exit(1);
+});

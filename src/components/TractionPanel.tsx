@@ -52,7 +52,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       <div className="traction-primary">
         <span>Third-party wallets</span>
         <strong>{summary ? summary.thirdPartyWallets : "—"}</strong>
-        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled ? "chain read timed out — retry shortly" : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
+        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled ? "could not complete the chain read — retry shortly" : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
       </div>
       <div>
         <span>Third-party swap fees</span>
