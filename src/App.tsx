@@ -6,9 +6,12 @@ import { withRetries } from "./lib/async";
 import {
   fetchDeadlineMarkets,
   fetchPublishedMarketPdas,
+  fetchPublishedSummaries,
   readCachedMarketPdas,
+  toSummary,
   writeCachedMarketPdas,
 } from "./lib/markets";
+import type { MarketSummary } from "./lib/markets";
 import type { DeadlineMarket } from "./lib/markets";
 import { marketState } from "./lib/pm-amm-helpers";
 import { marketRoute, readRoute } from "./lib/route";
@@ -22,6 +25,7 @@ import { RuleSimulator } from "./components/RuleSimulator";
 export default function App() {
   const wallet = useBurnerWallet();
   const [markets, setMarkets] = useState<DeadlineMarket[]>([]);
+  const [publishedSummaries, setPublishedSummaries] = useState<MarketSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [creating, setCreating] = useState(false);
@@ -65,6 +69,11 @@ export default function App() {
       if (known) await refreshMarkets({ knownPdas: known, cacheResult: false });
       await refreshMarkets({ knownPdas: known });
     })();
+    // The published index is also the board's fallback: it renders the board
+    // even when the public RPC is busy.
+    void fetchPublishedSummaries().then((summaries) => {
+      if (summaries.length > 0) setPublishedSummaries(summaries);
+    });
     let ticks = 0;
     const poll = window.setInterval(() => {
       if (document.hidden) return;
@@ -101,6 +110,9 @@ export default function App() {
   }, [toast]);
 
   const selected = route.view === "market" ? markets.find((market) => market.id === route.id) : null;
+  const liveSummaries = markets.map((market) => toSummary(market));
+  const summaries = liveSummaries.length > 0 ? liveSummaries : publishedSummaries;
+  const staleBoard = liveSummaries.length === 0 && publishedSummaries.length > 0;
   const created = async (id: string) => {
     setCreating(false);
     notify("Market created with real devnet liquidity");
@@ -119,10 +131,27 @@ export default function App() {
       />
     ) : null}
     {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
-    {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} client={readClient} /> :
+    {route.view === "home" ? <Home
+      markets={markets}
+      summaries={summaries}
+      stale={staleBoard}
+      loading={loading}
+      onCreate={() => setCreating(true)}
+      client={readClient}
+    /> :
       route.view === "simulate" ? <main className="simulator-page"><RuleSimulator onCreateMarket={(issueUrl) => { setCreatePrefill(issueUrl); setCreating(true); }} /></main> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
-      <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span><h1>{loading ? "Reading the market…" : "Market not found."}</h1><p>{loading ? "Looking for its public rule on Solana." : "It may use another application’s rule format, or the link is incorrect."}</p><a className="button button-primary" href="#/">Back to markets</a></main>}
+      <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span>
+        <h1>{loading ? "Reading the market…" : loadError ? "The devnet RPC is busy…" : "Market not found…"}</h1>
+        <p>{loading
+          ? "Looking for its public rule on Solana…"
+          : loadError
+            ? "We could not read this market from Solana just now. The market itself is untouched — retry in a moment."
+            : "It may use another application's rule format, or the link is incorrect."}</p>
+        {loadError
+          ? <button className="button button-primary" onClick={() => { setLoading(true); void refreshMarkets({ cacheResult: true }); }}>Retry reading from Solana</button>
+          : <a className="button button-primary" href="#/">Back to markets</a>}
+      </main>}
     <Footer />
     {creating && <CreateMarket client={wallet.client} initialIssueUrl={createPrefill} onClose={() => { setCreating(false); setCreatePrefill(undefined); }} onCreated={created} />}
     {toast && <Toast tone={toast.tone}>{toast.message}</Toast>}

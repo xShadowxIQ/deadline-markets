@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Check, Github, Plus } from "lucide-react";
 import { useState } from "react";
-import type { DeadlineMarket } from "../lib/markets";
+import type { DeadlineMarket, MarketSummary } from "../lib/markets";
 import { formatCountdown } from "../lib/format";
 import { formatDate } from "../lib/view";
 import { marketRoute } from "../lib/route";
@@ -9,8 +9,8 @@ import { TractionPanel } from "./TractionPanel";
 
 type Filter = "open" | "resolved" | "all";
 
-function MarketRow({ market }: { market: DeadlineMarket }) {
-  const yes = market.state.price * 100;
+function MarketRow({ market }: { market: MarketSummary }) {
+  const yes = market.price * 100;
   return <a className="market-row" href={marketRoute(market.id)}>
     <div className="market-identity">
       <span className="market-source"><Github size={14} /> {market.issue.owner}/{market.issue.repo}#{market.issue.number}</span>
@@ -18,8 +18,8 @@ function MarketRow({ market }: { market: DeadlineMarket }) {
       <span className="market-id">MARKET #{market.id}</span>
     </div>
     <div className="market-probability">
-      {market.state.resolved ? <span className={`result-badge ${market.state.winner}`}>
-        {market.state.winner === "yes" ? <Check size={15} /> : null}{market.state.winner?.toUpperCase()} WON
+      {market.resolved ? <span className={`result-badge ${market.winner}`}>
+        {market.winner === "yes" ? <Check size={15} /> : null}{market.winner?.toUpperCase()} WON
       </span> : <>
         <strong>{yes.toFixed(0)}<small>%</small></strong>
         <span>YES</span>
@@ -30,17 +30,24 @@ function MarketRow({ market }: { market: DeadlineMarket }) {
       <div className="meter-track"><span style={{ width: `${yes}%` }} /></div>
     </div>
     <div className="market-time">
-      <span>{market.state.resolved ? "SETTLED" : market.state.expired ? "AWAITING RESOLUTION" : "TIME LEFT"}</span>
-      <strong>{market.state.resolved ? formatDate(market.endTs) : formatCountdown(market.state.secondsLeft)}</strong>
+      <span>{market.resolved ? "SETTLED" : market.expired ? "AWAITING RESOLUTION" : "TIME LEFT"}</span>
+      <strong>{market.resolved ? formatDate(market.endTs) : formatCountdown(market.secondsLeft)}</strong>
     </div>
     <ArrowUpRight className="row-arrow" size={22} />
   </a>;
 }
 
-export function Home({ markets, loading, onCreate, client }: { markets: DeadlineMarket[]; loading: boolean; onCreate: () => void; client: PmAmmClient | null }) {
+export function Home({ markets, summaries, stale, loading, onCreate, client }: {
+  markets: DeadlineMarket[];
+  summaries: MarketSummary[];
+  stale: boolean;
+  loading: boolean;
+  onCreate: () => void;
+  client: PmAmmClient | null;
+}) {
   const [filter, setFilter] = useState<Filter>("open");
-  const filtered = markets.filter((market) => filter === "all" || (filter === "resolved" ? market.state.resolved : !market.state.resolved));
-  const openCount = markets.filter((market) => !market.state.resolved).length;
+  const filtered = summaries.filter((market) => filter === "all" || (filter === "resolved" ? market.resolved : !market.resolved));
+  const openCount = summaries.filter((market) => !market.resolved).length;
   return <main>
     <section className="home-intro">
       <div>
@@ -80,15 +87,15 @@ export function Home({ markets, loading, onCreate, client }: { markets: Deadline
             {item === "open" ? `Open ${openCount}` : item[0].toUpperCase() + item.slice(1)}
           </button>)}
         </div>
-        <span className="chain-label">LIVE ON SOLANA DEVNET</span>
+        <span className="chain-label">{stale ? "LAST PUBLISHED STATE · RPC BUSY" : "LIVE ON SOLANA DEVNET"}</span>
       </div>
       <div className="market-list">
-        {loading && markets.length === 0 ? <div className="empty-state"><span className="loader" /><p>Reading markets from Solana…</p></div> :
+        {loading && summaries.length === 0 ? <div className="empty-state"><span className="loader" /><p>Reading markets from Solana…</p></div> :
           filtered.length > 0 ? filtered.map((market) => <MarketRow key={market.id} market={market} />) :
           <div className="empty-state">
-            <span className="empty-glyph">0/{markets.length}</span>
-            <h2>{markets.length === 0 ? "The first deadline is yours." : `No ${filter} markets.`}</h2>
-            <p>{markets.length === 0 ? "Paste a GitHub issue. Seed the market. Ask your team what ships." : "Try another filter, or open a new market."}</p>
+            <span className="empty-glyph">0/{summaries.length}</span>
+            <h2>{summaries.length === 0 ? "The first deadline is yours." : `No ${filter} markets.`}</h2>
+            <p>{summaries.length === 0 ? "Paste a GitHub issue. Seed the market. Ask your team what ships." : "Try another filter, or open a new market."}</p>
             <button className="button button-primary" onClick={onCreate}><Plus size={17} /> Create a market</button>
           </div>}
       </div>

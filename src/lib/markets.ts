@@ -1,6 +1,7 @@
 import { decodeName } from "@pm-amm/sdk";
 import type { MarketAccount, PmAmmClient } from "@pm-amm/sdk";
 import { PublicKey } from "@solana/web3.js";
+import type { ApiMarket } from "./markets-api";
 import { parseMarketName } from "./github";
 import type { IssueRef } from "./github";
 import { marketState } from "./pm-amm-helpers";
@@ -76,6 +77,59 @@ interface MarketAccountNamespace {
   };
 }
 
+/**
+ * Everything the board needs about a market, without the on-chain account.
+ * The board can therefore render from our published JSON index even when the
+ * public RPC is busy; live chain reads upgrade it in place.
+ */
+export interface MarketSummary {
+  id: string;
+  pda: string;
+  issue: IssueRef;
+  endTs: number;
+  price: number;
+  resolved: boolean;
+  winner: "yes" | "no" | null;
+  expired: boolean;
+  secondsLeft: number;
+  stale: boolean;
+}
+
+export function toSummary(market: DeadlineMarket): MarketSummary {
+  return {
+    id: market.id,
+    pda: market.pda.toBase58(),
+    issue: market.issue,
+    endTs: market.endTs,
+    price: market.state.price,
+    resolved: market.state.resolved,
+    winner: market.state.winner,
+    expired: market.state.expired,
+    secondsLeft: market.state.secondsLeft,
+    stale: false,
+  };
+}
+
+/** Builds a board summary from the published JSON index. */
+export function summaryFromApi(
+  entry: { id: string; pda: string; issue: IssueRef; endTs: number; yesPrice: number; resolved: boolean; winner: "yes" | "no" | null },
+  now: number = Math.floor(Date.now() / 1000),
+): MarketSummary {
+  const secondsLeft = Math.max(0, entry.endTs - now);
+  return {
+    id: entry.id,
+    pda: entry.pda,
+    issue: entry.issue,
+    endTs: entry.endTs,
+    price: entry.yesPrice,
+    resolved: entry.resolved,
+    winner: entry.winner,
+    expired: secondsLeft === 0,
+    secondsLeft,
+    stale: true,
+  };
+}
+
 export interface DeadlineMarket {
   pda: PublicKey;
   id: string;
@@ -120,6 +174,24 @@ export function parsePublishedMarketPdas(payload: unknown): string[] | null {
     .map((market) => (market && typeof market === "object" ? (market as { pda?: unknown }).pda : null))
     .filter((pda): pda is string => typeof pda === "string" && pda.length > 20);
   return pdas.length > 0 ? pdas : null;
+}
+
+/** Reads the published index into board summaries. */
+export async function fetchPublishedSummaries(
+  fetcher: Fetcher = fetch,
+  basePath: string = import.meta.env.BASE_URL,
+): Promise<MarketSummary[]> {
+  try {
+    const response = await fetcher(`${basePath.replace(/\/$/, "")}/markets.json`);
+    if (!response.ok) return [];
+    const payload = await response.json() as { markets?: ApiMarket[] };
+    if (!Array.isArray(payload.markets)) return [];
+    return payload.markets
+      .map((entry) => summaryFromApi(entry))
+      .filter((summary): summary is MarketSummary => summary !== null);
+  } catch {
+    return [];
+  }
 }
 
 export async function fetchPublishedMarketPdas(
