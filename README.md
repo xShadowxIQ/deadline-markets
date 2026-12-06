@@ -39,6 +39,12 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
 - Test the resolution rule yourself: paste **any** public GitHub issue and replay its close/reopen history against a chosen date. The simulator shows the verdict, the exact events it counted, and a link to GitHub to verify — without waiting for a market to expire, and without submitting anything on-chain. A verdict can be shared as a deep link (`#/simulate?issue=owner/repo#12`), so one person can hand another a check on any issue. Live-checked against the real GitHub API in [`artifacts/simulator-live.json`](artifacts/simulator-live.json): an open issue → NO, a closed issue judged after its close → YES, and the same issue judged at a deadline before its close → NO with the close marked *after the deadline — not counted*. When the verdict looks interesting, one button opens the market form with that issue prefilled — verified live in [`artifacts/simulator-funnel-live.json`](artifacts/simulator-funnel-live.json).
 
+## The whole judge path, verified in one run
+
+[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API — with 20 checks, screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
+
+When the public devnet RPC is busy, the report records the *honest* fallback the page shows rather than a fabricated number.
+
 ## The first 10 seconds, verified
 
 A judge opens the app with no wallet and no setup. We check that path every hour on the live site (`scripts/fresh-visitor-check.cjs`, artifact `artifacts/fresh-visitor.json`):
