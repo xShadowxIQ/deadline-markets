@@ -99,11 +99,11 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             <div><span>Traders</span><strong>{activity.traders}</strong><small>creator excluded</small></div>
             <div><span>Swaps</span><strong>{activity.swaps}</strong><small>successful</small></div>
             <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
-            <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% USDC leg</small></div>
+            <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% mUSDC leg</small></div>
           </div> : activityStalled
             ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. Trading and settlement still work.</p>
             : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
-          <p className="activity-note">PREDICT charges 2% on the USDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
+          <p className="activity-note">PREDICT charges 2% on the mUSDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
           {trades && trades.length > 0 ? <div className="trade-tape">
             <div className="trade-tape-head"><span>RECENT TRADES</span><span>{trades.length} latest</span></div>
             <ul>

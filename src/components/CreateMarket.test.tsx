@@ -20,6 +20,18 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+describe("CreateMarket dialog", () => {
+  it("keeps the keyboard inside the dialog and defaults to a real deadline", async () => {
+    render(<CreateMarket client={null as never} onClose={vi.fn()} onCreated={vi.fn()} />);
+    // A market must not default to expiring in six minutes.
+    const selected = document.querySelector(".duration-options button.selected")?.textContent;
+    expect(selected).toMatch(/24 hours|7 days/i);
+    await waitFor(() => {
+      expect(document.querySelector(".create-modal")?.contains(document.activeElement)).toBe(true);
+    });
+  });
+});
+
 describe("CreateMarket transaction state", () => {
   it("prefills the issue URL when opened from the simulator", () => {
     render(<CreateMarket client={null as never} onClose={vi.fn()} onCreated={vi.fn()} initialIssueUrl="https://github.com/acme/rocket/issues/7" />);

@@ -98,7 +98,7 @@ export function LpPanel({ market, wallet, onChanged, notify }: {
     </div>
 
     <div className="lp-economics">
-      <p><strong>Where LP yield comes from:</strong> the 2% swap fee on the USDC leg (half protocol, half market creator) and the <code>dC_t</code> mechanism—as <code>L_eff</code> decays with <code>√(T−t)</code>, withdrawn liquidity is released to LPs continuously.</p>
+      <p><strong>Where LP yield comes from:</strong> the 2% swap fee on the mUSDC leg (half protocol, half market creator) and the <code>dC_t</code> mechanism—as <code>L_eff</code> decays with <code>√(T−t)</code>, withdrawn liquidity is released to LPs continuously.</p>
       <p><strong>Why the pm-AMM:</strong> arbitrage loss (LVR) is uniform across price and time, so LP loss is not concentrated at the tails. Under the paper’s random-walk assumption expected terminal wealth is about half the deposit; a single market can do better or worse.</p>
       <p><Info size={13} /> Accrual is permissionless: anyone can trigger the release of withdrawn liquidity as the pool decays.</p>
     </div>
@@ -117,10 +117,10 @@ export function LpPanel({ market, wallet, onChanged, notify }: {
       </div>
     </div> : null}
 
-    <div className="lp-actions lp-actions-global">
+    {!market.state.resolved && <div className="lp-actions lp-actions-global">
       <button className="button" onClick={accrue} disabled={Boolean(busy) || !client}><Waves size={15} />{busy === "Accrue" ? "Accruing…" : "Accrue dC_t"}</button>
       <span className="lp-hint"><Info size={13} /> Permissionless: anyone can trigger the release of withdrawn liquidity as the pool decays.</span>
-    </div>
+    </div>}
 
     <div className="lp-deposit">
       <div className="section-label">ADD LIQUIDITY</div>

@@ -65,7 +65,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
         <span className="eyebrow">JUDGE PATH · 60 SECONDS</span>
         <h2>Trade a real external issue in two clicks.</h2>
         <p>Market #202847948557821 is built on PREDICT’s public issue #12—an issue we don’t control. Buy YES or NO with devnet mUSDC, then open the confirmed Solscan receipt.</p>
-        <p className="judge-solana"><strong>Why Solana:</strong> public market state, instant pooled liquidity with no private registry, and cheap settlement—1 winning token redeems for 1 USDC on-chain.</p>
+        <p className="judge-solana"><strong>Why Solana:</strong> public market state, instant pooled liquidity with no private registry, and cheap settlement—1 winning token redeems for 1 mUSDC on-chain.</p>
       </div>
       <ol className="judge-steps">
         <li><span>1</span><a href="#/market/202847948557821">Open the external demo market</a></li>

@@ -16,7 +16,9 @@ export function CreateMarket({ client, fund, onClose, onCreated, initialIssueUrl
   initialIssueUrl?: string;
 }) {
   const [url, setUrl] = useState(initialIssueUrl ?? "");
-  const [duration, setDuration] = useState(360);
+  // Default to a day, not six minutes: a market that expires before a judge
+  // can look at it teaches nobody anything.
+  const [duration, setDuration] = useState(86400);
   const [liquidity, setLiquidity] = useState("50");
   const [issueRef, setIssueRef] = useState<IssueRef | null>(null);
   const [issue, setIssue] = useState<GitHubIssue | null>(null);
@@ -35,6 +37,42 @@ export function CreateMarket({ client, fund, onClose, onCreated, initialIssueUrl
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [loading, onClose]);
+
+  // A modal must keep the keyboard inside it and must not let the page behind
+  // it scroll: otherwise Tab walks into the header while the dialog is open.
+  const dialogRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusable = () => Array.from(
+      dialog?.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])",
+      ) ?? [],
+    ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+    focusable()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, []);
 
   const checkIssue = async (): Promise<{ ref: IssueRef; issue: GitHubIssue } | null> => {
     const request = ++latestRequest.current;
@@ -99,7 +137,7 @@ export function CreateMarket({ client, fund, onClose, onCreated, initialIssueUrl
   };
 
   return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !loading) onClose(); }}>
-    <section className="create-modal" role="dialog" aria-modal="true" aria-labelledby="create-title">
+    <section className="create-modal" role="dialog" aria-modal="true" aria-labelledby="create-title" ref={dialogRef}>
       <div className="modal-heading">
         <div><span className="eyebrow">NEW ON-CHAIN MARKET</span><h2 id="create-title">Put a deadline on it.</h2></div>
         <button className="icon-button" onClick={onClose} disabled={loading} aria-label="Close"><X /></button>
