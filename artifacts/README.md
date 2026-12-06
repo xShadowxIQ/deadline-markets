@@ -40,6 +40,8 @@ Everything here is regenerated from Solana, GitHub or a live browser run. The cu
 | [`traction-panel-live.png`](traction-panel-live.png) | The in-product traction panel: third-party numbers and the project's own trades shown as excluded. |
 | [`browser-check.json`](browser-check.json) | The standing browser suite: overflow at 1440/390/320, trust-boundary copy, judge path, pm-AMM section, activity, share controls, LP panel, simulator, trade tape, traction panel. |
 | `browser-faucet-check.json`, `browser-race-check.json` | Simulated faucet-cap and create-race regressions. |
+| [`mobile-keyboard-qa.json`](mobile-keyboard-qa.json) | Phone-sized layout (390px: no overflow, tappable Buy button) and keyboard reachability of every primary action on the live site. |
+| [`board-load-check.json`](board-load-check.json) | Cold-load timing of the board on the live site. |
 | `deadline-desktop.png`, `deadline-mobile.png`, `deadline-create-modal.png` | Screenshots of the current UI. |
 
 ## Regenerating

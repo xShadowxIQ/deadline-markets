@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-06T18:14:58.882Z",
+  "target": "https://xshadowxiq.github.io/deadline-markets/",
+  "viewport": "390x844",
+  "checks": {
+    "mobileHomeWidthFits": true,
+    "mobileMarketWidthFits": true,
+    "buyButtonVisible": true,
+    "buyButtonTappable": true,
+    "keyboardReachesPrimaryAction": true,
+    "noPageErrors": true
+  },
+  "notes": [],
+  "buyButtonSize": {
+    "width": 312,
+    "height": 42
+  },
+  "focusOrder": [
+    "A:Deadline home",
+    "A:Source code",
+    "BUTTON:New market",
+    "A:See how resolution works",
+    "A:Open the external demo market",
+    "A:Watch the 89s demo",
+    "A:Read the source",
+    "A:Why the pm-AMM",
+    "A:Test the resolution rule",
+    "BUTTON:Open 2",
+    "BUTTON:Resolved",
+    "BUTTON:All"
+  ],
+  "pageErrors": []
+}

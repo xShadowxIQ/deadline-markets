@@ -9,11 +9,13 @@ const APP = "https://xshadowxiq.github.io/deadline-markets/";
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   const requests = [];
+  let programScan = false;
   page.on("request", (request) => {
     const url = request.url();
-    if (url.includes("markets.json") || url.includes("getProgramAccounts") || url.includes("getMultipleAccounts")) {
-      requests.push(url.slice(0, 120));
-    }
+    if (url.includes("markets.json")) requests.push(url.slice(0, 120));
+    // The Solana RPC is POST-based: the method name is in the body.
+    const body = request.postData();
+    if (body && body.includes("getProgramAccounts")) programScan = true;
   });
   const started = Date.now();
   await page.goto(APP, { waitUntil: "domcontentloaded" });
@@ -25,12 +27,19 @@ const APP = "https://xshadowxiq.github.io/deadline-markets/";
     rendered = null;
   }
   const rows = await page.locator(".market-row").count();
-  console.log(JSON.stringify({
+  const report = {
+    generatedAt: new Date().toISOString(),
+    target: APP,
     boardRenderedMs: rendered,
     rows,
     indexRequested: requests.some((url) => url.includes("markets.json")),
-    programScan: requests.some((url) => url.includes("getProgramAccounts")),
-    requestCount: requests.length,
-  }, null, 2));
+    programScan,
+    indexUrl: requests.find((url) => url.includes("markets.json")) ?? null,
+  };
+  require("fs").writeFileSync(
+    require("path").join(require("path").resolve(__dirname, "..", "artifacts"), "board-load-check.json"),
+    JSON.stringify(report, null, 2),
+  );
+  console.log(JSON.stringify(report, null, 2));
   await browser.close();
 })().catch((error) => { console.error(error.message); process.exit(1); });
