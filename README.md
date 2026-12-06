@@ -4,7 +4,7 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 
 - **Live app:** https://xshadowxiq.github.io/deadline-markets/
 - **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
-- **Demo video:** [89-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4) — built from individually verified frames (including the on-chain trade tape and the simulator's create action); an automated per-second check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
+- **Demo video:** [89-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4) ([release v1.6.0](https://github.com/xShadowxIQ/deadline-markets/releases/tag/v1.6.0)) — built from individually verified frames (including the on-chain trade tape and the simulator's create action); an automated per-second check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
 - **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 9.90 mUSDC pm-AMM volume and 0.198 mUSDC in swap fees across all five markets. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
 - **Network:** Solana devnet only — test assets have no value.
 - **Paste-ready submission copy:** [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md) — tagline, short/full descriptions, links, tech stack, and a pre-submit checklist.
