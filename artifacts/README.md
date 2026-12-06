@@ -33,7 +33,7 @@ Everything here is regenerated from Solana, GitHub or a live browser run. The cu
 | File | What it shows |
 |---|---|
 | [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 20 checks, per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. |
-| [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser gets a funded burner wallet and a live pm-AMM quote. |
+| [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
 | [`simulator-live.json`](simulator-live.json) | The rule simulator against the real GitHub API: open issue → NO, closed issue after its close → YES, the same issue at a deadline before its close → NO marked *after the deadline — not counted*. |
 | [`simulator-funnel-live.json`](simulator-funnel-live.json) / [`simulator-to-market.png`](simulator-to-market.png) | One click from a simulated issue to a market form prefilled with it. |
 | [`trade-tape-live.png`](trade-tape-live.png) | The trade tape on the live site: each swap decoded from chain with direction, size, trader and time. |

@@ -53,7 +53,7 @@ When the public devnet RPC is busy, the report records the *honest* fallback the
 
 A judge opens the app with no wallet and no setup. We check that path every hour on the live site (`scripts/fresh-visitor-check.cjs`, artifact `artifacts/fresh-visitor.json`):
 
-- the browser creates its own burner wallet; the faucet funds it with 1,000 test mUSDC the first time the visitor trades (the address is per browser, so it differs for every visitor)
+- the browser creates its own burner wallet; the faucet funds it with 1,000 test mUSDC the first time the visitor trades (the address is per browser, so it differs for every visitor, and funding on demand keeps the shared faucet quota free)
 - the external market opens with its rule, deadline and evidence
 - the trade panel shows an exact pm-AMM quote: *you pay 1 mUSDC → you receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*
 

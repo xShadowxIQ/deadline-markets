@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:21:14.098Z",
+  "generatedAt": "2026-12-06T19:20:24.670Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "walletReady": true,
@@ -8,8 +8,11 @@
     "unfundedNoteShown": true,
     "noPageErrors": true
   },
-  "notes": [],
-  "walletPill": "EYaZ…eexm 0.0 mUSDC",
+  "notes": [
+    "The wallet is created but not funded yet: funding happens on the first trade, so a cold visit shows 0 mUSDC by design."
+  ],
+  "walletPill": "8YVg…WX6R 0.0 mUSDC",
+  "fundingModel": "The temporary wallet funds itself from the devnet faucet on the first trade, not on page load, so browsing never spends the shared faucet quota.",
   "fundingBannerShown": false,
   "quoteText": "TRADE THE OUTCOME · Buy · Sell · YES · 50¢ · NO · 50¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.95 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.931 · If YES wins · 1.95 mUSDC payout · Your temporary test wallet funds itself from the devnet faucet when you trade — usually a few seconds. · Buy YES · Exact pm-AMM quote · 2% fee on the mUSDC leg · devnet funds only",
   "screenshot": "artifacts/fresh-visitor.png",

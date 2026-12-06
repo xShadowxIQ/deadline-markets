@@ -37,6 +37,10 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
     report.walletPill = wallet;
     report.checks.walletReady = /mUSDC/.test(wallet) && !/Preparing/.test(wallet);
     report.checks.funded = /[1-9]\d*(\.\d+)?\s*mUSDC/.test(wallet);
+    report.fundingModel = "The temporary wallet funds itself from the devnet faucet on the first trade, not on page load, so browsing never spends the shared faucet quota.";
+    if (!report.checks.funded) {
+      report.notes.push("The wallet is created but not funded yet: funding happens on the first trade, so a cold visit shows 0 mUSDC by design.");
+    }
 
     // The banner is the failure path (the faucet refused); the ordinary path
     // funds the wallet on the first trade.
