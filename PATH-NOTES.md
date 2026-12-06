@@ -261,3 +261,36 @@ the home page — the fallback made the defect matter.
 
 WORKAROUND Any file that feeds a user-visible surface gets its encoding from one shared definition, and the
 chain itself is the oracle when the two disagree.
+
+---
+
+## Entry 10 — The judge-facing surfaces got a polish pass, and the video had to be re-cut
+
+FINDING   Working through the adversarial lane's P3 list and my own review turned up a set of small but
+judge-visible defects: the create dialog defaulted to a six-minute deadline, the dialog let Tab walk into the
+page behind it, the trade form appeared before the market question on a phone while the wallet address was
+hidden, a settled market still offered the dC_t accrual action, the copy said "USDC" where the devnet
+collateral is mUSDC, shared links produced bare unfurls, and the live traction panel showed dashes whenever
+the public RPC throttled.
+
+TURN      Default deadline 24 hours with a focus trap and a scroll lock; question before trade form on mobile
+with the wallet address and balance visible again; accrue hidden on settled markets; mUSDC named correctly;
+Open Graph and Twitter card tags with the real preview image; the traction panel falls back to the audited
+report we publish at `/traction.json` with its timestamp, so it always shows numbers and never invents them.
+
+PATH      Each defect reproduced against the live site -> fix at the source -> re-run the browser suite at
+1440/390/320 -> re-captured the video frames (the board frame now frames the market rows, the traction frame
+waits for a number or the audited stamp) -> re-cut and re-QC'd the 89-second walkthrough -> published v1.6.0.
+
+RULED OUT Re-capturing the video from Playwright's recorder: it produced blank frames in this environment
+before; the screenshot pipeline is deterministic.
+
+SPAWNED   `scripts/docs-number-audit.cjs` — a script that compares every numeric claim in the judge-facing
+docs against the artifacts and the test suite, so the numbers cannot drift again.
+
+SURPRISE  The traction panel's honest "unavailable" state was technically correct but *weaker* than showing
+the audited numbers with a timestamp. Degrading to a labelled older reading is more honest than degrading to
+nothing, and it is what a judge needs to see.
+
+WORKAROUND Any panel that reads a flaky dependency gets two states: a live read and a labelled fallback from
+our own published audit — never a dash and never a zero it cannot prove.
