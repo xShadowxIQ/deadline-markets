@@ -83,4 +83,20 @@ describe("rule simulator", () => {
 
     await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/github issue url/i));
   });
+
+  it("uses the issue URL currently in the field, not a stale one", async () => {
+    const fetcher = mockGitHub();
+    vi.stubGlobal("fetch", fetcher);
+    render(<RuleSimulator defaultIssueUrl="https://github.com/sparkfun-labs/pm-amm/issues/12" />);
+
+    // A user can edit the field and hit Run immediately: the submitted URL must
+    // be the one on screen, never the previous value.
+    fireEvent.change(screen.getByLabelText(/issue url/i), { target: { value: "https://github.com/xShadowxIQ/deadline-markets/issues/1" } });
+    fireEvent.click(screen.getByRole("button", { name: /run simulation/i }));
+
+    await waitFor(() => expect(screen.getByText(/verdict/i)).toBeTruthy());
+    const calledUrls = fetcher.mock.calls.map((call) => String(call[0]));
+    expect(calledUrls.some((url) => url.includes("/xShadowxIQ/deadline-markets/issues/1"))).toBe(true);
+    expect(calledUrls.some((url) => url.includes("/sparkfun-labs/pm-amm/issues/12"))).toBe(false);
+  });
 });

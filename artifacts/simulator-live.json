@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-06T01:44:40.398Z",
+  "target": "https://xshadowxiq.github.io/deadline-markets/#/simulate",
+  "methodology": "Live browser run against the deployed app and the real GitHub REST API: two issues with different timelines, checking the rendered verdict, the evidence list, and the on-screen caveat.",
+  "cases": [
+    {
+      "issueUrl": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+      "deadline": "default",
+      "verdict": "NO",
+      "verdictLine": "VERDICT AT 2026-12-06 01:44:35 UTC",
+      "reason": "GitHub recorded no close at or before 2026-12-06T01:44:34.000Z.",
+      "evidence": [
+        "No close or reopen event on this issue’s timeline."
+      ],
+      "state": "Issue state today: open",
+      "verifyLink": "https://github.com/sparkfun-labs/pm-amm/issues/12/timeline",
+      "caveatPresent": true
+    },
+    {
+      "issueUrl": "https://github.com/xShadowxIQ/deadline-markets/issues/1",
+      "deadline": "30d",
+      "verdict": "NO",
+      "verdictLine": "VERDICT AT 2026-11-06 01:44:37 UTC",
+      "reason": "GitHub recorded no close at or before 2026-11-06T01:44:37.000Z.",
+      "evidence": [
+        "Closed\n2026-12-04T19:56:50Z\nafter the deadline — not counted"
+      ],
+      "state": "Issue state today: closed",
+      "verifyLink": "https://github.com/xShadowxIQ/deadline-markets/issues/1/timeline",
+      "caveatPresent": true
+    }
+  ],
+  "checks": {
+    "openIssueWithoutCloseIsNo": true,
+    "closedIssueBeforeDeadlineIsYes": false,
+    "evidenceListed": true,
+    "simulationCaveatShown": true
+  }
+}

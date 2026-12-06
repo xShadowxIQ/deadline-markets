@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import { ExternalLink, FlaskConical, Github } from "lucide-react";
 import { fetchIssueResolution } from "../lib/github-api";
 import { parseGitHubIssue } from "../lib/github";
@@ -27,30 +28,41 @@ export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string })
     if (parsed) setUrl(`https://github.com/${parsed[1]}/${parsed[2]}/issues/${parsed[3]}`);
   }, [defaultIssueUrl]);
 
-  const chosenDeadline = (() => {
-    if (presetId === "custom" && custom) {
-      const parsed = Date.parse(custom);
-      return Number.isNaN(parsed) ? null : Math.floor(parsed / 1000);
-    }
-    return presets.find((preset) => preset.id === presetId)?.deadlineTs ?? null;
-  })();
+  const deadlineLabel = (deadlineTs: number | null) =>
+    deadlineTs === null ? "—" : new Date(deadlineTs * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
 
-  const run = async () => {
-    const ref = parseGitHubIssue(url);
+  // Read the form's live DOM values on submit: a typed URL must never be one
+  // keystroke behind the verdict.
+  const run = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const issueInput = String(data.get("issueUrl") ?? "").trim();
+    const deadlineChoice = String(data.get("deadline") ?? "now");
+    const customInput = String(data.get("customDeadline") ?? "").trim();
+
+    const ref = parseGitHubIssue(issueInput);
     if (!ref) {
       setError("Enter a GitHub issue URL like https://github.com/owner/repo/issues/12");
       setResult(null);
       return;
     }
-    if (chosenDeadline === null) {
+    let deadlineTs: number | null = null;
+    if (deadlineChoice === "custom") {
+      const parsed = Date.parse(customInput);
+      deadlineTs = Number.isNaN(parsed) ? null : Math.floor(parsed / 1000);
+    } else {
+      deadlineTs = presets.find((preset) => preset.id === deadlineChoice)?.deadlineTs ?? null;
+    }
+    if (deadlineTs === null) {
       setError("Pick a deadline, or type a date and time");
       return;
     }
+
     setBusy(true);
     setError("");
     try {
-      const { issue, events } = await fetchIssueResolution(ref, chosenDeadline);
-      setResult(simulateOutcome(issue, events, chosenDeadline));
+      const { issue, events } = await fetchIssueResolution(ref, deadlineTs);
+      setResult(simulateOutcome(issue, events, deadlineTs));
       setIssueUrl(issue.html_url);
     } catch (caught) {
       setError(friendlyError(caught));
@@ -60,9 +72,13 @@ export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string })
     }
   };
 
-  const deadlineLabel = chosenDeadline === null
-    ? "—"
-    : new Date(chosenDeadline * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
+  const shownDeadline = (() => {
+    if (presetId === "custom") {
+      const parsed = Date.parse(custom);
+      return Number.isNaN(parsed) ? null : Math.floor(parsed / 1000);
+    }
+    return presets.find((preset) => preset.id === presetId)?.deadlineTs ?? null;
+  })();
 
   return <section className="simulator-panel">
     <div className="section-label"><FlaskConical size={15} /> TEST THE RESOLUTION RULE</div>
@@ -72,10 +88,11 @@ export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string })
       This is the same deterministic rule the markets settle with — and it submits nothing on-chain.
     </p>
 
-    <div className="simulator-controls">
+    <form className="simulator-controls" onSubmit={(event) => void run(event)}>
       <label>
         <span>Issue URL</span>
         <input
+          name="issueUrl"
           aria-label="Issue URL"
           value={url}
           placeholder="https://github.com/owner/repo/issues/12"
@@ -84,7 +101,7 @@ export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string })
       </label>
       <label>
         <span>Deadline</span>
-        <select aria-label="Deadline" value={presetId} onChange={(event) => setPresetId(event.target.value)}>
+        <select name="deadline" aria-label="Deadline" value={presetId} onChange={(event) => setPresetId(event.target.value)}>
           {presets.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}
           <option value="custom">Custom date</option>
         </select>
@@ -92,19 +109,19 @@ export function RuleSimulator({ defaultIssueUrl }: { defaultIssueUrl?: string })
       {presetId === "custom" && (
         <label>
           <span>Custom deadline (UTC)</span>
-          <input aria-label="Custom deadline" value={custom} placeholder="2026-12-31T23:59" onChange={(event) => setCustom(event.target.value)} />
+          <input name="customDeadline" aria-label="Custom deadline" value={custom} placeholder="2026-12-31T23:59" onChange={(event) => setCustom(event.target.value)} />
         </label>
       )}
-      <button className="button button-primary" onClick={() => void run()} disabled={busy}>
+      <button className="button button-primary" type="submit" disabled={busy}>
         {busy ? "Reading GitHub…" : "Run simulation"}
       </button>
-    </div>
+    </form>
 
     {error && <p className="form-error" role="alert">{error}</p>}
 
     {result && <div className="simulator-result">
       <div className="simulator-verdict">
-        <span>Verdict at {deadlineLabel}</span>
+        <span>Verdict at {deadlineLabel(shownDeadline)}</span>
         <strong className={result.outcome === "yes" ? "is-yes" : "is-no"}>{result.outcome.toUpperCase()}</strong>
         <p>{result.reason}</p>
       </div>
