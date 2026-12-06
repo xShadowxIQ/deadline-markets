@@ -224,3 +224,40 @@ real but lived on a machine a judge cannot see. Making it an in-repo workflow tu
 
 WORKAROUND Every QA finding is re-verified by the parent before a line changes; the lanes report, the parent
 decides.
+
+---
+
+## Entry 9 — An adversarial user lane found a P0 in the published index
+
+FINDING   An adversarial first-time-user lane (65 browser steps against the live site) found that the public
+JSON index published the WRONG winner for settled markets: the app maps PREDICT's `winningSide` 1=YES/2=NO,
+but the API publisher mapped 0=YES, so 2 of 3 settled markets published "NO WON" and a 50% price. The board
+fallback I had just added renders from that file, so the site and the API disagreed in front of a judge. The
+same lane also found raw JSON-RPC error bodies in the funding banner, a trade panel above the market question
+on mobile, a simulator verdict label that changed without re-running, and the previous market's activity
+numbers briefly shown on the next market.
+
+TURN      One shared source of truth for the encoding (`src/lib/winner-side.json`), used by the app, the API
+contract and the publisher; settled prices now settle to 1 or 0; every raw error goes through
+`friendlyError`; the phone layout puts the question first and keeps the wallet address visible; the
+simulator's verdict is bound to the run that produced it; activity state clears when the market changes; the
+traction panel got a retry control; and liquidity and market creation now fund the wallet on demand like
+trading does.
+
+PATH      Browser lane -> 404/API mismatch -> read the publisher's mapping -> chain cross-check (winningSide
+1/2/0 read straight from devnet) -> shared JSON mapping + unit tests -> regenerate the index -> live API
+now matches the chain for all five markets.
+
+RULED OUT Trusting the docs lane's second report: it never produced one (the owner exited mid-run), so the
+numeric claims were audited by a script instead (`scripts/docs-number-audit.cjs`) that compares every number
+in the judge-facing docs against the artifacts and the test suite.
+
+SPAWNED   The audit script became part of the repo: it now prints "NO STALE NUMERIC CLAIMS" instead of us
+eyeballing numbers that change every time we trade.
+
+SURPRISE  The bug was invisible for weeks because the app read the chain directly and the publisher only fed
+the public API. Adding a fallback that renders from that file turned a latent data bug into a visible one on
+the home page — the fallback made the defect matter.
+
+WORKAROUND Any file that feeds a user-visible surface gets its encoding from one shared definition, and the
+chain itself is the oracle when the two disagree.
