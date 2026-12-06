@@ -97,7 +97,42 @@ const report = { appUrl: APP_URL, frames: [], pageErrors: [], checks: {} };
     await page.waitForTimeout(1000);
     await shoot("06-resolution", "Resolved market with its on-chain outcome");
 
-    // 7. Create flow with a real issue preview.
+    // 7. Trade tape: each swap decoded from chain.
+    await page.goto(external.appUrl, { waitUntil: "domcontentloaded" });
+    await page.locator(".activity-strip").waitFor();
+    // The public devnet RPC rate-limits bursts; the tape retries in the app, but
+    // a cold reload is the fastest way through a long stall.
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        await page.waitForSelector(".trade-tape li", { timeout: 45_000 });
+        break;
+      } catch {
+        console.log(`trade tape attempt ${attempt + 1} timed out, reloading…`);
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await page.locator(".activity-strip").waitFor();
+      }
+    }
+    await page.waitForSelector(".trade-tape li", { timeout: 60_000 });
+    await page.locator(".trade-tape").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    report.tradeTapeRows = await page.locator(".trade-tape li").allInnerTexts();
+    report.checks.tradeTapeVisible = report.tradeTapeRows.length > 0;
+    await shoot("07-trade-tape", "Recent trades decoded from on-chain swap instructions");
+
+    // 8. The simulator's create action.
+    await page.goto(`${APP_URL}#/simulate`, { waitUntil: "domcontentloaded" });
+    await page.locator(".simulator-panel").waitFor();
+    await page.getByLabel("Issue URL").fill("https://github.com/sparkfun-labs/pm-amm/issues/12");
+    await page.locator(".simulator-controls select").selectOption("now");
+    await page.getByRole("button", { name: /run simulation/i }).click();
+    await page.waitForSelector(".simulator-verdict strong", { timeout: 60_000 });
+    await page.waitForTimeout(1500);
+    report.checks.simulatorCreateActionVisible = await page.getByRole("button", { name: /create a market on this issue/i }).isVisible();
+    await page.locator(".simulator-actions").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await shoot("08-simulator-action", "Simulated verdict with a one-click market action");
+
+    // 9. Create flow with a real issue preview.
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
     await page.locator(".market-row").first().waitFor();
     await page.waitForTimeout(1500);

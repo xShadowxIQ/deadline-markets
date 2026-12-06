@@ -30,35 +30,35 @@ function cardHtml({ kicker, title, body, detail = "", code = "", footer = "" }) 
 
 const cards = [
   {
-    file: "01-title.png", duration: 6,
+    file: "01-title.png", duration: 5,
     html: cardHtml({ kicker: "Solana Perps & Prediction Markets Hackathon", title: "DEADLINE<br/><span style='color:#d9fa63'>Will it ship?</span>", body: "Prediction markets for public bounties and cross-team GitHub deadlines.", detail: "A real product, real PREDICT pm-AMM trades, liquidity, and GitHub event evidence on Solana devnet.", footer: "xshadowxiq.github.io/deadline-markets/ · Solana devnet only · test funds have no value" }),
   },
   {
-    file: "02-problem.png", duration: 6,
+    file: "02-problem.png", duration: 5,
     html: cardHtml({ kicker: "The problem", title: "A deadline is public.<br/>The forecast usually isn't.", body: "Bounty funders and downstream teams need a market for whether promised work lands on time.", detail: "Deadline turns a public GitHub issue into YES/NO with an on-chain deadline and a public GitHub receipt.", footer: "No private forecast database · every market carries its own resolution rule" }),
   },
   {
-    file: "03-solana.png", duration: 6,
+    file: "03-solana.png", duration: 5,
     html: cardHtml({ kicker: "Why Solana?", title: "Public state. Instant liquidity.<br/>No private registry.", body: "<div class='stats'><div class='stat'><b>Public</b><span>market + settlement state</span></div><div class='stat'><b>Instant</b><span>PREDICT pm-AMM liquidity</span></div><div class='stat'><b>Low fees</b><span>small markets work</span></div></div>", code: "deadline:owner/repo#issue", footer: "PREDICT's deployed program owns the AMM, tokens, collateral, and settlement." }),
   },
   {
-    file: "03b-pmamm.png", duration: 8,
+    file: "03b-pmamm.png", duration: 7,
     html: cardHtml({ kicker: "Why the pm-AMM — not a side feature", title: "Outcome tokens need an AMM<br/>built for outcome tokens.", body: "<div class='stats'><div class='stat'><b>Uniform</b><span>loss-vs-rebalancing</span></div><div class='stat'><b>Lₜ = L₀√(T−t)</b><span>time-decaying liquidity</span></div><div class='stat'><b>1:1</b><span>winning token = 1 USDC</span></div></div>", detail: "vs. order books, constant-product curves, LMSR and parimutuel: the pm-AMM fills both sides instantly from pooled liquidity, keeps LP loss uniform across prices, pays LPs continuously via dC_t, and checks vault solvency on every swap.", code: "PREDICT · createMarket → quote → swap → provide liquidity → resolve → claim — 34 instructions, 266 tests", footer: "Caveat stated up front: the paper notes the model is less suited to one-off surprises. We use it for liquidity + LVR on binary markets with deterministic resolution." }),
   },
   {
-    file: "04-external.png", duration: 6,
+    file: "04-external.png", duration: 5,
     html: cardHtml({ kicker: "Real external market", title: "sparkfun-labs/pm-amm#12", body: "Opened by <b>Degenapetrader</b> — not by Deadline.", detail: "Market #202847948557821 · six-day devnet market · live on the public board", code: "xshadowxiq.github.io/deadline-markets/#/market/202847948557821", footer: "This is the primary judge path; the board is no longer 100% self-referential." }),
   },
   {
-    file: "07-proof.png", duration: 6,
+    file: "07-proof.png", duration: 5,
     html: cardHtml({ kicker: "On-chain proof", title: "Create → trade → provide liquidity → resolve", body: "<div>Market creation: <b>5KMV9nH…if8</b></div><div style='margin-top:14px'>Liquidity deposit: <b>${lpProof.mutation.signature.slice(0, 9)}…${lpProof.mutation.signature.slice(-2)}</b></div><div style='margin-top:14px'>GitHub evidence resolution: <b>44rqNdQ8…Seu</b></div>", detail: "Every transaction opens on Solscan with the devnet cluster selected. The video shows the live Solscan links inside the product.", code: "github.com/xShadowxIQ/deadline-markets → artifacts/external-demo.json · artifacts/lp-proof.json", footer: "Real devnet signatures, not mocks." }),
   },
   {
-    file: "08-caveat.png", duration: 7,
+    file: "08-caveat.png", duration: 6,
     html: cardHtml({ kicker: "The incentive caveat — stated up front", title: "We don't pretend self-prediction is clean.", body: "We scope V1 to cross-team and public-bounty issues because betting on your own deadline is a weak incentive.", detail: "Maintainers still control issue state. Resolution is creator-submitted, not dispute-protected yet. The settled market shown earlier uses a self-owned issue only to prove mechanics — not external adoption.", footer: "Saying the weakness first is better than letting a judge discover it." }),
   },
   {
-    file: "09-cta.png", duration: 8,
+    file: "09-cta.png", duration: 7,
     html: cardHtml({ kicker: "Try it · trade it", title: "Make a stranger's forecast useful.", body: "<div>Live app: <b>xshadowxiq.github.io/deadline-markets/</b></div><div style='margin-top:14px'>External market: <b>…/#/market/202847948557821</b></div><div style='margin-top:14px'>Rule simulator: <b>…/#/simulate</b></div>", detail: `<div class='stats'><div class='stat'><b>${traction.uniqueThirdPartyWallets}</b><span>third-party wallets</span></div><div class='stat'><b>${traction.thirdPartySwapCount}</b><span>third-party swaps</span></div><div class='stat'><b>${traction.projectWalletSwapCount}</b><span>project trades excluded</span></div></div><div style='margin-top:18px;font-size:22px'>Project wallet (excluded): ${traction.pmAmmMetrics?.projectVolumeUsdc ?? 0} mUSDC pm-AMM volume · ${traction.pmAmmMetrics?.projectSwapFeesUsdc ?? 0} mUSDC swap fees</div>`, code: "Counts come from successful on-chain swap instructions — not impressions, likes, or creator trades.", footer: "Devnet only · test funds have no value · full counts: artifacts/traction.json" }),
   },
 ];
@@ -71,7 +71,9 @@ const frameShots = [
   { file: "04-liquidity.png", duration: 5, caption: "Provide liquidity: pool value, daily LVR, dC_t accrual" },
   { file: "05-simulator.png", duration: 6, caption: "Test the rule on any issue — verdict and the events it counted" },
   { file: "06-resolution.png", duration: 5, caption: "Settled on Solana with the GitHub evidence" },
-  { file: "07-create.png", duration: 5, caption: "Create a market from any public issue" },
+  { file: "07-trade-tape.png", duration: 5, caption: "Every swap decoded from chain — direction, size, trader, time" },
+  { file: "08-simulator-action.png", duration: 5, caption: "Test the rule on any issue, then open a market on it" },
+  { file: "07-create.png", duration: 4, caption: "Create a market from any public issue" },
 ];
 
 function ass(events) {

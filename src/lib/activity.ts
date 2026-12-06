@@ -38,6 +38,8 @@ export interface MarketActivity {
 }
 
 const USDC_DECIMALS = 6;
+/** How many recent market signatures to read. Kept small: each one is an RPC call. */
+export const DEFAULT_SIGNATURE_LIMIT = 12;
 /** PREDICT charges 2% on the USDC leg, split 50/50 protocol and market creator. */
 export const SWAP_FEE_RATE = 0.02;
 
@@ -178,7 +180,7 @@ export async function fetchMarketActivity(
   client: PmAmmClient,
   marketPda: PublicKey,
   creatorWallet?: string,
-  limit = 25,
+  limit = DEFAULT_SIGNATURE_LIMIT,
 ): Promise<MarketActivity> {
   const activity = await fetchMarketTransactions(client, marketPda, limit);
   return summarizeActivity(activity, { creatorWallet });
@@ -188,16 +190,21 @@ export async function fetchMarketActivity(
 export async function fetchMarketTrades(
   client: PmAmmClient,
   marketPda: PublicKey,
-  limit = 25,
+  limit = DEFAULT_SIGNATURE_LIMIT,
 ): Promise<Trade[]> {
   const activity = await fetchMarketTransactions(client, marketPda, limit);
   return summarizeTrades(activity);
 }
 
-async function fetchMarketTransactions(
+/**
+ * Reads the recent transactions for one market once.
+ * The public devnet RPC rate-limits bursts, so the market page fetches once
+ * and derives both the activity summary and the trade tape from it.
+ */
+export async function fetchMarketTransactions(
   client: PmAmmClient,
   marketPda: PublicKey,
-  limit: number,
+  limit: number = DEFAULT_SIGNATURE_LIMIT,
 ): Promise<ActivityTransaction[]> {
   const connection = client.connection;
   const signatures = await connection.getSignaturesForAddress(marketPda, { limit });

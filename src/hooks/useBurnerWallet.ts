@@ -10,6 +10,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Connection, Keypair } from "@solana/web3.js";
+import { friendlyError } from "../lib/view";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import {
   DEVNET,
@@ -57,15 +58,27 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
         setError(null);
         setStatus("ready");
       }
+    }).catch((caught) => {
+      // The public devnet RPC rate-limits bursts. Never let that become an
+      // unhandled rejection: show it and keep the page usable.
+      if (cancelled) return;
+      setError(friendlyError(caught));
+      setStatus("error");
     });
     return () => {
       cancelled = true;
     };
   }, [connection, keypair]);
 
-  /** Re-read balances (call after a trade). */
+  /** Re-read balances (call after a trade). Never throws: a rate-limited RPC
+   *  should not break the page, it just leaves the last known balance. */
   const refresh = useCallback(async () => {
-    if (keypair) setBalances(await getBalances(connection, keypair.publicKey));
+    if (!keypair) return;
+    try {
+      setBalances(await getBalances(connection, keypair.publicKey));
+    } catch {
+      // keep the previous balances
+    }
   }, [connection, keypair]);
 
   const retryFunding = useCallback(async () => {

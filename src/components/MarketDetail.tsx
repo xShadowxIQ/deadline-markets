@@ -6,7 +6,7 @@ import { fetchGitHubIssue } from "../lib/github-api";
 import type { GitHubIssue } from "../lib/resolution";
 import { formatCountdown } from "../lib/format";
 import { formatDate, friendlyError, shortKey } from "../lib/view";
-import { fetchMarketActivity, fetchMarketTrades } from "../lib/activity";
+import { fetchMarketTransactions, summarizeActivity, summarizeTrades } from "../lib/activity";
 import type { MarketActivity, Trade } from "../lib/activity";
 import { TradePanel } from "./TradePanel";
 import { LpPanel } from "./LpPanel";
@@ -40,12 +40,14 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
   useEffect(() => {
     let active = true;
     if (!wallet.client) return () => { active = false; };
-    fetchMarketActivity(wallet.client, market.pda, market.authority)
-      .then((result) => { if (active) setActivity(result); })
-      .catch(() => { if (active) setActivity(null); });
-    fetchMarketTrades(wallet.client, market.pda)
-      .then((result) => { if (active) setTrades(result); })
-      .catch(() => { if (active) setTrades(null); });
+    // One RPC pass: derive the activity summary and the trade tape from it.
+    fetchMarketTransactions(wallet.client, market.pda)
+      .then((result) => {
+        if (!active) return;
+        setActivity(summarizeActivity(result, { creatorWallet: market.authority }));
+        setTrades(summarizeTrades(result));
+      })
+      .catch(() => { if (active) { setActivity(null); setTrades(null); } });
     return () => { active = false; };
   }, [wallet.client, market.pda, market.authority]);
 
