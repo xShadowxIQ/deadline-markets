@@ -90,9 +90,12 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
    */
   const fundIfNeeded = useCallback(async (): Promise<boolean> => {
     if (!keypair) return false;
-    const current = await getBalances(connection, keypair.publicKey).catch(() => null);
+    // A throttled balance read must not look like an empty wallet: if we last
+    // saw this wallet funded, trust that and let the transaction itself decide.
+    const fresh = await getBalances(connection, keypair.publicKey).catch(() => null);
+    const current = fresh ?? balances;
     if (isFunded(current)) {
-      setBalances(current);
+      if (fresh) setBalances(fresh);
       setError(null);
       setStatus("ready");
       return true;
@@ -114,7 +117,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
       setStatus("error");
       return false;
     }
-  }, [connection, keypair]);
+  }, [balances, connection, keypair]);
 
   const retryFunding = useCallback(async () => {
     if (!keypair) return;

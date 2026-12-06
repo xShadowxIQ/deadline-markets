@@ -2,7 +2,8 @@
 // app, a real Buy YES click, and the resulting on-chain signature.
 const fs = require("fs");
 const path = require("path");
-const bs58 = require("bs58");
+const bs58Module = require("bs58");
+const bs58 = bs58Module.default || bs58Module;
 const { chromium } = require("playwright-core");
 
 const APP = "https://xshadowxiq.github.io/deadline-markets/";
@@ -42,15 +43,30 @@ const BURNER_KEY = "deadline-devnet-burner-v1";
     report.steps.quote = (await page.locator(".quote-box").innerText()).replace(/\n+/g, " · ");
     await page.screenshot({ path: path.join(ARTIFACTS, "trade-path-before.png"), fullPage: false, timeout: 120_000 });
 
-    await page.getByRole("button", { name: /^Buy YES$/ }).click();
-    // The success link carries the signature.
-    const link = page.locator("a.tx-link");
-    await link.waitFor({ timeout: 120_000 });
+    // The public devnet RPC rate-limits bursts: retry the click while it is busy.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      await page.getByRole("button", { name: /^Buy YES$/ }).click();
+      // The success link lives inside the trade panel; other panels have links too.
+      const receipt = page.locator(".trade-panel a.tx-link");
+      try {
+        await receipt.waitFor({ timeout: 45_000 });
+        break;
+      } catch {
+        const failure = await page.locator(".trade-panel .form-error").innerText().catch(() => "");
+        report.steps.attempts = (report.steps.attempts ?? 0) + 1;
+        report.steps.lastFailure = failure;
+        if (!/busy|rate limit/i.test(failure)) break;
+        await page.waitForTimeout(15_000);
+      }
+    }
+    const link = page.locator(".trade-panel a.tx-link");
+    await link.waitFor({ timeout: 60_000 });
     const href = await link.getAttribute("href");
     const signature = (href || "").split("/").pop();
     report.steps.signature = signature;
     report.steps.solscanUrl = href;
     report.steps.toast = await page.locator(".toast").innerText().catch(() => "");
+    report.steps.tradePanelError = await page.locator(".trade-panel .form-error").innerText().catch(() => "");
     await page.screenshot({ path: path.join(ARTIFACTS, "trade-path-after.png"), fullPage: false, timeout: 120_000 });
     report.steps.noPageErrors = pageErrors.length === 0;
     report.pageErrors = pageErrors;
