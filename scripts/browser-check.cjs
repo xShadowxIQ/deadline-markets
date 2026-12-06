@@ -63,6 +63,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.getByRole("tab", { name: /^Open/ }).click();
     report.checks.desktopHasNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     report.checks.judgePathLink = await page.getByRole("link", { name: /external demo market/i }).isVisible();
+    report.checks.simulatorLink = await page.getByRole("link", { name: /test the resolution rule/i }).isVisible();
     report.checks.pmAmmSection = await page.locator("#why-pmamm").isVisible();
     if (!process.env.SKIP_SCREENSHOTS) {
       const desktop = path.join(artifacts, "deadline-desktop.png");
@@ -117,6 +118,12 @@ fs.mkdirSync(artifacts, { recursive: true });
     report.checks.shareControls = await page.getByRole("link", { name: /share on x/i }).isVisible();
     report.checks.lpPanel = await page.locator(".lp-panel").isVisible();
 
+    await page.goto(`${APP_URL}#/simulate`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".simulator-panel");
+    report.checks.simulatorPanel = await page.locator(".simulator-panel").isVisible();
+    report.checks.simulatorControls = await page.getByRole("button", { name: /run simulation/i }).isVisible();
+    await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
+
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(APP_URL, { waitUntil: "domcontentloaded" });
     await page.locator(".home-intro").waitFor();
@@ -167,7 +174,7 @@ fs.mkdirSync(artifacts, { recursive: true });
     fs.writeFileSync(path.join(artifacts, "browser-check.json"), JSON.stringify(report, null, 2));
     const required = [
       "desktopHasNoOverflow", "openMarketVisible", "resolvedYesMarketVisible", "createActionPresent", "mobileHasNoOverflow", "smallMobileHasNoOverflow",
-      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip", "shareControls", "lpPanel",
+      "zeroPageErrors", "zeroUnexpectedConsoleErrors", "trustBoundaryCopy", "noResolutionGapCopy", "judgePathLink", "pmAmmSection", "activityStrip", "shareControls", "lpPanel", "simulatorLink", "simulatorPanel", "simulatorControls",
     ];
     for (const key of required) if (!report.checks[key]) throw new Error(`Browser check failed: ${key}`);
     if (process.env.SIMULATE_FAUCET_CAP === "1" && (!report.checks.retryTriggersFaucet || Object.values(report.checks.manualFundingFallback || {}).some((value) => !value))) {

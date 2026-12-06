@@ -11,6 +11,7 @@ import { Home } from "./components/Home";
 import { MarketDetail } from "./components/MarketDetail";
 import { CreateMarket } from "./components/CreateMarket";
 import { Footer, FundingBanner, Header, Toast } from "./components/Shell";
+import { RuleSimulator } from "./components/RuleSimulator";
 
 export default function App() {
   const wallet = useBurnerWallet();
@@ -81,6 +82,7 @@ export default function App() {
     {(wallet.status === "error" || wallet.status === "funding") && wallet.error && <FundingBanner message={wallet.error} address={wallet.publicKey?.toBase58() ?? null} retrying={wallet.status === "funding"} onRetry={wallet.retryFunding} />}
     {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
     {route.view === "home" ? <Home markets={markets} loading={loading} onCreate={() => setCreating(true)} /> :
+      route.view === "simulate" ? <main className="simulator-page"><RuleSimulator /></main> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
       <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span><h1>{loading ? "Reading the market…" : "Market not found."}</h1><p>{loading ? "Looking for its public rule on Solana." : "It may use another application’s rule format, or the link is incorrect."}</p><a className="button button-primary" href="#/">Back to markets</a></main>}
     <Footer />

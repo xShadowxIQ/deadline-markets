@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatCountdown } from "./format";
-import { marketRoute, readRoute } from "./route";
+import { marketRoute, readRoute, simulateRoute } from "./route";
 import { formatDate, friendlyError } from "./view";
 
 describe("app routing and time display", () => {
@@ -8,6 +8,12 @@ describe("app routing and time display", () => {
     expect(readRoute("#/market/42")).toEqual({ view: "market", id: "42" });
     expect(readRoute("#/market/not-a-number")).toEqual({ view: "home" });
     expect(marketRoute(42n)).toBe("#/market/42");
+  });
+
+  it("routes the rule simulator and ignores unknown paths", () => {
+    expect(readRoute("#/simulate")).toEqual({ view: "simulate" });
+    expect(readRoute("#/simulate/extra")).toEqual({ view: "home" });
+    expect(simulateRoute()).toBe("#/simulate");
   });
 
   it("shows a compact live countdown and a terminal ended state", () => {

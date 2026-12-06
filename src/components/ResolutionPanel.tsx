@@ -60,5 +60,6 @@ export function ResolutionPanel({ market, client, publicKey, onChanged }: {
     </div>}
     {error && <p className="form-error" role="alert">{error}</p>}
     {lastTx && <a className="tx-link" href={solscanTxUrl(lastTx, "devnet")} target="_blank" rel="noreferrer">Resolution transaction <ExternalLink size={14} /></a>}
+    <a className="tx-link" href={`#/simulate?issue=${encodeURIComponent(`${market.issue.owner}/${market.issue.repo}#${market.issue.number}`)}`}>Test this rule on a different date <ExternalLink size={14} /></a>
   </section>;
 }

@@ -67,6 +67,7 @@ export function Home({ markets, loading, onCreate }: { markets: DeadlineMarket[]
         <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.1.0/deadline-demo-v2.mp4">Watch the 88s demo</a>
         <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
         <a href="#why-pmamm">Why the pm-AMM</a>
+        <a href="#/simulate">Test the resolution rule</a>
       </div>
     </section>
 
