@@ -21,6 +21,10 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
   const [issueNumber, setIssueNumber] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  /** The deadline the current verdict was produced for (not the form's). */
+  const [ranDeadline, setRanDeadline] = useState<number | null>(null);
+  /** True when the inputs changed after the last run. */
+  const [dirty, setDirty] = useState(false);
 
   const now = Math.floor(Date.now() / 1000);
   const presets = useMemo(() => deadlinePresets(now), [now]);
@@ -66,6 +70,8 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
 
     setBusy(true);
     setError("");
+    setRanDeadline(deadlineTs);
+    setDirty(false);
     try {
       const { issue, events } = await fetchIssueResolution(ref, deadlineTs);
       setResult(simulateOutcome(issue, events, deadlineTs));
@@ -76,18 +82,13 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
     } catch (caught) {
       setError(friendlyError(caught));
       setResult(null);
+      setRanDeadline(null);
     } finally {
       setBusy(false);
     }
   };
 
-  const shownDeadline = (() => {
-    if (presetId === "custom") {
-      const parsed = Date.parse(custom);
-      return Number.isNaN(parsed) ? null : Math.floor(parsed / 1000);
-    }
-    return presets.find((preset) => preset.id === presetId)?.deadlineTs ?? null;
-  })();
+  const shownDeadline = ranDeadline;
 
   return <section className="simulator-panel">
     <div className="section-label"><FlaskConical size={15} /> TEST THE RESOLUTION RULE</div>
@@ -105,12 +106,12 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
           aria-label="Issue URL"
           value={url}
           placeholder="https://github.com/owner/repo/issues/12"
-          onChange={(event) => setUrl(event.target.value)}
+          onChange={(event) => { setUrl(event.target.value); setDirty(true); }}
         />
       </label>
       <label>
         <span>Deadline</span>
-        <select name="deadline" aria-label="Deadline" value={presetId} onChange={(event) => setPresetId(event.target.value)}>
+        <select name="deadline" aria-label="Deadline" value={presetId} onChange={(event) => { setPresetId(event.target.value); setDirty(true); }}>
           {presets.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}
           <option value="custom">Custom date</option>
         </select>
@@ -118,7 +119,7 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
       {presetId === "custom" && (
         <label>
           <span>Custom deadline (UTC)</span>
-          <input name="customDeadline" aria-label="Custom deadline" value={custom} placeholder="2026-12-31T23:59" onChange={(event) => setCustom(event.target.value)} />
+          <input name="customDeadline" aria-label="Custom deadline" value={custom} placeholder="2026-12-31T23:59" onChange={(event) => { setCustom(event.target.value); setDirty(true); }} />
         </label>
       )}
       <button className="button button-primary" type="submit" disabled={busy}>
@@ -131,6 +132,7 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
     {result && <div className="simulator-result">
       <div className="simulator-verdict">
         <span>Verdict at {deadlineLabel(shownDeadline)}</span>
+        {dirty && <span className="simulator-stale-note">Inputs changed — run again to update this verdict.</span>}
         <strong className={result.outcome === "yes" ? "is-yes" : "is-no"}>{result.outcome.toUpperCase()}</strong>
         <p>{result.reason}</p>
       </div>

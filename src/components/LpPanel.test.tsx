@@ -29,6 +29,48 @@ afterEach(() => {
 });
 
 describe("LP panel", () => {
+  it("funds the wallet before any chain action", async () => {
+    const depositLiquidity = vi.fn(async () => "depositSignature");
+    const client = {
+      fetchLpPosition: vi.fn(async () => null),
+      send: { depositLiquidity, accrue: vi.fn(), claimLpResiduals: vi.fn(), withdrawLiquidity: vi.fn() },
+    };
+    const fundIfNeeded = vi.fn(async () => true);
+    render(<LpPanel
+      market={makeMarket() as never}
+      wallet={{ ...makeWallet(client), fundIfNeeded } as never}
+      onChanged={vi.fn(async () => {})}
+      notify={vi.fn()}
+    />);
+
+    fireEvent.change(screen.getByLabelText("Liquidity amount"), { target: { value: "25" } });
+    fireEvent.click(screen.getByRole("button", { name: /add liquidity/i }));
+
+    await waitFor(() => expect(depositLiquidity).toHaveBeenCalledTimes(1));
+    expect(fundIfNeeded).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not deposit when the wallet cannot be funded", async () => {
+    const depositLiquidity = vi.fn(async () => "depositSignature");
+    const client = {
+      fetchLpPosition: vi.fn(async () => null),
+      send: { depositLiquidity, accrue: vi.fn(), claimLpResiduals: vi.fn(), withdrawLiquidity: vi.fn() },
+    };
+    const fundIfNeeded = vi.fn(async () => false);
+    render(<LpPanel
+      market={makeMarket() as never}
+      wallet={{ ...makeWallet(client), fundIfNeeded } as never}
+      onChanged={vi.fn(async () => {})}
+      notify={vi.fn()}
+    />);
+
+    fireEvent.change(screen.getByLabelText("Liquidity amount"), { target: { value: "25" } });
+    fireEvent.click(screen.getByRole("button", { name: /add liquidity/i }));
+
+    await waitFor(() => expect(screen.getByText(/could not be funded/i)).toBeTruthy());
+    expect(depositLiquidity).not.toHaveBeenCalled();
+  });
+
   it("deposits liquidity through PREDICT and links the transaction", async () => {
     const depositLiquidity = vi.fn(async (_pda: unknown, _amount: number) => "depositSignature");
     const client = {

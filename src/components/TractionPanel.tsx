@@ -17,6 +17,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
   const [summary, setSummary] = useState<TractionSummary | null>(null);
   const [reading, setReading] = useState(false);
   const [stalled, setStalled] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const marketsRef = useRef(markets);
   marketsRef.current = markets;
   // The market list is re-created on every poll, so depend on the market set
@@ -31,8 +32,8 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       try {
         const perMarket = await withRetries(() => withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
-          transactions: await fetchMarketTransactions(client, market.pda, 8),
-        }))), 30_000, "traction read"), 3, 12_000);
+          transactions: await fetchMarketTransactions(client, market.pda, 4),
+        }))), 25_000, "traction read"), 2, 10_000);
         if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
         if (active) { setSummary(null); setStalled(true); }
@@ -42,7 +43,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
     };
     void run();
     return () => { active = false; };
-  }, [client, marketKey]);
+  }, [client, marketKey, attempt]);
 
   if (!client) return null;
 
@@ -52,7 +53,10 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       <div className="traction-primary">
         <span>Third-party wallets</span>
         <strong>{summary ? summary.thirdPartyWallets : "—"}</strong>
-        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled ? "could not complete the chain read — retry shortly" : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
+        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled
+          ? "could not complete the chain read — the public devnet RPC is busy"
+          : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
+        {stalled && !reading && <button className="traction-retry" onClick={() => setAttempt((value) => value + 1)}>Retry the chain read</button>}
       </div>
       <div>
         <span>Third-party swap fees</span>

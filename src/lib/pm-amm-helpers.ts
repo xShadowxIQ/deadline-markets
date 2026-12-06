@@ -15,6 +15,7 @@
 import type { PublicKey } from "@solana/web3.js";
 import type { MarketAccount, PmAmmClient, SwapDirection } from "@pm-amm/sdk";
 import { capitalPhi, i80f48ToNumber, phi } from "@pm-amm/sdk/math";
+import { winnerFromSide } from "./markets-api";
 
 const FEE_BPS = 200; // 2% on the USDC leg; YES<->NO is free
 const Z_CLAMP = 5.9; // the program clamps the sell-side z to ±5.9
@@ -45,7 +46,7 @@ export function marketState(m: MarketAccount, now = nowSecs()): MarketState {
   const scale = lLast > 0 ? lEff / lLast : 0;
   const x = i80f48ToNumber(m.reserveYes) * scale;
   const y = i80f48ToNumber(m.reserveNo) * scale;
-  const winner = m.winningSide === 1 ? "yes" : m.winningSide === 2 ? "no" : null;
+  const winner = winnerFromSide(m.winningSide);
   const price = winner ? (winner === "yes" ? 1 : 0) : lEff > 0 ? capitalPhi((y - x) / lEff) : 0.5;
   return {
     x,

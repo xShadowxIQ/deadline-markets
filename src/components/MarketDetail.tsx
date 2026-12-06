@@ -43,6 +43,11 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
     let active = true;
     const client = wallet.client;
     if (!client) return () => { active = false; };
+    // Clear the previous market's numbers immediately: showing them for the new
+    // market would be wrong on-chain data, not a loading state.
+    setActivity(null);
+    setTrades(null);
+    setActivityStalled(false);
     // One RPC pass: derive the activity summary and the trade tape from it.
     withRetries(() => withTimeout(fetchMarketTransactions(client, market.pda), 25_000, "market activity"), 3, 10_000)
       .then((result) => {

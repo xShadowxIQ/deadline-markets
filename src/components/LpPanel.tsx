@@ -61,6 +61,15 @@ export function LpPanel({ market, wallet, onChanged, notify }: {
     setBusy(label);
     setError("");
     try {
+      // Any action needs a wallet that can pay a fee: fund on demand, exactly
+      // like the trade path does.
+      if (typeof wallet.fundIfNeeded === "function") {
+        const funded = await wallet.fundIfNeeded();
+        if (!funded) {
+          setError("Your test wallet could not be funded. Use the banner above to retry, or copy the address and fund it from the devnet faucets.");
+          return;
+        }
+      }
       const signature = await action();
       setLastTx(signature);
       notify(`${label} confirmed on Solana`);

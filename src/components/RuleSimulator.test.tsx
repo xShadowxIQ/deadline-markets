@@ -46,6 +46,20 @@ describe("rule simulator", () => {
     expect(screen.getByText(/simulation only/i)).toBeTruthy();
   });
 
+  it("keeps the verdict attached to the run, not to the form", async () => {
+    vi.stubGlobal("fetch", mockGitHub());
+    render(<RuleSimulator defaultIssueUrl="https://github.com/sparkfun-labs/pm-amm/issues/12" />);
+
+    fireEvent.click(screen.getByRole("button", { name: /run simulation/i }));
+    await waitFor(() => expect(screen.getByText("YES")).toBeTruthy());
+
+    const labelBefore = screen.getByText(/verdict at/i).textContent;
+    // Change the deadline without running again.
+    fireEvent.change(screen.getByLabelText("Deadline"), { target: { value: "7d" } });
+    expect(screen.getByText(/verdict at/i).textContent).toBe(labelBefore);
+    expect(screen.getByText(/inputs changed/i)).toBeTruthy();
+  });
+
   it("reports a close followed by a reopen before the deadline as NO", async () => {
     vi.stubGlobal("fetch", mockGitHub({
       issue: { ...ISSUE, state: "open", closed_at: null },

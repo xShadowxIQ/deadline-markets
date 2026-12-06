@@ -3,6 +3,7 @@ import { PmAmmClient } from "@pm-amm/sdk";
 import { useBurnerWallet } from "./hooks/useBurnerWallet";
 import { DEVNET } from "./lib/burner";
 import { withRetries } from "./lib/async";
+import { formatDate, friendlyError } from "./lib/view";
 import {
   fetchDeadlineMarkets,
   fetchPublishedMarketPdas,
@@ -111,6 +112,7 @@ export default function App() {
 
   const selected = route.view === "market" ? markets.find((market) => market.id === route.id) : null;
   const liveSummaries = markets.map((market) => toSummary(market));
+  const publishedSummary = route.view === "market" ? publishedSummaries.find((entry) => entry.id === route.id) : undefined;
   const summaries = liveSummaries.length > 0 ? liveSummaries : publishedSummaries;
   const staleBoard = liveSummaries.length === 0 && publishedSummaries.length > 0;
   const created = async (id: string) => {
@@ -130,7 +132,7 @@ export default function App() {
         onRetry={wallet.retryFunding}
       />
     ) : null}
-    {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {loadError}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
+    {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {friendlyError(loadError)}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
     {route.view === "home" ? <Home
       markets={markets}
       summaries={summaries}
@@ -142,9 +144,20 @@ export default function App() {
       route.view === "simulate" ? <main className="simulator-page"><RuleSimulator onCreateMarket={(issueUrl) => { setCreatePrefill(issueUrl); setCreating(true); }} /></main> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
       <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span>
-        <h1>{loading ? "Reading the market…" : loadError ? "The devnet RPC is busy…" : "Market not found…"}</h1>
+        <h1>{loading ? "Reading the market…" : loadError ? "The devnet RPC is busy." : "Market not found."}</h1>
+        {publishedSummary && <div className="not-found-summary">
+          <span className="market-source">{publishedSummary.issue.owner}/{publishedSummary.issue.repo}#{publishedSummary.issue.number}</span>
+          <h2>Will it close by {formatDate(publishedSummary.endTs)}?</h2>
+          <p>
+            {publishedSummary.resolved
+              ? `Settled — ${publishedSummary.winner?.toUpperCase()} won.`
+              : `YES ${Math.round(publishedSummary.price * 100)}¢ · NO ${Math.round((1 - publishedSummary.price) * 100)}¢`}
+            {" "}These are the last published figures; live pricing needs a chain read.
+          </p>
+          <a href={publishedSummary.issue.url ?? `https://github.com/${publishedSummary.issue.owner}/${publishedSummary.issue.repo}/issues/${publishedSummary.issue.number}`} target="_blank" rel="noreferrer">Open the GitHub issue</a>
+        </div>}
         <p>{loading
-          ? "Looking for its public rule on Solana…"
+          ? "Looking for its public rule on Solana."
           : loadError
             ? "We could not read this market from Solana just now. The market itself is untouched — retry in a moment."
             : "It may use another application's rule format, or the link is incorrect."}</p>
@@ -153,7 +166,7 @@ export default function App() {
           : <a className="button button-primary" href="#/">Back to markets</a>}
       </main>}
     <Footer />
-    {creating && <CreateMarket client={wallet.client} initialIssueUrl={createPrefill} onClose={() => { setCreating(false); setCreatePrefill(undefined); }} onCreated={created} />}
+    {creating && <CreateMarket client={wallet.client} fund={wallet.fundIfNeeded} initialIssueUrl={createPrefill} onClose={() => { setCreating(false); setCreatePrefill(undefined); }} onCreated={created} />}
     {toast && <Toast tone={toast.tone}>{toast.message}</Toast>}
   </div>;
 }

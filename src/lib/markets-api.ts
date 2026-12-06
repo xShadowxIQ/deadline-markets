@@ -1,3 +1,21 @@
+import winnerSide from "./winner-side.json";
+
+export type Winner = "yes" | "no" | null;
+
+/** Market.winningSide as encoded by PREDICT: 0 = unresolved, 1 = YES, 2 = NO. */
+export function winnerFromSide(side: number): Winner {
+  if (side === winnerSide.yes) return "yes";
+  if (side === winnerSide.no) return "no";
+  return null;
+}
+
+/** A settled market is worth 1 (YES won) or 0 (NO won), not the last pool price. */
+export function settledYesPrice(winner: Winner): number {
+  if (winner === "yes") return 1;
+  if (winner === "no") return 0;
+  return 0.5;
+}
+
 export interface ApiMarketActivity {
   swaps: number;
   traders: number;

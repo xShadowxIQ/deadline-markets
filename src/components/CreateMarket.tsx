@@ -7,8 +7,10 @@ import { fetchGitHubIssue } from "../lib/github-api";
 import type { GitHubIssue } from "../lib/resolution";
 import { friendlyError } from "../lib/view";
 
-export function CreateMarket({ client, onClose, onCreated, initialIssueUrl }: {
+export function CreateMarket({ client, fund, onClose, onCreated, initialIssueUrl }: {
   client: PmAmmClient | null;
+  /** Funds the temporary wallet on demand (creating a market costs fees + rent). */
+  fund?: () => Promise<boolean>;
   onClose: () => void;
   onCreated: (id: string) => void;
   initialIssueUrl?: string;
@@ -75,6 +77,13 @@ export function CreateMarket({ client, onClose, onCreated, initialIssueUrl }: {
     setCreating(true);
     setError("");
     try {
+      if (fund) {
+        const funded = await fund();
+        if (!funded) {
+          setError("Your test wallet could not be funded. Close this, use the banner to fund it, and try again.");
+          return;
+        }
+      }
       const result = await client.send.createMarket({
         name: encodeMarketName(checked.ref),
         durationSecs: duration,

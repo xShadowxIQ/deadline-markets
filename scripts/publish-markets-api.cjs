@@ -15,6 +15,7 @@ const { i80f48ToNumber, priceFromReserves } = require("@pm-amm/sdk/math");
 const ROOT = path.resolve(__dirname, "..");
 const RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
 const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
+const WINNER_SIDE = require("../src/lib/winner-side.json");
 const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 const APP_ORIGIN = process.env.APP_ORIGIN || "https://xshadowxiq.github.io/deadline-markets";
 const MARKET_NAME_OFFSET = 315;
@@ -112,6 +113,10 @@ async function main() {
       console.error(`activity read failed for ${name}: ${error.message}`);
     }
 
+    const winner = account.resolved
+      ? (account.winningSide === WINNER_SIDE.yes ? "yes" : account.winningSide === WINNER_SIDE.no ? "no" : null)
+      : null;
+
     markets.push({
       id: account.marketId.toString(),
       pda: entry.publicKey.toBase58(),
@@ -119,9 +124,12 @@ async function main() {
       issue,
       endTs,
       deadline: new Date(endTs * 1000).toISOString(),
-      yesPrice: Number(price.toFixed(6)),
+      // Settled markets are worth 1 (YES won) or 0 (NO won); the pool price
+      // is stale once the outcome is on chain. The winner encoding is shared
+      // with the app through src/lib/winner-side.json.
+      yesPrice: winner === null ? Number(price.toFixed(6)) : winner === "yes" ? 1 : 0,
       resolved: Boolean(account.resolved),
-      winner: account.resolved ? (account.winningSide === 0 ? "yes" : "no") : null,
+      winner,
       creator: account.authority.toBase58(),
       appUrl: "",
       solscanUrl: `https://solscan.io/account/${entry.publicKey.toBase58()}?cluster=devnet`,

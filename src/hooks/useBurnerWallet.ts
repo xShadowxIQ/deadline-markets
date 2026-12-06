@@ -131,7 +131,8 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
         setStatus("ready");
       }
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught));
+      // Never show raw RPC internals (a 429 carries a JSON-RPC body).
+      setError(friendlyError(caught));
       setStatus("error");
     }
   }, [connection, keypair]);

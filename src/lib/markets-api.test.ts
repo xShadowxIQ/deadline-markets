@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMarketsApi } from "./markets-api";
+import { buildMarketsApi, settledYesPrice, winnerFromSide } from "./markets-api";
 import type { ApiMarket } from "./markets-api";
 
 function market(overrides: Partial<ApiMarket>): ApiMarket {
@@ -28,6 +28,22 @@ const meta = {
   collateralMint: "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
   appOrigin: "https://xshadowxiq.github.io/deadline-markets",
 };
+
+describe("winning-side encoding", () => {
+  // PREDICT encodes Market.winningSide as 0 = unresolved, 1 = YES, 2 = NO.
+  // Getting this backwards published the wrong winner for every settled market.
+  it("maps the on-chain side to the right outcome", () => {
+    expect(winnerFromSide(0)).toBeNull();
+    expect(winnerFromSide(1)).toBe("yes");
+    expect(winnerFromSide(2)).toBe("no");
+  });
+
+  it("settles the price to 1 or 0 instead of the stale pool price", () => {
+    expect(settledYesPrice("yes")).toBe(1);
+    expect(settledYesPrice("no")).toBe(0);
+    expect(settledYesPrice(null)).toBe(0.5);
+  });
+});
 
 describe("public markets API", () => {
   it("publishes each market's rule, deadline and evidence links", () => {

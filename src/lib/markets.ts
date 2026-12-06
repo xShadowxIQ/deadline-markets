@@ -85,7 +85,7 @@ interface MarketAccountNamespace {
 export interface MarketSummary {
   id: string;
   pda: string;
-  issue: IssueRef;
+  issue: IssueRef & { url?: string };
   endTs: number;
   price: number;
   resolved: boolean;

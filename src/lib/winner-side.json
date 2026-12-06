@@ -1,0 +1,6 @@
+{
+  "comment": "Market.winningSide as encoded by PREDICT: 0 = unresolved, 1 = YES, 2 = NO. Shared by the app and the API publisher so the board and the public JSON can never disagree.",
+  "unresolved": 0,
+  "yes": 1,
+  "no": 2
+}
