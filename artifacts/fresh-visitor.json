@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:16:58.347Z",
+  "generatedAt": "2026-12-06T14:17:20.711Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "walletReady": true,
@@ -9,9 +9,9 @@
   "notes": [
     "The faucet refused this wallet, so the funding fallback banner is showing — this is the degraded path a judge may see."
   ],
-  "walletPill": "BRgJ…eYYZ 0.0 mUSDC",
+  "walletPill": "9585…bbcA 0.0 mUSDC",
   "fundingBannerShown": true,
-  "fallbackCopy": "Devnet wallet needs test funds. The faucet hit its daily cap — try again in 5 h · If the PREDICT faucet is down or rate-limited, you can still browse. For this burner, copy the address, get SOL, then Retry funding for mUSDC. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC. · Copy wallet address · Get devnet SOL · Get test mUSDC · Retry funding",
+  "fallbackCopy": "Devnet wallet needs test funds. Browsing works without funds. Your first trade asks the devnet faucet for test mUSDC and SOL — it usually takes a few seconds. · If the PREDICT faucet is down or rate-limited, you can still browse. For this burner, copy the address, get SOL, then Retry funding for mUSDC. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC. · Copy wallet ",
   "pageErrors": [],
-  "consoleErrorCount": 2
+  "consoleErrorCount": 1
 }

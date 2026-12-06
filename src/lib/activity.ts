@@ -1,5 +1,6 @@
 import type { ParsedTransactionWithMeta, PublicKey } from "@solana/web3.js";
 import type { PmAmmClient } from "@pm-amm/sdk";
+import { mapWithConcurrency } from "./async";
 
 /** Minimal, SDK-free view of one transaction for the activity summarizer. */
 export interface ActivityTransaction {
@@ -208,14 +209,14 @@ export async function fetchMarketTransactions(
 ): Promise<ActivityTransaction[]> {
   const connection = client.connection;
   const signatures = await connection.getSignaturesForAddress(marketPda, { limit });
-  const transactions = await Promise.all(signatures.map(async (signature) => {
+  const transactions = await mapWithConcurrency(signatures, 3, async (signature) => {
     if (signature.err) return null;
     try {
       return await connection.getParsedTransaction(signature.signature, { maxSupportedTransactionVersion: 0 });
     } catch {
       return null;
     }
-  }));
+  });
   // A partial read must never look like "no trading happened": if any
   // transaction could not be fetched, the caller gets an error and shows an
   // honest "unavailable" state instead of a misleading zero.

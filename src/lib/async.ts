@@ -30,6 +30,32 @@ export async function withRetries<T>(
 }
 
 /**
+ * Maps items with a bounded number of requests in flight at once.
+ * The public devnet RPC rate-limits bursts, so firing one request per item
+ * at the same time is the fastest way to get a 429.
+ */
+export async function mapWithConcurrency<T, R>(
+  items: T[],
+  limit: number,
+  operation: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let cursor = 0;
+  const workers = Array.from(
+    { length: Math.max(1, Math.min(limit, items.length)) },
+    async () => {
+      while (cursor < items.length) {
+        const index = cursor;
+        cursor += 1;
+        results[index] = await operation(items[index], index);
+      }
+    },
+  );
+  await Promise.all(workers);
+  return results;
+}
+
+/**
  * Rejects with a TimeoutError if the promise has not settled in time.
  * Used for chain reads that can hang behind a rate-limited public RPC: the UI
  * should degrade to a readable message instead of a spinner that never ends.

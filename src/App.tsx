@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PmAmmClient } from "@pm-amm/sdk";
 import { useBurnerWallet } from "./hooks/useBurnerWallet";
 import { DEVNET } from "./lib/burner";
+import { withRetries } from "./lib/async";
 import {
   fetchDeadlineMarkets,
   fetchPublishedMarketPdas,
@@ -34,7 +35,12 @@ export default function App() {
     if (fetching.current) return;
     fetching.current = true;
     try {
-      const result = await fetchDeadlineMarkets(readClient, options.knownPdas);
+      // A throttled public RPC is transient: retry before showing an error.
+      const result = await withRetries(
+        () => fetchDeadlineMarkets(readClient, options.knownPdas),
+        3,
+        8_000,
+      );
       setMarkets(result);
       setLoadError("");
       if (options.cacheResult !== false && result.length > 0) {

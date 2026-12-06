@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TimeoutError, withRetries, withTimeout } from "./async";
+import { TimeoutError, mapWithConcurrency, withRetries, withTimeout } from "./async";
 
 describe("withTimeout", () => {
   it("resolves when the promise settles in time", async () => {
@@ -31,5 +31,30 @@ describe("withTimeout", () => {
 
   it("passes the original rejection through untouched", async () => {
     await expect(withTimeout(Promise.reject(new Error("rpc 429")), 1000)).rejects.toThrow("rpc 429");
+  });
+});
+
+describe("mapWithConcurrency", () => {
+  it("keeps the results in order", async () => {
+    const result = await mapWithConcurrency([1, 2, 3, 4], 2, async (value) => value * 10);
+    expect(result).toEqual([10, 20, 30, 40]);
+  });
+
+  it("never runs more requests at once than the limit", async () => {
+    let inFlight = 0;
+    let peak = 0;
+    await mapWithConcurrency([1, 2, 3, 4, 5, 6], 3, async (value) => {
+      inFlight += 1;
+      peak = Math.max(peak, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      inFlight -= 1;
+      return value;
+    });
+    expect(peak).toBeLessThanOrEqual(3);
+    expect(peak).toBeGreaterThan(1);
+  });
+
+  it("handles an empty list", async () => {
+    await expect(mapWithConcurrency([], 3, async (value) => value)).resolves.toEqual([]);
   });
 });
