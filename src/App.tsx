@@ -60,7 +60,7 @@ export default function App() {
     // cached PDAs, then a full program scan in the background.
     const cached = readCachedMarketPdas();
     void (async () => {
-      const published = await fetchPublishedMarketPdas(window.location.origin);
+      const published = await fetchPublishedMarketPdas();
       const known = published ?? cached ?? undefined;
       if (known) await refreshMarkets({ knownPdas: known, cacheResult: false });
       await refreshMarkets({ knownPdas: known });

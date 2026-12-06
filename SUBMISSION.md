@@ -74,7 +74,7 @@ Deadline does **not** deploy a new Solana program or claim new AMM research. Its
 
 ## Judge path
 
-The first-visit experience is verified on the live site, not just described: a brand-new browser gets a burner wallet funded automatically (`EA7r…yJRc 1000.0 mUSDC`), the external market opens with its rule and deadline, and the trade panel shows an exact pm-AMM quote — *pay 1 mUSDC → receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*. Evidence: `artifacts/fresh-visitor.json` and `artifacts/fresh-visitor.png`. An hourly canary (`scripts/fresh-visitor-check.cjs`) re-runs that exact first-visit path against the deployed site, so a broken judge path alerts us instead of being discovered by a judge.
+The first-visit experience is verified on the live site, not just described: a brand-new browser gets its own burner wallet funded automatically with 1,000 test mUSDC (the burner address is per browser, so it differs for every visitor), the external market opens with its rule and deadline, and the trade panel shows an exact pm-AMM quote — *pay 1 mUSDC → receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*. Evidence: `artifacts/fresh-visitor.json` and `artifacts/fresh-visitor.png`. A canary workflow (`.github/workflows/canary.yml`, hourly) re-runs that exact first-visit path against the deployed site with `scripts/fresh-visitor-check.cjs`, so a broken judge path shows up in our CI history instead of being discovered by a judge.
 
 1. Open the [external demo market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821), whose subject is PREDICT’s public `sparkfun-labs/pm-amm#12` issue—not an issue controlled by Deadline.
 2. Wait for the temporary devnet wallet. If the PREDICT faucet is down or rate-limited, the visible banner provides copy-address, SOL/mUSDC faucet, and retry actions while market browsing remains available.
@@ -83,7 +83,7 @@ The first-visit experience is verified on the live site, not just described: a b
 5. Optionally create a market on another open public issue to exercise creation.
 6. After expiry, the creator can check GitHub evidence, submit the proposed result, and winners can claim.
 
-**Demo provenance:** the six-minute create → close → resolve recording necessarily uses a self-owned issue so the test can control close timing without interfering with an external maintainer. It proves mechanics only, not external adoption or sound incentives for self-controlled work.
+**Demo provenance:** the create → close → resolve demo necessarily uses a self-owned issue so the test can control close timing without interfering with an external maintainer. It proves mechanics only, not external adoption or sound incentives for self-controlled work.
 
 If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI reports that no outcome was submitted and suggests retrying later or from another network. It never fabricates an outcome from incomplete evidence.
 
@@ -95,7 +95,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - Server-side RPC filtering returns only Deadline markets instead of downloading thousands of unrelated PREDICT accounts.
 - Strict TypeScript and production Vite build passing.
 - Public deployment exercised in isolated Chromium at 1440px, 390px, and 320px.
-- Real GitHub issue preview verified; zero page errors or unexpected console errors.
+- Real GitHub issue preview verified; zero page errors. The only console output during the browser suite is the public devnet RPC's websocket reconnect messages (`ws error: undefined`), which the app tolerates and retries — the browser check records them in `artifacts/browser-check.json` rather than hiding them.
 - `npm run test:devnet` exercises real create → trade → GitHub close → resolve → claim and writes transaction signatures to `artifacts/devnet-e2e.json`.
 - A separate external market on `sparkfun-labs/pm-amm#12` has confirmed creation and trade signatures in `artifacts/external-demo.json`.
 - The 89-second captioned walkthrough shows the external market, a real UI trade, the pm-AMM liquidity panel, the rule simulator (verdict plus the GitHub events it counted), the on-chain trade tape, the live traction panel decoded from chain, the one-click path from a simulated issue to a market form, a settled market with its on-chain outcome, Solscan links, why Solana, why the pm-AMM, and the incentive caveat. Every shot is a captured frame that passes an automated blank-frame check (`artifacts/deadline-demo-v3-qc.json`: zero blank seconds).

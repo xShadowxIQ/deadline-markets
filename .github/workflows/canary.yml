@@ -1,0 +1,37 @@
+name: Judge-path canary
+
+# Re-runs the exact first-visit path a judge takes, against the deployed site,
+# so a broken judge path shows up in this repository's history instead of being
+# discovered by a judge. Read-only: it creates nothing and signs nothing.
+on:
+  schedule:
+    # Hourly, off the top of the hour.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install browser
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Run the first-visit canary against the live site
+        run: node scripts/fresh-visitor-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-visitor-canary
+          path: |
+            artifacts/fresh-visitor.json
+            artifacts/fresh-visitor.png
+          if-no-files-found: error

@@ -11,6 +11,7 @@ import {
   fetchDeadlineMarkets,
   readCachedMarketPdas,
   toDeadlineMarket,
+  fetchPublishedMarketPdas,
   parsePublishedMarketPdas,
   writeCachedMarketPdas,
 } from "./markets";
@@ -101,6 +102,17 @@ describe("published market index", () => {
       markets: [{ pda: "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf" }, { pda: "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS" }],
     });
     expect(pdas).toHaveLength(2);
+  });
+
+  it("requests the index relative to the app base, not the domain root", async () => {
+    const calls: string[] = [];
+    const fetcher = (async (input: RequestInfo | URL) => {
+      calls.push(String(input));
+      return { ok: true, json: async () => ({ markets: [{ pda: "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf" }] }) } as Response;
+    }) as unknown as (input: RequestInfo | URL) => Promise<Response>;
+    const pdas = await fetchPublishedMarketPdas(fetcher, "/deadline-markets/");
+    expect(calls[0]).toBe("/deadline-markets/markets.json");
+    expect(pdas).toHaveLength(1);
   });
 
   it("returns null for a broken or empty index", () => {

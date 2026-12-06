@@ -32,6 +32,40 @@ describe("market activity summarizer", () => {
     expect(summary.lastSwapAt).toBeNull();
   });
 
+  it("treats a failed transaction as known, not as an incomplete read", async () => {
+    const client = {
+      programId: "Program11111111111111111111111111111111111111111",
+      collateralMint: { toBase58: () => "MockUsdc11111111111111111111111111111111" },
+      connection: {
+        getSignaturesForAddress: async () => [
+          { signature: "failedSig", err: { Err: "InsufficientFunds" } },
+          { signature: "okSig" },
+        ],
+        getParsedTransaction: async () => ({
+          transaction: { message: { accountKeys: [], instructions: [] } },
+          meta: { err: null },
+          blockTime: 1_700_000_000,
+        }),
+      },
+    };
+    const result = await fetchMarketTransactions(client as never, "MarketPda1111111111111111111111111111111" as never);
+    // The failed signature is excluded, and the read is still considered complete.
+    expect(result).toHaveLength(1);
+  });
+
+  it("reports an incomplete read when a transaction cannot be fetched", async () => {
+    const client = {
+      programId: "Program11111111111111111111111111111111111111111",
+      collateralMint: { toBase58: () => "MockUsdc11111111111111111111111111111111" },
+      connection: {
+        getSignaturesForAddress: async () => [{ signature: "missingSig" }],
+        getParsedTransaction: async () => { throw new Error("429 Connection rate limits exceeded"); },
+      },
+    };
+    await expect(fetchMarketTransactions(client as never, "MarketPda1111111111111111111111111111111" as never))
+      .rejects.toThrow(/Incomplete chain read/);
+  });
+
   it("extracts swap count and the USDC leg from a parsed transaction", () => {
     const mint = "MockUsdc11111111111111111111111111111111";
     const transaction = {

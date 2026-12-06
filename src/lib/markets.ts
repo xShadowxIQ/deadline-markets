@@ -123,11 +123,13 @@ export function parsePublishedMarketPdas(payload: unknown): string[] | null {
 }
 
 export async function fetchPublishedMarketPdas(
-  origin: string,
   fetcher: Fetcher = fetch,
+  basePath: string = import.meta.env.BASE_URL,
 ): Promise<string[] | null> {
   try {
-    const response = await fetcher(`${origin.replace(/\/$/, "")}/markets.json`);
+    // Relative to the app base: the project site lives under /deadline-markets/,
+    // so an origin-absolute path would 404.
+    const response = await fetcher(`${basePath.replace(/\/$/, "")}/markets.json`);
     if (!response.ok) return null;
     return parsePublishedMarketPdas(await response.json());
   } catch {

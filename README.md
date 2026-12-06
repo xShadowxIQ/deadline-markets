@@ -53,11 +53,11 @@ When the public devnet RPC is busy, the report records the *honest* fallback the
 
 A judge opens the app with no wallet and no setup. We check that path every hour on the live site (`scripts/fresh-visitor-check.cjs`, artifact `artifacts/fresh-visitor.json`):
 
-- the browser creates a burner wallet and the faucet funds it automatically — `EA7r…yJRc 1000.0 mUSDC`
+- the browser creates its own burner wallet; the faucet funds it with 1,000 test mUSDC the first time the visitor trades (the address is per browser, so it differs for every visitor)
 - the external market opens with its rule, deadline and evidence
 - the trade panel shows an exact pm-AMM quote: *you pay 1 mUSDC → you receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*
 
-Screenshot: [`artifacts/fresh-visitor.png`](artifacts/fresh-visitor.png). If the faucet refuses a wallet, the page shows the copy-address / faucet / retry banner instead of failing silently — and the hourly canary alerts us.
+Screenshot: [`artifacts/fresh-visitor.png`](artifacts/fresh-visitor.png). If the faucet refuses a wallet, the page shows the copy-address / faucet / retry banner instead of failing silently — and a canary workflow re-runs this exact first-visit path every hour (see `.github/workflows/canary.yml`).
 
 ## Public API
 
@@ -198,7 +198,7 @@ The claim left **0 YES tokens** in the integration wallet, confirming that settl
 5. Open the [rule simulator](#/simulate) and paste any public issue — it replays the close/reopen history against a date you choose and shows the verdict with the events it counted; hit **Create a market on this issue** and the market form opens prefilled.
 6. Optionally create a separate market on another open public issue. After expiry, the creator can check GitHub evidence and submit a resolution; winners can then claim.
 
-The self-owned six-minute resolution demo is only a deterministic mechanics test. It is not presented as external usage or as proof that self-controlled incentives are sound.
+The self-owned resolution demo (a scripted create → close → resolve run on an issue we control) is only a deterministic mechanics test. It is not presented as external usage or as proof that self-controlled incentives are sound.
 
 ## PREDICT bounty criteria — where to look
 

@@ -209,6 +209,10 @@ export async function fetchMarketTransactions(
 ): Promise<ActivityTransaction[]> {
   const connection = client.connection;
   const signatures = await connection.getSignaturesForAddress(marketPda, { limit });
+  // A transaction that failed on chain is known, not unknown: it is excluded
+  // from the activity counts (a failed swap is not a trade) but it does not
+  // make the read incomplete.
+  const failed = new Set(signatures.filter((signature) => signature.err).map((signature) => signature.signature));
   const transactions = await mapWithConcurrency(signatures, 3, async (signature) => {
     if (signature.err) return null;
     try {
@@ -220,7 +224,7 @@ export async function fetchMarketTransactions(
   // A partial read must never look like "no trading happened": if any
   // transaction could not be fetched, the caller gets an error and shows an
   // honest "unavailable" state instead of a misleading zero.
-  const unreadable = transactions.filter((transaction) => transaction === null).length;
+  const unreadable = transactions.filter((transaction, index) => transaction === null && !failed.has(signatures[index].signature)).length;
   if (unreadable > 0) {
     throw new Error(`Incomplete chain read: ${unreadable} of ${signatures.length} transactions were unavailable`);
   }
