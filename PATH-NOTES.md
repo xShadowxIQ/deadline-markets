@@ -192,3 +192,35 @@ SURPRISE  The same rate limiting that broke our recorder would have hit a judge 
 product improvement, not just a test-harness fix.
 
 WORKAROUND One RPC pass per view, small signature limits, and retry-with-reload in every browser check.
+
+---
+
+## Entry 8 — Three independent QA lanes found five defects we shipped
+
+FINDING   An adversarial user lane, a source-code audit lane and a docs-audit lane ran against the live app and
+the repository. Five findings were real: the footer's "Public JSON API" link resolved to the domain root
+(404 on a project Pages site); a *failed* on-chain transaction was counted as an *unreadable* one, so one
+slippage failure turned the whole activity panel into "unavailable"; the docs overstated the console-error
+count, listed a `redeemPair` instruction we never call, claimed a "no code change" mainnet switch, quoted a
+fixed burner address, and promised an hourly canary that only existed outside the repository.
+
+TURN      Fixed each at the source: the API link and the published-index fetch are now relative to the app
+base; failed transactions are excluded from activity counts but no longer make a read "incomplete"; the docs
+now state exactly what the artifacts show; the hourly canary became an in-repo workflow
+(`.github/workflows/canary.yml`) and the burner address is described as per-browser.
+
+PATH      Browser lane -> 404 on the footer link -> base-relative URLs -> code lane -> `signature.err` treated
+as unreadable -> separate failed from unreadable -> docs lane -> each claim re-checked against the artifacts
+-> workflow added -> 86 tests green, judge path 20/20, canary green.
+
+RULED OUT Trusting the docs lane's numbers without checking: it reported 19 console errors from an artifact
+that had one (a newer run had replaced it). Every claim was re-verified against the current files.
+
+SPAWNED   The code lane also confirmed the pm-AMM curve math is exact in both directions and that the unit
+conversions (6-dp mUSDC, Q64.64 LP shares) are right.
+
+SURPRISE  The docs lane's most useful finding was not a bug but a missing artifact: our "hourly canary" was
+real but lived on a machine a judge cannot see. Making it an in-repo workflow turned a claim into evidence.
+
+WORKAROUND Every QA finding is re-verified by the parent before a line changes; the lanes report, the parent
+decides.
