@@ -59,13 +59,13 @@ const cards = [
   },
   {
     file: "09-cta.png", duration: 6,
-    html: cardHtml({ kicker: "Try it · trade it", title: "Make a stranger's forecast useful.", body: "<div>Live app: <b>xshadowxiq.github.io/deadline-markets/</b></div><div style='margin-top:14px'>External market: <b>…/#/market/202847948557821</b></div><div style='margin-top:14px'>Rule simulator: <b>…/#/simulate</b></div>", detail: `<div class='stats'><div class='stat'><b>${traction.uniqueThirdPartyWallets}</b><span>third-party wallets</span></div><div class='stat'><b>${traction.thirdPartySwapCount}</b><span>third-party swaps</span></div><div class='stat'><b>${traction.projectWalletSwapCount}</b><span>project trades excluded</span></div></div><div style='margin-top:18px;font-size:22px'>Project wallet (excluded): ${traction.pmAmmMetrics?.projectVolumeUsdc ?? 0} mUSDC pm-AMM volume · ${traction.pmAmmMetrics?.projectSwapFeesUsdc ?? 0} mUSDC swap fees</div>`, code: "Counts come from successful on-chain swap instructions — not impressions, likes, or creator trades.", footer: "Devnet only · test funds have no value · full counts: artifacts/traction.json" }),
+    html: cardHtml({ kicker: "Try it · trade it", title: "Make a stranger's forecast useful.", body: "<div>Live app: <b>xshadowxiq.github.io/deadline-markets/</b></div><div style='margin-top:14px'>External market: <b>…/#/market/202847948557821</b></div><div style='margin-top:14px'>Rule simulator: <b>…/#/simulate</b></div><div style='margin-top:14px'>Public API: <b>…/markets.json</b></div>", detail: `<div class='stats'><div class='stat'><b>${traction.uniqueThirdPartyWallets}</b><span>third-party wallets</span></div><div class='stat'><b>${traction.thirdPartySwapCount}</b><span>third-party swaps</span></div><div class='stat'><b>${traction.projectWalletSwapCount}</b><span>project trades excluded</span></div></div><div style='margin-top:18px;font-size:22px'>Project wallet (excluded): ${traction.pmAmmMetrics?.projectVolumeUsdc ?? 0} mUSDC pm-AMM volume · ${traction.pmAmmMetrics?.projectSwapFeesUsdc ?? 0} mUSDC swap fees</div>`, code: "Counts come from successful on-chain swap instructions — not impressions, likes, or creator trades.", footer: "Devnet only · test funds have no value · full counts: artifacts/traction.json" }),
   },
 ];
 
 // Verified screenshots, each with a burned-in caption.
 const frameShots = [
-  { file: "01-board.png", duration: 3, caption: "Every market is a public GitHub issue" },
+  { file: "01-board.png", duration: 3, caption: "Every market is a public GitHub issue — the board renders even when the RPC is busy" },
   { file: "01b-traction.png", duration: 5, caption: "Live traction, decoded from chain — our own trades excluded" },
   { file: "02-market.png", duration: 5, caption: "sparkfun-labs/pm-amm#12 — a market we don't control" },
   { file: "03-activity.png", duration: 3, caption: "Live pm-AMM activity read from chain" },

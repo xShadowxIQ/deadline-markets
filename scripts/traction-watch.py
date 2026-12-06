@@ -9,6 +9,7 @@ Empty stdout means "nothing changed" and the cron job sends nothing.
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import time
@@ -61,6 +62,10 @@ def run_report(attempts=3, delay=45):
 try:
     report = run_report()
     # Keep the public index fresh too: the app renders its board from it.
+    try:
+        shutil.copyfile(REPORT, ROOT / "public" / "traction.json")
+    except Exception:
+        pass
     try:
         subprocess.run(
             ["node", "scripts/publish-markets-api.cjs"],

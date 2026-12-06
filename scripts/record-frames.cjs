@@ -53,6 +53,9 @@ const report = { appUrl: APP_URL, frames: [], pageErrors: [], checks: {} };
     await page.locator(".market-row").first().waitFor();
     await page.waitForTimeout(2500);
     report.checks.boardVisible = (await page.locator("body").innerText()).includes("sparkfun-labs/pm-amm#12");
+    // Frame the market rows themselves: the caption promises markets, not the hero.
+    await page.locator(".market-board").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
     await shoot("01-board", "Market board with the external issue market");
 
     // 1b. Live traction panel on the board.

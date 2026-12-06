@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T05:35:01.370Z",
+  "generatedAt": "2026-12-06T22:25:04.343Z",
   "output": "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-demo-v3.mp4",
   "durationSeconds": 89,
   "segments": [
@@ -90,7 +90,7 @@
       ]
     },
     "traction": {
-      "generatedAt": "2026-12-06T05:23:10.663Z",
+      "generatedAt": "2026-12-06T22:21:00.315Z",
       "network": "devnet",
       "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
       "excludedWallets": [

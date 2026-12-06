@@ -3,7 +3,7 @@ import { Activity, ExternalLink, ShieldCheck } from "lucide-react";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import { fetchMarketTransactions } from "../lib/activity";
 import { withRetries, withTimeout } from "../lib/async";
-import { summarizeTraction } from "../lib/traction";
+import { fetchPublishedTraction, publishedTractionToSummary, summarizeTraction } from "../lib/traction";
 import type { TractionSummary } from "../lib/traction";
 import type { DeadlineMarket } from "../lib/markets";
 
@@ -18,6 +18,8 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
   const [reading, setReading] = useState(false);
   const [stalled, setStalled] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  /** The last audited reading, used when the live chain read cannot complete. */
+  const [published, setPublished] = useState<{ summary: TractionSummary; generatedAt: string } | null>(null);
   const marketsRef = useRef(markets);
   marketsRef.current = markets;
   // The market list is re-created on every poll, so depend on the market set
@@ -37,6 +39,9 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
         if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
         if (active) { setSummary(null); setStalled(true); }
+        // Fall back to the audited report, labelled with its timestamp.
+        const audit = await fetchPublishedTraction();
+        if (active && audit) setPublished({ summary: publishedTractionToSummary(audit), generatedAt: audit.generatedAt });
       } finally {
         if (active) setReading(false);
       }
@@ -46,32 +51,35 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
   }, [client, marketKey, attempt]);
 
   if (!client) return null;
+  const shown = summary ?? published?.summary ?? null;
+  const shownAt = published && !summary ? `last audited reading ${new Date(published.generatedAt).toISOString().slice(0, 16).replace("T", " ")} UTC` : null;
 
   return <section className="traction-panel">
-    <div className="section-label"><Activity size={15} /> LIVE TRACTION · DECODED FROM CHAIN</div>
+    <div className="section-label"><Activity size={15} /> {summary ? "LIVE TRACTION · DECODED FROM CHAIN" : published ? "TRACTION · LAST AUDITED READING" : "LIVE TRACTION · DECODED FROM CHAIN"}</div>
     <div className="traction-grid">
       <div className="traction-primary">
         <span>Third-party wallets</span>
-        <strong>{summary ? summary.thirdPartyWallets : "—"}</strong>
-        <small>{summary ? `${summary.thirdPartySwaps} swaps · ${summary.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled
+        <strong>{shown ? shown.thirdPartyWallets : "—"}</strong>
+        <small>{shown ? `${shown.thirdPartySwaps} swaps · ${shown.thirdPartyVolumeUsdc.toFixed(2)} mUSDC volume` : stalled
           ? "could not complete the chain read — the public devnet RPC is busy"
           : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
+        {shownAt && <small className="traction-stamp">{shownAt}</small>}
         {stalled && !reading && <button className="traction-retry" onClick={() => setAttempt((value) => value + 1)}>Retry the chain read</button>}
       </div>
       <div>
         <span>Third-party swap fees</span>
-        <strong>{summary ? summary.thirdPartySwapFeesUsdc.toFixed(3) : "—"}</strong>
+        <strong>{shown ? shown.thirdPartySwapFeesUsdc.toFixed(3) : "—"}</strong>
         <small>mUSDC to the protocol</small>
       </div>
       <div>
         <span>Creator fees</span>
-        <strong>{summary ? summary.thirdPartyCreatorFeesUsdc.toFixed(3) : "—"}</strong>
+        <strong>{shown ? shown.thirdPartyCreatorFeesUsdc.toFixed(3) : "—"}</strong>
         <small>mUSDC to market creators</small>
       </div>
       <div className="traction-excluded">
         <span>Project wallet (excluded)</span>
-        <strong>{summary ? summary.projectSwaps : "—"}</strong>
-        <small>{summary ? `${summary.projectVolumeUsdc.toFixed(2)} mUSDC volume · ${summary.projectSwapFeesUsdc.toFixed(3)} mUSDC fees` : "our own trades"}</small>
+        <strong>{shown ? shown.projectSwaps : "—"}</strong>
+        <small>{shown ? `${shown.projectVolumeUsdc.toFixed(2)} mUSDC volume · ${shown.projectSwapFeesUsdc.toFixed(3)} mUSDC fees` : "our own trades"}</small>
       </div>
     </div>
     <p className="traction-note">

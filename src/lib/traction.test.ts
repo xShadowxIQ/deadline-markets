@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fetchPublishedTraction, publishedTractionToSummary } from "./traction";
 import { summarizeTraction } from "./traction";
 import type { ActivityTransaction } from "./activity";
 
@@ -7,6 +8,40 @@ const creator = "ProjectWallet11111111111111111111111111111";
 function tx(overrides: Partial<ActivityTransaction>): ActivityTransaction {
   return { feePayer: "TraderA", failed: false, swaps: 1, usdcDeltaRaw: 1_000_000, blockTime: 1, legs: [], ...overrides };
 }
+
+describe("published traction fallback", () => {
+  it("reads the audited report published next to the app", async () => {
+    const calls: string[] = [];
+    const fetcher = (async (input: RequestInfo | URL) => {
+      calls.push(String(input));
+      return {
+        ok: true,
+        json: async () => ({
+          generatedAt: "2026-12-06T22:21:00.315Z",
+          thirdPartySwapCount: 3,
+          uniqueThirdPartyWallets: 2,
+          projectWalletSwapCount: 5,
+          pmAmmMetrics: { thirdPartyVolumeUsdc: 9.9, thirdPartySwapFeesUsdc: 0.198, projectVolumeUsdc: 4.95, projectSwapFeesUsdc: 0.099 },
+        }),
+      } as Response;
+    }) as unknown as (input: RequestInfo | URL) => Promise<Response>;
+
+    const published = await fetchPublishedTraction(fetcher, "/deadline-markets/");
+    expect(calls[0]).toBe("/deadline-markets/traction.json");
+    expect(published?.thirdPartySwapCount).toBe(3);
+
+    const summary = publishedTractionToSummary(published!);
+    expect(summary.thirdPartyWallets).toBe(2);
+    expect(summary.thirdPartySwaps).toBe(3);
+    expect(summary.projectSwaps).toBe(5);
+    expect(summary.projectVolumeUsdc).toBe(4.95);
+  });
+
+  it("returns null when the audit is unavailable", async () => {
+    const fetcher = (async () => ({ ok: false, json: async () => ({}) }) as Response) as unknown as (input: RequestInfo | URL) => Promise<Response>;
+    expect(await fetchPublishedTraction(fetcher, "/")).toBeNull();
+  });
+});
 
 describe("traction summary", () => {
   it("counts third-party wallets and keeps the project's own trades separate", () => {

@@ -21,6 +21,52 @@ export interface TractionSummary {
 
 const USDC_DECIMALS = 6;
 
+/** The audited report published alongside the app (public/traction.json). */
+export interface PublishedTraction {
+  generatedAt: string;
+  thirdPartySwapCount: number;
+  uniqueThirdPartyWallets: number;
+  projectWalletSwapCount: number;
+  pmAmmMetrics?: {
+    thirdPartyVolumeUsdc?: number;
+    thirdPartySwapFeesUsdc?: number;
+    thirdPartyCreatorFeesUsdc?: number;
+    projectVolumeUsdc?: number;
+    projectSwapFeesUsdc?: number;
+  };
+}
+
+/** Reads the published audit. Returns null when it is unavailable. */
+export async function fetchPublishedTraction(
+  fetcher: (input: RequestInfo | URL) => Promise<Response> = fetch,
+  basePath: string = import.meta.env.BASE_URL,
+): Promise<PublishedTraction | null> {
+  try {
+    const response = await fetcher(`${basePath.replace(/\/$/, "")}/traction.json`);
+    if (!response.ok) return null;
+    const payload = await response.json() as PublishedTraction;
+    if (typeof payload?.thirdPartySwapCount !== "number") return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+/** Converts the published audit into the same shape the live read produces. */
+export function publishedTractionToSummary(published: PublishedTraction): TractionSummary {
+  return {
+    thirdPartyWallets: published.uniqueThirdPartyWallets,
+    thirdPartySwaps: published.thirdPartySwapCount,
+    thirdPartyVolumeUsdc: published.pmAmmMetrics?.thirdPartyVolumeUsdc ?? 0,
+    thirdPartySwapFeesUsdc: published.pmAmmMetrics?.thirdPartySwapFeesUsdc ?? 0,
+    thirdPartyCreatorFeesUsdc: published.pmAmmMetrics?.thirdPartyCreatorFeesUsdc ?? 0,
+    projectSwaps: published.projectWalletSwapCount,
+    projectVolumeUsdc: published.pmAmmMetrics?.projectVolumeUsdc ?? 0,
+    projectSwapFeesUsdc: published.pmAmmMetrics?.projectSwapFeesUsdc ?? 0,
+    totalSwaps: published.thirdPartySwapCount + published.projectWalletSwapCount,
+  };
+}
+
 /**
  * Counts third-party trading only: successful swap instructions from wallets
  * that are not the market creator, with the project's own trades reported
