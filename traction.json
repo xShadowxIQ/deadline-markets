@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T01:40:15.969Z",
+  "generatedAt": "2026-12-07T02:12:18.273Z",
   "network": "devnet",
   "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
   "excludedWallets": [
