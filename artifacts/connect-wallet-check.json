@@ -1,0 +1,11 @@
+{
+  "visible": true,
+  "label": "Connect wallet",
+  "switched": {
+    "pill": "6uBS…h8pf",
+    "buttons": [
+      "Use burner wallet"
+    ]
+  },
+  "pageErrors": []
+}

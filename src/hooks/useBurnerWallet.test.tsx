@@ -5,6 +5,8 @@ import { useBurnerWallet } from "./useBurnerWallet";
 
 const ensureFunded = vi.fn();
 const getBalances = vi.fn();
+const connectInjectedWallet = vi.fn();
+const detectInjectedProvider = vi.fn();
 
 vi.mock("../lib/burner", () => ({
   DEVNET: { rpc: "https://api.devnet.solana.com", programId: {}, usdcMint: {}, faucetUrl: "" },
@@ -19,9 +21,37 @@ vi.mock("../lib/burner", () => ({
   resetBurner: () => undefined,
 }));
 
+vi.mock("../lib/injected-wallet", () => ({
+  connectInjectedWallet: (...args: unknown[]) => connectInjectedWallet(...args),
+  createInjectedClient: () => ({ programId: { toBase58: () => "program" } }),
+  detectInjectedProvider: (...args: unknown[]) => detectInjectedProvider(...args),
+}));
+
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  detectInjectedProvider.mockReturnValue(null);
+});
+
+describe("connecting a wallet the visitor already has", () => {
+  it("offers the connect action only when a wallet is installed", async () => {
+    detectInjectedProvider.mockReturnValue({ connect: () => undefined });
+    getBalances.mockResolvedValue({ sol: 1, usdc: 500 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.externalAvailable).toBe(true));
+  });
+
+  it("switches to the connected wallet and can switch back", async () => {
+    detectInjectedProvider.mockReturnValue({ connect: () => undefined });
+    connectInjectedWallet.mockResolvedValue("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf");
+    getBalances.mockResolvedValue({ sol: 1, usdc: 500 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.externalAvailable).toBe(true));
+    await expect(result.current.connectExternalWallet()).resolves.toBe("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf");
+    await waitFor(() => expect(result.current.externalAddress).toBe("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf"));
+    result.current.disconnectExternalWallet();
+    await waitFor(() => expect(result.current.externalAddress).toBeNull());
+  });
 });
 
 describe("burner wallet resilience", () => {

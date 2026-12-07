@@ -78,8 +78,17 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   /** Goes back to the burner wallet. */
   const disconnectExternalWallet = useCallback(() => {
     setExternal(null);
+    setError(null);
     setStatus("loading");
-  }, []);
+    if (keypair) {
+      getBalances(connection, keypair.publicKey)
+        .then((balances) => {
+          setBalances(balances);
+          setStatus(isFunded(balances) ? "ready" : "unfunded");
+        })
+        .catch(() => setStatus("unfunded"));
+    }
+  }, [connection, keypair]);
 
   const client: PmAmmClient | null = useMemo(
     () => external?.client ?? (keypair ? createBurnerClient(connection, keypair) : null),
