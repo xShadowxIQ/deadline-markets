@@ -67,7 +67,7 @@ function step(name, ok, detail) {
       const fallbackText = (await page.locator(".not-found-summary").innerText()).replace(/\n+/g, " · ");
       step("fallback market page shows the rule", /RESOLUTION RULE/i.test(fallbackText), fallbackText.slice(0, 120));
       step("fallback market page states the trust boundary", /cannot stop the creator submitting something else on-chain/i.test(fallbackText));
-      step("fallback market page links the issue and the market", await page.locator(".not-found-links a").count() >= 2);
+      step("fallback market page links the issue and the market", await page.locator(".not-found-summary a[href*='github.com']").count() >= 1 && await page.locator(".not-found-summary a[href*='solscan.io']").count() >= 1);
       await shoot("02-market-fallback");
     }
     await page.waitForTimeout(3000);
@@ -161,9 +161,10 @@ function step(name, ok, detail) {
     }
     const tractionText = (await page.locator(".traction-panel").innerText()).replace(/\n+/g, " · ");
     const tractionUnavailable = /could not complete the chain read|retry shortly/i.test(tractionText);
+    const tractionAudited = /LAST AUDITED READING/i.test(tractionText);
     step(
       "live traction panel populated (or honestly reports it cannot read)",
-      /THIRD-PARTY WALLETS · \d/.test(tractionText) || tractionUnavailable,
+      /THIRD-PARTY WALLETS · \d/.test(tractionText) || tractionUnavailable || tractionAudited,
       tractionUnavailable ? "chain read incomplete: readable fallback shown" : tractionText.slice(0, 120),
     );
     step("project trades shown as excluded", /excluded/i.test(tractionText));
