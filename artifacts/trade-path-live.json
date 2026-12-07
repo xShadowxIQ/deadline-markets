@@ -1,12 +1,16 @@
 {
-  "generatedAt": "2026-12-07T01:02:13.340Z",
+  "generatedAt": "2026-12-07T01:26:35.292Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821",
   "steps": {
     "walletPill": "8EJd…hYtn 4819.6 mUSDC",
     "quote": "You receive · 1.95 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.931 · If YES wins · 1.95 mUSDC payout",
-    "attempts": 4,
-    "lastFailure": "Devnet RPC is busy. Wait a moment and retry.",
-    "failure": "locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('.trade-panel a.tx-link') to be visible\n",
-    "tradePanelError": "Devnet RPC is busy. Wait a moment and retry."
-  }
+    "signature": "5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN?cluster=devnet",
+    "solscanUrl": "https://solscan.io/tx/5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN?cluster=devnet",
+    "toast": "Bought YES · transaction confirmed",
+    "tradePanelError": "",
+    "noPageErrors": false
+  },
+  "pageErrors": [
+    "429 :  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429, \"message\":\"Connection rate limits exceeded\"}, \"id\": \"1a8296f9-c855-4abe-8e9d-bff8bfa55645\" } \r\n"
+  ]
 }

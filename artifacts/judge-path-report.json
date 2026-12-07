@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:11:56.530Z",
+  "generatedAt": "2026-12-07T01:29:39.310Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -26,7 +26,7 @@
     {
       "name": "live pm-AMM quote shown",
       "ok": true,
-      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 50¢ · NO · 50¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.95 YES · pm-AMM "
+      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.928 YES · pm-AMM"
     },
     {
       "name": "slippage bound shown",
@@ -41,7 +41,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 54.64 · mUSDC · EXPECTED DAILY LVR · 4.737 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 53.98 · mUSDC · EXPECTED DAILY LVR · 4.794 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -76,7 +76,7 @@
     {
       "name": "live traction panel populated (or honestly reports it cannot read)",
       "ok": true,
-      "detail": "chain read incomplete: readable fallback shown"
+      "detail": "TRACTION · LAST AUDITED READING · THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-0"
     },
     {
       "name": "project trades shown as excluded",
@@ -119,6 +119,7 @@
     "allStepsPassed": true,
     "noPageErrors": true,
     "passed": 20,
-    "total": 20
+    "total": 20,
+    "liveChainReads": true
   }
 }
