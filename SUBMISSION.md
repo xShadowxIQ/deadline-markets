@@ -25,6 +25,8 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 
 **The judge's first click is proven, not asserted.** `artifacts/trade-path-live.json` records a real browser on the deployed app clicking Buy YES on the external market: the funded burner, the exact quote (1 mUSDC → 1.95 YES, fee 0.02, minimum 1.931 at 1% slippage), the toast `Bought YES · transaction confirmed`, and the receipt `5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN` — confirmed on chain with `err: null`, a 5,000-lamport fee and 537,365 compute units, touching the external market PDA and the mUSDC/YES/NO mints. Regenerate it with `node scripts/trade-path-proof.cjs`.
 
+**What was built during the hackathon:** everything in this submission. The pm-AMM program, its IDL and the SDK are unchanged — no Rust was written, no program was deployed, and no upstream code was modified to make this work; the app is a client that integrates the sponsor's engine, and the two open upstream pull requests are separate documentation contributions, not dependencies.
+
 **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 10.89 mUSDC pm-AMM volume and 0.218 mUSDC in swap fees across all five markets. The auditable report is `artifacts/traction.json`.
 
 ## Short description

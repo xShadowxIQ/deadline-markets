@@ -54,7 +54,7 @@ Why the pm-AMM, and not something else: outcome tokens pay $1 or $0, and a Unisw
 
 Why Solana: market state, liquidity, settlement and the resolution rule are public on-chain, there is no private market registry, small markets stay cheap, and anyone can discover and price them.
 
-Built during the hackathon: everything — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (100 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 89-second walkthrough and the deployment.
+Built during the hackathon: everything above — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (100 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 89-second walkthrough and the deployment. **The pm-AMM program, its IDL and the SDK are unchanged** — no Rust, no program deploy, no upstream code was modified to build this; the two open pull requests to the sponsor are separate documentation contributions, not dependencies.
 
 The judge's first click is proven: a real browser on the deployed app clicked Buy YES on the external market and got a confirmed swap (artifacts/trade-path-live.json, regenerate with node scripts/trade-path-proof.cjs). Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own wallet's 5 swaps / 10.89 mUSDC volume / 0.218 mUSDC in fees are excluded and labelled as such in artifacts/traction.json. We publish the raw numbers rather than projections; a monitor we run every 30 minutes reports real on-chain changes in artifacts/traction-live.json.
 
@@ -89,7 +89,9 @@ Vitest + Testing Library (100 tests) · Playwright browser regressions · GitHub
 4. Select **both** Main track and **Best use of the pm-AMM by PREDICT**.
 5. Invite teammates in the form if this is a team submission (one submission per team).
 6. Re-check the traction line against `artifacts/traction.json` — if real users traded before you submit, update the number and say so.
-7. Edits are allowed until submissions close (Dec 8, 4:00pm ET), so you can improve the description after posting.
+7. Make sure the description states **what was built during the hackathon** — the rules score that explicitly, and our copy says the program/IDL/SDK are unchanged and everything else is ours.
+8. Keep the devnet-only caveat and the creator-submits trust boundary: they are the two most credible sentences in the entry.
+9. Edits are allowed until submissions close (Dec 8, 4:00pm ET), so you can improve the description after posting.
 
 ## If a judge asks in one sentence
 
