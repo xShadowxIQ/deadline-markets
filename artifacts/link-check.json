@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T09:43:37.055Z",
-  "checked": 41,
+  "generatedAt": "2026-12-07T09:53:22.957Z",
+  "checked": 42,
   "broken": 0,
   "results": [
     {
@@ -223,6 +223,15 @@
         "SUBMISSION.md",
         "JUDGING-SCORECARD.md",
         "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/16",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md"
       ]
     },
     {
