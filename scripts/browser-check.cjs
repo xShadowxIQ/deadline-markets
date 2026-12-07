@@ -101,6 +101,7 @@ fs.mkdirSync(artifacts, { recursive: true });
         predictFaucet: await page.getByRole("link", { name: "Get test mUSDC" }).isVisible(),
         predictFaucetApp: await page.getByRole("link", { name: "Get test mUSDC" }).evaluate((link) => link.href === "https://pm-amm-devnet.vercel.app/markets"),
         faucetInstructions: await page.getByText(/connect a wallet and choose \$FAUCET_mUSDC/).isVisible(),
+        faucetNamesTheFeeNeed: await page.getByText(/needs a little devnet SOL for the network fee/i).isVisible(),
         judgeGuidance: await page.getByText(/If the PREDICT faucet is down or rate-limited/).isVisible(),
         retry: await page.getByRole("button", { name: "Retry funding" }).isVisible(),
       };

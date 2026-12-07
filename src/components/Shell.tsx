@@ -47,7 +47,7 @@ export function FundingBanner({ message, address, retrying, onRetry }: {
   return <div className="network-banner funding-banner">
     <div className="funding-copy">
       <div><strong>Devnet wallet needs test funds.</strong> {message}</div>
-      <small>If the PREDICT faucet is down or rate-limited, you can still browse. For this burner, copy the address, get SOL, then Retry funding for mUSDC. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC.</small>
+      <small>If the PREDICT faucet is down or rate-limited, you can still browse. A trade needs a little devnet SOL for the network fee (about 0.002 SOL) as well as test mUSDC: copy the address, get SOL, then Retry. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC.</small>
     </div>
     <div className="funding-actions">
       <button onClick={copy} disabled={!address}>{copied ? "Address copied" : "Copy wallet address"}</button>
