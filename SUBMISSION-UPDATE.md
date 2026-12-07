@@ -8,7 +8,7 @@ only fields that need replacing if you want the entry to match the current build
 
 | Field | Old | New |
 |---|---|---|
-| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.9.0/deadline-demo-v3.mp4` |
+| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4` |
 | Source | unchanged | `https://github.com/xShadowxIQ/deadline-markets` |
 | App | unchanged | `https://xshadowxiq.github.io/deadline-markets/` |
 
@@ -46,6 +46,15 @@ Live: https://xshadowxiq.github.io/deadline-markets/
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
 
 ## 4. Optional: what is new since you submitted
+
+- **An adversarial review of the whole product** (a judge in a real browser, plus a code review against the
+  upstream Rust) found five real bugs, all now fixed and verified live: the pool value was overstated ~2.5x
+  because we were showing the liquidity parameter instead of the money; the price-impact table always quoted
+  buying YES while claiming to match the quote above; the simulator's "CUSTOM DEADLINE (UTC)" was parsed in
+  the browser's local zone (a five-hour shift in EST); a connected wallet still funded the burner; and a
+  failed balance read rendered as zero.
+- **The mobile market page now puts the trade form near the top** (the Buy button moved from y=3,864 to
+  y=1,346 on a 390px phone).
 
 - A **rule simulator** (`#/simulate`) that replays any public issue's close/reopen history against a chosen
   date, with a one-click path from a simulated issue to a prefilled market form.

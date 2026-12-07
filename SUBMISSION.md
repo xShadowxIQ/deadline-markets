@@ -13,7 +13,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 ## Links
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
-- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.9.0/deadline-demo-v3.mp4
+- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4
 - Source: https://github.com/xShadowxIQ/deadline-markets
 - External demo market (PREDICT issue #12): https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 - External-market proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/external-demo.json

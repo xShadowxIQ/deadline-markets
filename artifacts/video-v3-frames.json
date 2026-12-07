@@ -5,67 +5,67 @@
       "name": "01-board",
       "file": "artifacts/video-v3-frames/01-board.png",
       "description": "Market board with the external issue market",
-      "bytes": 76772
+      "bytes": 77157
     },
     {
       "name": "01b-traction",
       "file": "artifacts/video-v3-frames/01b-traction.png",
       "description": "Live traction decoded from chain, with project trades excluded",
-      "bytes": 79698
+      "bytes": 81346
     },
     {
       "name": "02-market",
       "file": "artifacts/video-v3-frames/02-market.png",
       "description": "External issue market with the pm-AMM quote",
-      "bytes": 106085
+      "bytes": 109544
     },
     {
       "name": "02b-impact",
       "file": "artifacts/video-v3-frames/02b-impact.png",
       "description": "Live price-impact table: what a trade costs at each size",
-      "bytes": 122287
+      "bytes": 129448
     },
     {
       "name": "03-activity",
       "file": "artifacts/video-v3-frames/03-activity.png",
       "description": "Live pm-AMM activity read from chain",
-      "bytes": 130441
+      "bytes": 130005
     },
     {
       "name": "04-liquidity",
       "file": "artifacts/video-v3-frames/04-liquidity.png",
       "description": "pm-AMM liquidity panel: pool value, daily LVR, LP position",
-      "bytes": 122468
+      "bytes": 121321
     },
     {
       "name": "05-simulator",
       "file": "artifacts/video-v3-frames/05-simulator.png",
       "description": "Rule simulator: verdict and the GitHub events it counted",
-      "bytes": 71743
+      "bytes": 72107
     },
     {
       "name": "06-resolution",
       "file": "artifacts/video-v3-frames/06-resolution.png",
       "description": "Resolved market with its on-chain outcome",
-      "bytes": 59577
+      "bytes": 59842
     },
     {
       "name": "07-trade-tape",
       "file": "artifacts/video-v3-frames/07-trade-tape.png",
       "description": "Recent trades decoded from on-chain swap instructions",
-      "bytes": 99727
+      "bytes": 110037
     },
     {
       "name": "08-simulator-action",
       "file": "artifacts/video-v3-frames/08-simulator-action.png",
       "description": "Simulated verdict with a one-click market action",
-      "bytes": 54769
+      "bytes": 55284
     },
     {
       "name": "07-create",
       "file": "artifacts/video-v3-frames/07-create.png",
       "description": "Creating a market from any public issue",
-      "bytes": 126735
+      "bytes": 127608
     }
   ],
   "pageErrors": [],
@@ -81,14 +81,14 @@
     "simulatorCreateActionVisible": true,
     "previewVisible": true
   },
-  "tractionText": "THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-07 09:46 UTC · RETRY THE CHAIN READ · THIRD-PARTY SWAP FEES · 0.000 · mUSDC to the protocol · CREATOR FEES · 0.000 · mUSDC to market creators · PROJECT WALLET (EXCLUDED) · 6 · 10.89 mUSDC volume · 0.218 mUSDC fees",
-  "impactText": "What a trade costs you here · pool 131.0 mUSDC · mid 50.5% · Buy\tYou get\tAvg price\tPool moves to\tFee · 1 mUSDC\t1.93 YES\t51.87%\t51.13%\t0.02 · 5 mUSDC\t9.43 YES\t53.04%\t53.41%\t0.10 · 25 mUSDC\t42.97 YES\t58.18%\t63.37%\t0.50 · 100 mUSDC\t140.07 YES\t71.39%\t86.06%\t2.00 · Computed with the program’s own curve and fee from this market’s live reserves — the same numbers the quote above uses. Impact grows smoothly with size and the price stays inside 0–100%: that is the pm-AMM’s shape, not a limit we impose.",
+  "tractionText": "THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-07 19:57 UTC · RETRY THE CHAIN READ · THIRD-PARTY SWAP FEES · 0.000 · mUSDC to the protocol · CREATOR FEES · 0.000 · mUSDC to market creators · PROJECT WALLET (EXCLUDED) · 6 · 10.89 mUSDC volume · 0.218 mUSDC fees",
+  "impactText": "What a trade costs you here · pool 50.0 mUSDC · mid 50.5% · Buy\tYou get\tAvg price\tPool moves to\tFee · 1 mUSDC\t1.93 YES\t51.89%\t51.15%\t0.02 · 5 mUSDC\t9.42 YES\t53.10%\t53.53%\t0.10 · 25 mUSDC\t42.78 YES\t58.44%\t63.86%\t0.50 · 100 mUSDC\t138.95 YES\t71.97%\t86.89%\t2.00 · Computed with the program’s own curve and fee from this market’s live reserves — the same numbers the quote above uses. Impact grows smoothly with size and the price stays inside 0–100%: that is the pm-AMM’s shape, not a limit we impose.",
   "simulatorVerdict": "YES",
   "tradeTapeRows": [
-    "USDC → YES\n1.00\n8EJd…hYtn\n12/6/2026, 8:26:40 PM",
-    "USDC → NO\n1.00\n8EJd…hYtn\n12/5/2026, 12:31:58 PM",
-    "USDC → NO\n1.00\n8EJd…hYtn\n12/5/2026, 12:26:26 PM",
-    "USDC → YES\n2.00\n8EJd…hYtn\n12/5/2026, 11:37:45 AM"
+    "mUSDC → YES\n1.00\n8EJd…hYtn\nDec 7, 2026, 01:26 AM UTC",
+    "mUSDC → NO\n1.00\n8EJd…hYtn\nDec 5, 2026, 05:31 PM UTC",
+    "mUSDC → NO\n1.00\n8EJd…hYtn\nDec 5, 2026, 05:26 PM UTC",
+    "mUSDC → YES\n2.00\n8EJd…hYtn\nDec 5, 2026, 04:37 PM UTC"
   ],
-  "generatedAt": "2026-12-07T10:06:04.744Z"
+  "generatedAt": "2026-12-07T20:32:25.785Z"
 }
