@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:49:05.478Z",
+  "generatedAt": "2026-12-07T22:53:09.591Z",
   "checked": 42,
   "broken": 0,
   "results": [
@@ -44,7 +44,8 @@
       "status": 200,
       "note": "text/html; charset=utf-8",
       "docs": [
-        "README.md"
+        "README.md",
+        "OUTREACH.md"
       ]
     },
     {

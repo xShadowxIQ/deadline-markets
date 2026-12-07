@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-07T22:53:42.935Z",
+  "checked": 17,
+  "broken": 0,
+  "results": [
+    {
+      "url": "https://x.com/solana/status/2127781103926952198",
+      "status": 200,
+      "note": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://x.com/Predict_PM_AMM",
+      "status": 200,
+      "note": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://x.com/JustSparkIdeas",
+      "status": 200,
+      "note": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://discord.gg/orbitflare",
+      "status": 200,
+      "note": "text/html"
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/14",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/markets.json",
+      "status": 200,
+      "note": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4",
+      "status": 200,
+      "note": "application/octet-stream"
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/simulate?issue=sparkfun-labs%2Fpm-amm%2312",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/13",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/15",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/16",
+      "status": 200,
+      "note": "text/html; charset=utf-8"
+    }
+  ]
+}
