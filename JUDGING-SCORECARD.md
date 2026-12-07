@@ -45,6 +45,7 @@ The sponsor's brief asks for **a working app anyone can open and use** (deployed
 ---
 
 | A dry shared faucet | The devnet faucet grants test mUSDC but its SOL drip stops when its reserve runs low, so a judge's first trade can fail on the network fee. We now: (a) name the missing fee in the banner, (b) set the SOL floors from measured costs, (c) let a visitor **connect their own devnet wallet** (Phantom/Solflare/Backpack) so their own SOL pays the fee — proven in a real browser (`artifacts/connect-wallet-check.json`), and (d) publish the burner address so the judge can fund it at any public devnet faucet. |
+| Adversarial review | Two lanes (a judge in a real browser, and a code review against the upstream Rust) were run against the current build | This document's fixes: the pool value now equals the LP panel's, the impact table follows the quote's side, the simulator's UTC deadline is parsed as UTC, a connected wallet is really used, failed reads say "unknown" | **Fixed** |
 | Known risks to our own score |
 
 Stated here so a judge does not have to find them:

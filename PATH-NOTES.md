@@ -485,3 +485,44 @@ was right both times; the test was wrong — a reminder to check the fixture bef
 
 WORKAROUND When a review lane dies mid-comparison, do the comparison directly and turn it into a cited
 test: the artefact then outlives the reviewer.
+
+---
+
+## Entry 17 — The adversarial QA wave found five real bugs, and the worst one was our own panel
+
+FINDING   Two lanes (an adversarial judge in a real browser, and a code review against the upstream Rust)
+came back with findings. Five were ours, and two were trust bugs rather than crashes:
+
+1. **"pool X mUSDC" was L_eff, not money** — overstating the pool by ~2.5x at 50/50, and contradicting the
+   LP panel on the same page (52.42 vs 131.4). L_eff is the liquidity parameter; the pool's VALUE is
+   `L_eff * phi(u)`. Now both panels use `poolValue()`.
+2. **The price-impact table always quoted buying YES** while claiming to match "the quote above" — with NO
+   selected it said the pool moves to 51.13% when buying NO moves it DOWN. The table now follows the trade
+   the visitor is looking at (buy/sell, YES/NO).
+3. **The simulator's "CUSTOM DEADLINE (UTC)" was parsed as local time** — `Date.parse` read the zone-less
+   value in the browser's zone, shifting a verdict by 5 hours in EST, close enough to flip one near the
+   deadline. Now parsed as UTC explicitly, with a helper and six tests.
+4. **A connected wallet was never really used**: trades and LP actions still funded the BURNER from the
+   shared faucet, and `connect({ onlyIfTrusted: true })` silently refused on a first visit (Phantom only
+   auto-connects a trusted dApp). Also, a new `PublicKey` per render made the page fire ~3 RPC reads per
+   second, which is the fastest way to trigger the 429s that corrupt the numbers.
+5. **A failed read rendered as zero** — "You only hold 0 YES", "Claimable value 0.00" — all false, all
+   plausible. Failed reads are now "unknown", and a partial batched market read falls back to the full scan
+   instead of quietly shortening the board.
+
+PATH      Two-lane review -> triage by trust impact -> fix with tests (122 -> 132 tests) -> verify live in a
+browser: the NO row now shows the pool moving DOWN (49.92%), and the simulator prints "VERDICT AT
+2026-12-05 12:00:00 UTC" where it used to print 17:00.
+
+RULED OUT A rewrite of the trade panel's quote/slippage logic: the reviewer's concern (the enforced floor is
+re-quoted at signing) is real but unavoidable, because L_eff decays — so the screen now says the floor is
+re-quoted when you sign, instead of promising a number it might not enforce.
+
+SPAWNED   `src/lib/utc-deadline.ts` (+ tests); the impact table grew a direction and a real pool value.
+
+SURPRISE  The mobile page put the trade form ~80% down the page (the Buy button at y=3,864 on a 390px
+phone). Splitting the detail column into a hero area and a rest area, with the trade panel as its own grid
+area, moved the Buy button to y=1,346 — the "two clicks" promise now holds on a phone.
+
+WORKAROUND When a review lands, fix the trust bugs first and the polish second: "pool value overstated by
+2.5x" costs more credibility than any layout nit.
