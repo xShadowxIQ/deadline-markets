@@ -96,7 +96,7 @@ Posting only needs your account — nothing has to be authorized on our side.
 - **89-second walkthrough:** https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4
 - **Judge scorecard** (criterion → evidence → gap): https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md
 - **Traction audit (chain-decoded):** https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
-- **Upstream PR to PREDICT:** https://github.com/sparkfun-labs/pm-amm/pull/13 · **builder report:** https://github.com/sparkfun-labs/pm-amm/issues/14
+- **Upstream PRs to PREDICT:** https://github.com/sparkfun-labs/pm-amm/pull/13 (GitHub-issue market example) · https://github.com/sparkfun-labs/pm-amm/pull/15 (client-side handling for the compute-unit limit) · **builder report:** https://github.com/sparkfun-labs/pm-amm/issues/14
 
 ## Likely questions
 
