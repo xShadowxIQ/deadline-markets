@@ -28,8 +28,10 @@ Posting only needs your account — nothing has to be authorized on our side.
 >
 > Devnet demo (test funds only): https://xshadowxiq.github.io/deadline-markets/
 > External market on PREDICT issue #12: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
+> Second one, on a Solana SIMD discussion: https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300
 >
 > The resolution rule lives on-chain (`deadline:owner/repo#issue`). No private registry.
+> Both markets show up in PREDICT's own devnet app — we intercepted its chain read to check.
 
 ## X — thread (3 posts)
 
@@ -46,6 +48,8 @@ Posting only needs your account — nothing has to be authorized on our side.
 > → **Rule simulator** — paste any issue, replay its close/reopen history against a date, see the verdict + the events it counted (and a link to GitHub to check us). No market needed.
 > → **LP panel** — pool value, expected daily LVR, your position, the permissionless `dC_t` accrual.
 > → **Live traction panel** — our own numbers, decoded from chain, with project trades shown as excluded.
+> → **Price-impact table** — what 1 / 5 / 25 / 100 mUSDC actually costs you in that pool, from the program's own curve.
+> → **Our quote is pinned to PREDICT's Rust** (fee, six swap directions, z-clamp) and matches the chain to the raw unit.
 
 **3/**
 > Honest part first: traction is **0 third-party wallets / 0 third-party swaps** so far — all chain activity is ours, and we exclude it rather than count it.
@@ -62,6 +66,7 @@ Posting only needs your account — nothing has to be authorized on our side.
 > • **Rule simulator**: paste any issue, replay its close/reopen history against a date, see the verdict and the events it counted — no market required
 > • **LP panel**: pool value, expected daily LVR, permissionless `dC_t` accrual
 > • A **live traction panel** that decodes our own numbers from chain and shows project trades as excluded
+> • A **price-impact table** per market: what 1 / 5 / 25 / 100 mUSDC costs you, from the program's own curve
 > • Public JSON API for the board: https://xshadowxiq.github.io/deadline-markets/markets.json
 >
 > App: https://xshadowxiq.github.io/deadline-markets/
@@ -74,7 +79,7 @@ Posting only needs your account — nothing has to be authorized on our side.
 
 > Hey — I built **Deadline** for the Solana Perps & Prediction Markets hackathon: it turns a public GitHub issue into a YES/NO deadline market on PREDICT's pm-AMM. Live devnet app: https://xshadowxiq.github.io/deadline-markets/ External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 >
-> If you have a few minutes, I'd value you trying it and trading 1–5 mUSDC (devnet/test funds only). Honest caveat: V1 scopes to cross-team/bounty issues because betting on your own deadline is weak incentive design, and resolution is still creator-submitted rather than dispute-protected.
+> If you have a few minutes, I'd value you trying it and trading 5–25 mUSDC (devnet/test funds only). Honest caveat: V1 scopes to cross-team/bounty issues because betting on your own deadline is weak incentive design, and resolution is still creator-submitted rather than dispute-protected.
 
 ## GitHub comment — external PREDICT issue #12 (already posted)
 
