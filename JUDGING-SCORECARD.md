@@ -47,6 +47,10 @@ The sponsor's brief asks for **a working app anyone can open and use** (deployed
 
 Stated here so a judge does not have to find them:
 
+- **The field grew all week.** The official page showed 289 submissions and 1,708 registered when this
+  scorecard was last refreshed (`artifacts/rules-check.json` re-reads it); submissions close Dec 8 at
+  4:00pm ET and judging runs through Dec 15.
+
 - **Traction is zero outside our own wallets.** The chain contains no third-party trade yet. The chain-decoded number is published rather than described, and it updates automatically.
 - **Self-referential risk.** A team trading its own issue can influence both the forecast and the outcome. V1 therefore focuses on public bounty and cross-team issues, and the self-owned case in the demo is labelled a mechanics test, not external usage.
 - **The resolution authority is centralized.** The UI proposes the GitHub-derived outcome, but the creator can still submit the other outcome on-chain from another client. There is no dispute or timeout path in V1.
