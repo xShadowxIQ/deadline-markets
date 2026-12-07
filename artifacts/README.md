@@ -5,6 +5,8 @@ Everything here is regenerated from Solana, GitHub or a live browser run. The cu
 
 ## The demo video
 
+Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
+
 | File | What it is |
 |---|---|
 | [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 90-second walkthrough.** Cards plus ten captured app frames: board, live traction panel, external market with a pm-AMM quote, chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
