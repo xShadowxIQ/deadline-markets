@@ -50,6 +50,7 @@ function step(name, ok, detail) {
     const boardText = await page.locator("body").innerText();
     step("board renders markets", boardCount > 0, `${boardCount} markets visible`);
     step("board includes the external issue", boardText.includes("sparkfun-labs/pm-amm#12"));
+    step("board includes the second external market", boardText.includes("solana-improvement-documents#747"));
     step("board shows a judge path", boardText.includes("JUDGE PATH"));
     const boardShot = await shoot("01-board");
 
