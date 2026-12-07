@@ -32,14 +32,14 @@ Prediction markets for software deadlines.
 Deadline turns public GitHub issues into YES/NO "will it close by the deadline?" markets on PREDICT's pm-AMM.
 ```
 
-## Short description (720 characters, use if the field is small)
+## Short description (759 characters, use if the field is small)
 
 ```
 Deadline is a prediction market for public bounties and cross-team GitHub deadlines: paste a public issue and get a YES/NO market with an on-chain deadline; at expiry GitHub's close/reopen history proposes the outcome, which the creator submits on-chain.
 
 Every quote, swap and settlement runs through PREDICT's pm-AMM (uniform LVR, dynamic L_t = L₀√(T−t) liquidity, continuous LP yield). The rule lives on-chain as deadline:owner/repo#issue.
 
-A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds without a wallet.
+A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds without a wallet. Devnet only; test funds have no value.
 
 Live: https://xshadowxiq.github.io/deadline-markets/
 Video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4
