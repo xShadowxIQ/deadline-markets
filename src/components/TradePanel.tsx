@@ -147,7 +147,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
     <button className={`button button-full ${side === "yes" ? "button-primary" : "button-no"}`} onClick={trade} disabled={loading || !client || !quote || rawAmount <= 0 || balanceError || market.state.expired}>
       {loading ? <span className="button-loader" /> : <ArrowUpRight size={17} />}{market.state.expired ? "Market ended" : `${mode === "buy" ? "Buy" : "Sell"} ${side.toUpperCase()}`}
     </button>
-    <ImpactTable market={market} />
+    <ImpactTable market={market} direction={direction} />
     <p className="trade-disclaimer">Exact pm-AMM quote · 2% fee on the mUSDC leg · devnet funds only</p>
     {lastTx && <a className="tx-link" href={solscanTxUrl(lastTx, "devnet")} target="_blank" rel="noreferrer">Last transaction <ExternalLink size={14} /></a>}
     {(positions.yes > 0 || positions.no > 0) && <div className="wallet-position"><span>YOUR POSITION</span><div>{tokens(positions.yes)} YES · {tokens(positions.no)} NO</div></div>}

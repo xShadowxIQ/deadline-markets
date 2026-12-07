@@ -6,59 +6,90 @@
  * (`src/lib/pm-amm-helpers.ts`), the same 2% fee, the same reserves rescaled
  * to `now`.
  *
- * We quote the realised average price (what you actually pay per token) and
- * the price the pool lands on afterwards, so the cost of size is visible
- * before you click.
+ * Two corrections are baked in here, both found by review:
+ *   - "pool value" is the pool's VALUE (L_eff * phi(u)), not L_eff itself —
+ *     L_eff is the liquidity parameter and overstates the money by ~2.5x at
+ *     50/50. The LP panel on the same page uses poolValue(); we now agree.
+ *   - the table follows the TRADE the visitor is looking at (buy/sell, YES/NO),
+ *     because the pool moves in opposite directions for the two sides.
  */
 import type { MarketAccount } from "@pm-amm/sdk";
-import { capitalPhi } from "@pm-amm/sdk/math";
+import { capitalPhi, poolValue } from "@pm-amm/sdk/math";
 import { marketState, quoteSwap, type MarketState } from "./pm-amm-helpers";
 
+export type ImpactDirection = "usdcToYes" | "usdcToNo" | "yesToUsdc" | "noToUsdc";
+
 export interface ImpactRow {
-  /** Trade size in mUSDC. */
+  /** Trade size in mUSDC (or outcome tokens for a sell). */
   sizeUsdc: number;
-  /** Outcome tokens received (raw 6-dp units). */
+  /** What the visitor receives, raw 6-dp units. */
   outRaw: number;
-  /** Average price paid per token (1 / tokens-per-mUSDC). */
+  /** Realised price per outcome token, in mUSDC. */
   avgPrice: number;
   /** The pool's price after the trade. */
   priceAfter: number;
-  /** Fee charged, in mUSDC. */
+  /** Fee charged, in mUSDC (sells pay it on the output). */
   feeUsdc: number;
+  /** What the visitor receives. */
+  unit: "YES" | "NO" | "mUSDC";
 }
 
-/** The pool's price after a buy of YES, from the curve the program uses. */
-export function priceAfterBuy(state: MarketState, outRaw: number, netIn: number): number {
-  const xNew = state.x - (outRaw - netIn);
-  const yNew = state.y + netIn;
-  if (xNew <= 0 || state.lEff <= 0) return state.price;
-  return capitalPhi((yNew - xNew) / state.lEff);
+const Z_CLAMP = 5.9; // the program's clamp (pm_math.rs)
+
+/** The pool's price after a buy of YES or NO. */
+export function priceAfterBuy(state: MarketState, direction: ImpactDirection, outRaw: number, netIn: number): number {
+  const { x, y, lEff: L } = state;
+  const xNew = direction === "usdcToYes" ? x - (outRaw - netIn) : x + netIn;
+  const yNew = direction === "usdcToYes" ? y + netIn : y - (outRaw - netIn);
+  if (xNew <= 0 || yNew <= 0 || L <= 0) return state.price;
+  return capitalPhi((yNew - xNew) / L);
 }
 
-/** Price-impact table for buying YES, in mUSDC. */
+/** The pool's price after a sell of YES or NO (pm_math.rs:554-573). */
+export function priceAfterSell(state: MarketState, direction: ImpactDirection, deltaIn: number): number {
+  const { x, y, lEff: L } = state;
+  const raw = direction === "yesToUsdc" ? (y - x - deltaIn) / L : (y - x + deltaIn) / L;
+  const z = Math.max(-Z_CLAMP, Math.min(Z_CLAMP, raw));
+  return capitalPhi(z);
+}
+
+/** Price-impact table for one trade direction. */
 export function priceImpactTable(
   market: MarketAccount,
+  direction: ImpactDirection = "usdcToYes",
   sizes = [1, 5, 25, 100],
   now = Math.floor(Date.now() / 1000),
 ): { rows: ImpactRow[]; price: number; poolUsdc: number } {
   const state = marketState(market, now);
   const rows: ImpactRow[] = [];
+  const isBuy = direction === "usdcToYes" || direction === "usdcToNo";
+  const unit = direction === "usdcToYes" ? "YES" : direction === "usdcToNo" ? "NO" : "mUSDC";
   for (const size of sizes) {
     const amountIn = size * 1e6;
     let quote;
     try {
-      quote = quoteSwap(market, "usdcToYes", amountIn, now);
+      quote = quoteSwap(market, direction, amountIn, now);
     } catch {
       continue; // resolved or expired: no trades to quote
     }
-    const netIn = amountIn - quote.fee;
+    const netIn = isBuy ? amountIn - quote.fee : amountIn;
+    const priceAfter = isBuy
+      ? priceAfterBuy(state, direction, quote.out, netIn)
+      : priceAfterSell(state, direction, amountIn);
     rows.push({
       sizeUsdc: size,
       outRaw: quote.out,
-      avgPrice: amountIn > 0 ? amountIn / quote.out : 0,
-      priceAfter: priceAfterBuy(state, quote.out, netIn),
+      // A buy pays mUSDC per token; a sell receives mUSDC per token sold.
+      avgPrice: isBuy ? amountIn / quote.out : quote.out / amountIn,
+      priceAfter,
       feeUsdc: quote.fee / 1e6,
+      unit,
     });
   }
-  return { rows, price: state.price, poolUsdc: state.lEff / 1e6 };
+  return {
+    rows,
+    price: state.price,
+    // The pool's VALUE, not L_eff (the LP panel shows the same number).
+    poolUsdc: poolValue(state.price, state.lEff) / 1e6,
+  };
 }

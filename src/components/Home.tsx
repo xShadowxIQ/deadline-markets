@@ -55,7 +55,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
         <h1>Will it <em>ship?</em></h1>
       </div>
       <div className="intro-copy">
-        <p>Turn public bounties and cross-team GitHub issues into markets. Price whether the work closes on time, with the full event history as evidence.</p>
+        <p>Turn public bounties and cross-team GitHub issues into markets. Price whether the work closes on time, with the issue&rsquo;s close/reopen history as evidence.</p>
         <a href="#how-it-works">See how resolution works <ArrowRight size={16} /></a>
       </div>
     </section>
@@ -69,7 +69,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
       </div>
       <ol className="judge-steps">
         <li><span>1</span><a href="#/market/202847948557821">Open the external demo market</a></li>
-        <li><span>2</span><p>Buy YES or NO with 1–5 mUSDC through PREDICT’s pm-AMM</p></li>
+        <li><span>2</span><p>Buy YES or NO with 5–25 mUSDC through PREDICT’s pm-AMM</p></li>
         <li><span>3</span><p>Open the Solscan transaction and the GitHub issue it prices</p></li>
       </ol>
       <div className="judge-links">
@@ -106,8 +106,8 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
     <section className="resolution-section" id="how-it-works">
       <div className="resolution-lead">
         <span className="eyebrow">NO VIBES-BASED SETTLEMENT</span>
-        <h2>The deadline is on-chain.<br />The receipt is on GitHub.</h2>
-        <p>Every market carries its own resolution rule. No admin panel, hidden database, or ambiguous question.</p>
+        <h2>The deadline is on-chain.<br />The evidence is on GitHub.</h2>
+        <p>Every market carries its own resolution rule. No admin panel, hidden database, or ambiguous question. The creator still signs the outcome — the app proposes it, it cannot force it.</p>
       </div>
       <ol className="resolution-steps">
         <li><span>01</span><div><strong>Link the work</strong><p>A public issue URL becomes <code>deadline:owner/repo#issue</code> in the market account.</p></div></li>

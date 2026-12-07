@@ -105,7 +105,9 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
           <div className="hero-meter"><span style={{ width: `${market.state.resolved && market.state.winner === "no" ? 0 : yes}%` }} /></div>
           <div className="hero-meter-labels"><span>YES · {yes.toFixed(1)}%</span><span>NO · {(100 - yes).toFixed(1)}%</span></div>
         </section>
+      </div>
 
+      <div className="detail-rest">
         <section className="activity-strip">
           <div className="section-label"><Radio size={15} /> PM-AMM ACTIVITY · READ FROM CHAIN</div>
           {activity ? <div className="activity-grid">
@@ -114,8 +116,11 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
             <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% mUSDC leg</small></div>
           </div> : activityStalled
-            ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. Trading and settlement still work.</p>
+            ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. The numbers below are the last ones we read; trades may fail until the endpoint recovers.</p>
             : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
+          {activity && activity.traders === 0 && activity.swaps > 0 && (
+            <p className="activity-note">Every swap on this market so far is the market creator&rsquo;s own — no outside wallet has traded it yet.</p>
+          )}
           <p className="activity-note">PREDICT charges 2% on the mUSDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
           {trades && trades.length > 0 ? <div className="trade-tape">
             <div className="trade-tape-head"><span>RECENT TRADES</span><span>{trades.length} latest</span></div>
@@ -146,7 +151,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
         {!market.state.resolved ? <ResolutionPanel market={market} client={wallet.client} publicKey={wallet.publicKey} onChanged={onChanged} /> : <section className="resolution-panel settled-proof">
           <span className="panel-kicker">VERIFIABLE SETTLEMENT</span><h3>The outcome is final on Solana.</h3>
           <p>The market account now records <strong>{market.state.winner?.toUpperCase()}</strong>. Winning outcome tokens can be redeemed for 1 mUSDC each.</p>
-          <div className="proof-links"><a href={solscanAccountUrl(market.pda.toBase58(), "devnet")} target="_blank" rel="noreferrer">Market account <ExternalLink size={14} /></a><a href={issueUrl} target="_blank" rel="noreferrer">GitHub receipt <ExternalLink size={14} /></a></div>
+          <div className="proof-links"><a href={solscanAccountUrl(market.pda.toBase58(), "devnet")} target="_blank" rel="noreferrer">Market account <ExternalLink size={14} /></a><a href={issueUrl} target="_blank" rel="noreferrer">GitHub issue <ExternalLink size={14} /></a></div>
         </section>}
 
         <section className="chain-facts">

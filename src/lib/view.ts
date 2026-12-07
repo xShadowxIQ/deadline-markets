@@ -28,5 +28,18 @@ export function friendlyError(error: unknown): string {
     return "GitHub denied the evidence request (403). No outcome was submitted. Confirm the issue is public, then retry or try another network.";
   }
   if (message.includes("429")) return "Devnet RPC is busy. Wait a moment and retry.";
-  return message.split("\n")[0].slice(0, 220);
+  // A failed READ is not a funding problem, and the raw message leaks a JS
+  // exception and a wallet address. Say what actually happened.
+  if (/failed to get balance|failed to fetch|network error|fetch failed/i.test(message)) {
+    return "Could not reach Solana devnet just now, so the wallet balance is unknown. Retry in a moment — nothing was spent.";
+  }
+  if (/User rejected the request|user rejected|rejected/i.test(message)) {
+    return "The request was rejected in your wallet.";
+  }
+  // Anything else: keep the message, but never a raw stack or a long RPC dump.
+  const firstLine = message.split("\n")[0].slice(0, 160);
+  if (/^(TypeError|ReferenceError|SyntaxError|Error):/.test(firstLine)) {
+    return "Something went wrong talking to Solana devnet. Retry in a moment.";
+  }
+  return firstLine;
 }

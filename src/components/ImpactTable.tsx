@@ -1,24 +1,30 @@
 import { useMemo } from "react";
 import type { DeadlineMarket } from "../lib/markets";
-import { priceImpactTable } from "../lib/impact";
+import { priceImpactTable, type ImpactDirection } from "../lib/impact";
 
 /**
  * "What a trade costs you here": the pm-AMM's realised price for a few sizes,
  * computed with the same curve and fee the program uses. It makes the cost of
  * size visible before the click, and it is the honest answer to "why this
  * curve": the impact is smooth and bounded, and the table says so in numbers.
+ *
+ * It follows the trade the visitor is actually looking at (buy/sell, YES/NO),
+ * so the pool's move in the table matches the quote above it.
  */
-export function ImpactTable({ market }: { market: DeadlineMarket }) {
+export function ImpactTable({ market, direction = "usdcToYes" }: { market: DeadlineMarket; direction?: ImpactDirection }) {
   const table = useMemo(() => {
     if (market.state.resolved || market.state.expired) return null;
     try {
-      return priceImpactTable(market.account);
+      return priceImpactTable(market.account, direction);
     } catch {
       return null;
     }
-  }, [market.account, market.state.resolved, market.state.expired]);
+  }, [market.account, market.state.resolved, market.state.expired, direction]);
 
   if (!table || table.rows.length === 0) return null;
+
+  const isBuy = direction === "usdcToYes" || direction === "usdcToNo";
+  const verb = isBuy ? "Buy" : "Sell";
 
   return (
     <details className="impact-table">
@@ -30,7 +36,7 @@ export function ImpactTable({ market }: { market: DeadlineMarket }) {
       <table>
         <thead>
           <tr>
-            <th>Buy</th>
+            <th>{verb}</th>
             <th>You get</th>
             <th>Avg price</th>
             <th>Pool moves to</th>
@@ -41,7 +47,7 @@ export function ImpactTable({ market }: { market: DeadlineMarket }) {
           {table.rows.map((row) => (
             <tr key={row.sizeUsdc}>
               <td>{row.sizeUsdc} mUSDC</td>
-              <td>{(row.outRaw / 1e6).toFixed(2)} YES</td>
+              <td>{(row.outRaw / 1e6).toFixed(2)} {row.unit}</td>
               <td>{(row.avgPrice * 100).toFixed(2)}%</td>
               <td>{(row.priceAfter * 100).toFixed(2)}%</td>
               <td>{row.feeUsdc.toFixed(2)}</td>

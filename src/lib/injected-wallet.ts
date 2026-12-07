@@ -38,7 +38,9 @@ export function detectInjectedProvider(scope: WalletWindow | undefined = typeof 
 
 /** Asks the injected wallet for permission and returns the address. */
 export async function connectInjectedWallet(provider: InjectedProvider): Promise<string> {
-  const response = await provider.connect({ onlyIfTrusted: true });
+  // No `onlyIfTrusted`: Phantom only auto-connects a dApp the visitor has
+  // already trusted, so a first visit would be refused instead of prompted.
+  const response = await provider.connect();
   const address = response?.publicKey?.toString() ?? provider.publicKey?.toString();
   if (!address) throw new Error("The wallet did not return a public key.");
   return address;

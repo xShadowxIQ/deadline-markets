@@ -84,7 +84,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
     </div>
     <p className="traction-note">
       <ShieldCheck size={14} /> Only successful swap instructions from wallets that are not the market creator count as traction. Failed transactions and our own trades are excluded and shown separately — never rounded up.
-      <a href={TRACTION_ARTIFACT} target="_blank" rel="noreferrer">Full audit <ExternalLink size={13} /></a>
+      <a href={TRACTION_ARTIFACT} target="_blank" rel="noreferrer">Full report (JSON) <ExternalLink size={13} /></a>
     </p>
   </section>;
 }

@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { ExternalLink, FlaskConical, Github, Plus } from "lucide-react";
 import { fetchIssueResolution } from "../lib/github-api";
 import { parseGitHubIssue } from "../lib/github";
+import { parseUtcDeadline } from "../lib/utc-deadline";
 import { deadlinePresets, simulateOutcome } from "../lib/simulator";
 import type { SimulationResult } from "../lib/simulator";
 import { friendlyError } from "../lib/view";
@@ -58,13 +59,17 @@ export function RuleSimulator({ defaultIssueUrl, onCreateMarket }: { defaultIssu
     }
     let deadlineTs: number | null = null;
     if (deadlineChoice === "custom") {
-      const parsed = Date.parse(customInput);
-      deadlineTs = Number.isNaN(parsed) ? null : Math.floor(parsed / 1000);
+      // The field says UTC, so parse it as UTC: Date.parse would read a
+      // zone-less value as local time and shift the verdict.
+      deadlineTs = parseUtcDeadline(customInput);
     } else {
       deadlineTs = presets.find((preset) => preset.id === deadlineChoice)?.deadlineTs ?? null;
     }
     if (deadlineTs === null) {
-      setError("Pick a deadline, or type a date and time");
+      setError(deadlineChoice === "custom"
+        ? "Type the deadline in UTC, like 2026-12-31T23:59"
+        : "Pick a deadline, or type a date and time");
+      setResult(null); // never leave a stale verdict next to an error
       return;
     }
 

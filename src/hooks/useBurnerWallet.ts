@@ -120,23 +120,38 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     };
   }, [connection, external, keypair]);
 
+  // A stable PublicKey: minting a new one every render re-fires the
+  // position and balance effects on every tick.
+  const externalPublicKey = useMemo(
+    () => (external ? new PublicKey(external.address) : null),
+    [external],
+  );
+
   /** Re-read balances (call after a trade). Never throws: a rate-limited RPC
    *  should not break the page, it just leaves the last known balance. */
   const refresh = useCallback(async () => {
-    const owner = external ? new PublicKey(external.address) : keypair?.publicKey;
+    const owner = externalPublicKey ?? keypair?.publicKey;
     if (!owner) return;
     try {
       setBalances(await getBalances(connection, owner));
     } catch {
       // keep the previous balances
     }
-  }, [connection, external, keypair]);
+  }, [connection, externalPublicKey, keypair]);
 
   /**
    * Fund the wallet only when the visitor wants to trade. Returns whether the
    * wallet is usable afterwards.
    */
   const fundIfNeeded = useCallback(async (): Promise<boolean> => {
+    // A visitor's own wallet is never topped up from the shared faucet: it
+    // holds their own SOL and mUSDC, and the faucet claim would be for a key
+    // that never signs.
+    if (external) {
+      setError(null);
+      setStatus("ready");
+      return true;
+    }
     if (!keypair) return false;
     // A throttled balance read must not look like an empty wallet. If we last
     // saw this wallet funded, trust that. If we could not read it at all, let
@@ -171,7 +186,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
       setStatus("error");
       return false;
     }
-  }, [balances, connection, keypair]);
+  }, [balances, connection, external, keypair]);
 
   const retryFunding = useCallback(async () => {
     if (!keypair) return;
@@ -195,7 +210,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   }, [connection, keypair]);
 
   return {
-    publicKey: external ? new PublicKey(external.address) : keypair?.publicKey ?? null,
+    publicKey: externalPublicKey ?? keypair?.publicKey ?? null,
     externalAddress: external?.address ?? null,
     externalAvailable,
     connectExternalWallet,
