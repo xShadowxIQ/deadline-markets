@@ -29,8 +29,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
     <h1>Will it <em>ship?</em><br/>Prediction markets for GitHub deadlines.</h1>
     <p>Any public GitHub issue becomes a YES/NO market on PREDICT's pm-AMM, settled by the issue's own close/reopen history.</p>
     <div class="row">
-      <div class="stat"><b>buildMarket → swap</b><span>real pm-AMM trades</span></div>
-      <div class="stat"><b>provide liquidity</b><span>LP panel · dC_t accrual</span></div>
+      <div class="stat"><b>2 external markets</b><span>a PREDICT issue · a Solana SIMD</span></div>
+      <div class="stat"><b>proved in a browser</b><span>real create + real swap</span></div>
       <div class="stat"><b>${traction.uniqueThirdPartyWallets} third-party wallets</b><span>measured on-chain</span></div>
     </div>
   </div>
