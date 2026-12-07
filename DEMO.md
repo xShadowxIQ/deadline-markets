@@ -1,45 +1,37 @@
 # Demo recording
 
-**Published cut:** 17 seconds, real public app and real devnet transactions. No mock chain state. The MP4 ends on the resolved YES market and its claim link.
+**Published cut:** 90 seconds, built from individually verified frames of the live app (per-second QC: zero
+blank seconds — `artifacts/deadline-demo-v3-qc.json`).
 
-[Download the MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.0.0/deadline-demo.mp4)
+[Download the MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4)
+· [release v1.8.0](https://github.com/xShadowxIQ/deadline-markets/releases/tag/v1.8.0)
 
-## Narration and shots
+An earlier 17-second cut (v1.0.0, `deadline-demo.mp4`) still exists in the release history; this file
+describes the current one.
 
-1. **0:00–0:06 — Problem and product**
-   - Shot: Deadline home with the open and resolved markets.
-   - “Deadline turns a GitHub issue into a market on whether the work ships on time.”
+## Shots
 
-2. **0:06–0:15 — Solana-native market**
-   - Shot: Open the seven-day issue #2 market; highlight the issue identity, live probability, deadline, and trade quote.
-   - “The issue and deadline live in the PREDICT market account. Its pm-AMM supplies instant YES and NO liquidity.”
+1. **Problem and product** — the board, the hero, and what a GitHub deadline has to do with a price.
+2. **Why Solana, why the pm-AMM** — public market state, pooled liquidity, uniform loss-versus-rebalancing,
+   `L_t = L₀√(T−t)`, and the honest caveat about one-off surprises.
+3. **The board** — three open markets, two of them on issues we do not control.
+4. **Live traction** — decoded from chain, with our own trades excluded and labelled.
+5. **The external market** — `sparkfun-labs/pm-amm#12`, the rule, and an exact pm-AMM quote.
+6. **Live pm-AMM activity** — the swap tape read from chain.
+7. **Liquidity** — pool value, expected daily LVR, LP shares, and the permissionless `dC_t` accrual.
+8. **The rule simulator** — any issue's close/reopen history replayed against a date, with the events it counted.
+9. **The simulator's create action** — one click from a simulated issue to a prefilled market form.
+10. **Settlement** — a resolved market with its on-chain outcome and explorer links.
+11. **The proof** — the live create, trade, liquidity-deposit and resolution receipts.
+12. **The caveat and the CTA** — creator-submitted resolution, devnet only, and where to go next.
 
-3. **0:15–0:27 — Real trade**
-   - Shot: Buy 1 mUSDC of NO in the open market. Show the confirmed toast and Solscan transaction link.
-   - “This is a real devnet swap with an exact quote and a one-percent slippage bound—not a simulated interface.”
+## What is proven on camera
 
-4. **0:27–0:38 — Evidence and resolution**
-   - Shot: Issue #1’s closed GitHub receipt, then the resolved YES market.
-   - “After expiry, Deadline replays every close and reopen event through the exact on-chain deadline. The creator sees the verdict before signing it.”
-
-5. **0:38–0:48 — Settlement and proof**
-   - Shot: Resolved YES view and chain account links. Show `artifacts/devnet-e2e.json` if useful.
-   - “Winning tokens settle for one mUSDC each. The integration proof records create, trade, resolve, and claim signatures.”
-
-6. **0:48–0:55 — Close**
-   - Shot: Home and public repository.
-   - “Deadline is open source, static, and uses disclosed PREDICT components. Try the live devnet app.”
-
-## Honest limitation to mention if time permits
-
-“Resolution is evidence-guided, not yet trustless: PREDICT’s creator authority can bypass the UI. The next milestone is a bonded dispute adapter.”
-
-## Reproduce
-
-After `artifacts/devnet-e2e.json` exists:
-
-```bash
-npm run record:demo
-```
-
-The script imports the devnet-only integration wallet into the browser context, records the public app with Playwright, performs one real 1 mUSDC trade on issue #2, and saves the video under `artifacts/`.
+- The create flow: a real browser on the deployed app previewed a live GitHub issue and created market
+  `66488752408300` on devnet (`artifacts/create-flow-live.json`).
+- The trade: a real Buy YES click produced a confirmed swap —
+  `5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN`
+  (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction;
+  `artifacts/trade-path-live.json`).
+- The liquidity deposit: 10 mUSDC credited **+10.197 LP shares**, read back from chain
+  (`artifacts/lp-proof.json`).
