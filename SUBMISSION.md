@@ -55,6 +55,8 @@ The wedge is on the sponsor’s own list: PREDICT’s builder brief names, under
 
 PREDICT’s pm-AMM prices binary outcome tokens with **uniform loss-versus-rebalancing**: an LP’s expected loss to arbitrage stays a constant fraction of pool value at any price. The dynamic schedule `Lₜ = L₀√(T−t)` withdraws liquidity as expiry nears, so expected pool value decays linearly instead of collapsing, and the withdrawn liquidity is released to LPs continuously.
 
+**And the shape is shown in numbers, not adjectives:** every market page carries a live price-impact table — 1 / 5 / 25 / 100 mUSDC, the realised average price, where the pool lands, and the fee — computed with the program's own curve and fee from that market's reserves. The impact grows smoothly with size and the price stays inside 0–100%, which is exactly the property a deadline market needs: a trader's forecast can move, but it cannot run away from the pool.
+
 - **vs. order books:** each market is one GitHub issue; an order book needs someone to quote the other side, while the pm-AMM fills both sides instantly from pooled liquidity.
 - **vs. constant-product AMMs:** Uniswap-style curves are a poor fit for tokens that pay $1 or $0—LPs bleed value unevenly and nearly always lose everything at expiry.
 - **vs. LMSR:** Hanson-style scoring rules price a state from a scalar pool; they do not give binary outcome tokens continuous two-sided LP liquidity that earns a fee while the market runs.
