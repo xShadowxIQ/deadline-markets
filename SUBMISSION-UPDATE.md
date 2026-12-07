@@ -8,7 +8,7 @@ only fields that need replacing if you want the entry to match the current build
 
 | Field | Old | New |
 |---|---|---|
-| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4` |
+| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.9.0/deadline-demo-v3.mp4` |
 | Source | unchanged | `https://github.com/xShadowxIQ/deadline-markets` |
 | App | unchanged | `https://xshadowxiq.github.io/deadline-markets/` |
 
@@ -22,7 +22,7 @@ only fields that need replacing if you want the entry to match the current build
 | Claim | Old | New |
 |---|---|---|
 | Tests | 63 | **100** unit and component tests |
-| Video length | 89 seconds | **90 seconds** |
+| Video length | 89 seconds | **95 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **6 swaps / 10.89 mUSDC / 0.218 mUSDC fees** |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
 

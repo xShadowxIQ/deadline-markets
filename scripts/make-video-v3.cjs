@@ -68,6 +68,7 @@ const frameShots = [
   { file: "01-board.png", duration: 4, caption: "Three open markets, two of them on issues we don't control" },
   { file: "01b-traction.png", duration: 5, caption: "Live traction, decoded from chain — our own trades excluded" },
   { file: "02-market.png", duration: 5, caption: "sparkfun-labs/pm-amm#12 — a market we don't control" },
+  { file: "02b-impact.png", duration: 5, caption: "What a trade costs here — the pm-AMM's curve, in numbers" },
   { file: "03-activity.png", duration: 3, caption: "Live pm-AMM activity read from chain" },
   { file: "04-liquidity.png", duration: 5, caption: "Provide liquidity: pool value, daily LVR, dC_t accrual" },
   { file: "05-simulator.png", duration: 6, caption: "Test the rule on any issue — verdict and the events it counted" },

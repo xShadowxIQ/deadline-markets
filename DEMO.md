@@ -1,10 +1,10 @@
 # Demo recording
 
-**Published cut:** 90 seconds, built from individually verified frames of the live app (per-second QC: zero
+**Published cut:** 95 seconds, built from individually verified frames of the live app (per-second QC: zero
 blank seconds — `artifacts/deadline-demo-v3-qc.json`).
 
-[Download the MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4)
-· [release v1.8.0](https://github.com/xShadowxIQ/deadline-markets/releases/tag/v1.8.0)
+[Download the MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.9.0/deadline-demo-v3.mp4)
+· [release v1.9.0](https://github.com/xShadowxIQ/deadline-markets/releases/tag/v1.9.0)
 
 An earlier 17-second cut (v1.0.0, `deadline-demo.mp4`) still exists in the release history; this file
 describes the current one.

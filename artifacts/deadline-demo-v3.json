@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T03:56:57.951Z",
+  "generatedAt": "2026-12-07T10:12:05.115Z",
   "output": "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-demo-v3.mp4",
-  "durationSeconds": 90,
+  "durationSeconds": 95,
   "segments": [
     "01-title.mp4",
     "02-problem.mp4",
@@ -11,6 +11,7 @@
     "01-board.mp4",
     "01b-traction.mp4",
     "02-market.mp4",
+    "02b-impact.mp4",
     "03-activity.mp4",
     "04-liquidity.mp4",
     "05-simulator.mp4",

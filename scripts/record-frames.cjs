@@ -81,6 +81,19 @@ const report = { appUrl: APP_URL, frames: [], pageErrors: [], checks: {} };
     report.checks.externalIssueVisible = (await page.locator("body").innerText()).includes("sparkfun-labs/pm-amm#12");
     await shoot("02-market", "External issue market with the pm-AMM quote");
 
+    // 2b. The price-impact table: the pm-AMM's shape in numbers.
+    const impact = page.locator(".impact-table").first();
+    if (await impact.count()) {
+      await impact.scrollIntoViewIfNeeded();
+      await page.locator(".impact-table summary").first().click();
+      await page.waitForTimeout(900);
+      report.checks.impactTableVisible = await impact.isVisible();
+      report.impactText = (await impact.innerText()).replace(/\n+/g, " · ");
+      await impact.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600);
+      await shoot("02b-impact", "Live price-impact table: what a trade costs at each size");
+    }
+
     // 3. Chain-derived activity.
     await page.locator(".activity-strip").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1200);
