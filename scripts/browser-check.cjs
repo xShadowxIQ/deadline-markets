@@ -55,15 +55,10 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".home-intro").waitFor();
     if (process.env.SIMULATE_FAUCET_CAP === "1") {
       // The wallet funds on demand, so the simulated cap only bites after a
-      // funding attempt: ask for one, then expect the fallback banner.
-      await page.goto(`${APP_URL}#/market/202847948557821`, { waitUntil: "domcontentloaded" });
-      await page.locator(".trade-panel").waitFor();
+      // funding attempt: ask for one from the strip, then expect the banner.
       const fundButton = page.getByRole("button", { name: /fund my test wallet now/i });
-      if (await fundButton.count()) {
-        await fundButton.first().click();
-      } else {
-        await page.getByRole("button", { name: /^Buy YES$/ }).click();
-      }
+      await fundButton.first().waitFor({ timeout: 60_000 });
+      await fundButton.first().click();
       await page.locator(".network-banner").waitFor({ timeout: 90_000 });
     }
     report.checks.publicAppRendered = await page.locator("h1").first().innerText();
@@ -180,15 +175,10 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".home-intro").waitFor();
     if (process.env.SIMULATE_FAUCET_CAP === "1") {
       // The wallet funds on demand, so the simulated cap only bites after a
-      // funding attempt: ask for one, then expect the fallback banner.
-      await page.goto(`${APP_URL}#/market/202847948557821`, { waitUntil: "domcontentloaded" });
-      await page.locator(".trade-panel").waitFor();
+      // funding attempt: ask for one from the strip, then expect the banner.
       const fundButton = page.getByRole("button", { name: /fund my test wallet now/i });
-      if (await fundButton.count()) {
-        await fundButton.first().click();
-      } else {
-        await page.getByRole("button", { name: /^Buy YES$/ }).click();
-      }
+      await fundButton.first().waitFor({ timeout: 60_000 });
+      await fundButton.first().click();
       await page.locator(".network-banner").waitFor({ timeout: 90_000 });
     }
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -219,15 +209,10 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.locator(".home-intro").waitFor();
     if (process.env.SIMULATE_FAUCET_CAP === "1") {
       // The wallet funds on demand, so the simulated cap only bites after a
-      // funding attempt: ask for one, then expect the fallback banner.
-      await page.goto(`${APP_URL}#/market/202847948557821`, { waitUntil: "domcontentloaded" });
-      await page.locator(".trade-panel").waitFor();
+      // funding attempt: ask for one from the strip, then expect the banner.
       const fundButton = page.getByRole("button", { name: /fund my test wallet now/i });
-      if (await fundButton.count()) {
-        await fundButton.first().click();
-      } else {
-        await page.getByRole("button", { name: /^Buy YES$/ }).click();
-      }
+      await fundButton.first().waitFor({ timeout: 60_000 });
+      await fundButton.first().click();
       await page.locator(".network-banner").waitFor({ timeout: 90_000 });
     }
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));

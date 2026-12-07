@@ -124,6 +124,12 @@ export default function App() {
 
   return <div className="app-shell">
     <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
+    {wallet.status === "unfunded" && (
+      <div className="funding-strip">
+        <span>Your temporary devnet test wallet is not funded yet — your first trade funds it automatically from the faucet.</span>
+        <button className="button button-small" onClick={() => void wallet.retryFunding()}>Fund my test wallet now</button>
+      </div>
+    )}
     {((wallet.status === "error" || wallet.status === "funding") && wallet.error) ? (
       <FundingBanner
         message={wallet.error ?? ""}
