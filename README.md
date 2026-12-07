@@ -178,6 +178,12 @@ npm run build     # strict TypeScript + production Vite build
 npm run test:browser # live public UI, real GitHub preview, desktop + mobile
 TEST_CREATE_RACE=1 SKIP_SCREENSHOTS=1 npm run test:local # bounded local regression harness
 npm run test:devnet  # live create → trade → resolve → claim (uses devnet faucet)
+
+node scripts/judge-path-check.cjs      # every judge-facing surface, live chain reads (25 checks)
+node scripts/docs-number-audit.cjs     # every number in the docs against the artifacts
+node scripts/upstream-count-audit.cjs  # the instruction/test counts we quote from PREDICT
+node scripts/outreach-link-check.cjs   # every link in the public outreach kit
+node scripts/link-check.cjs            # every link in the docs and the live app
 ```
 
 The latest public UI reports are in `artifacts/browser-check.json`, `artifacts/browser-faucet-check.json`, and `artifacts/browser-race-check.json`. They cover the trust disclosures, exact mobile widths, faucet-cap recovery, and stale-preview race.
