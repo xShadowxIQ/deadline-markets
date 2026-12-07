@@ -193,6 +193,19 @@ function step(name, ok, detail) {
       settledShot = await shoot("08-settled");
     }
 
+    // 8b. With the chain unreachable, the market page must still be useful.
+    {
+      const offline = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await offline.route("**api.devnet.solana.com/**", (route) => route.abort());
+      await offline.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
+      await offline.waitForTimeout(9000);
+      const offlineText = (await offline.locator("body").innerText()).replace(/\n+/g, " · ");
+      step("market page survives an unreachable chain", /deadline:sparkfun-labs\/pm-amm#12/.test(offlineText), offlineText.slice(0, 110));
+      step("offline market page still shows the GitHub evidence", /deposit_liquidity/i.test(offlineText) && /OPEN/i.test(offlineText));
+      step("offline market page states the trust boundary", /Trust boundary/i.test(offlineText));
+      await offline.close();
+    }
+
     // 9. Public API
     const apiResponse = await fetch(API_URL);
     const api = await apiResponse.json();
