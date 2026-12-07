@@ -17,11 +17,30 @@ only fields that need replacing if you want the entry to match the current build
 > The judge's first click is proven: a real browser on the deployed app clicked Buy YES on the external
 > market and produced a confirmed swap (`5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN`, `err: null`), verified on devnet.
 
+## 2b. If you want to replace the short description
+
+The description below folds in the strongest facts proven since you submitted. It is 610 characters,
+which fits the field the current copy uses (896) — and leaves room if the form counts differently.
+
+```
+Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market on PREDICT's pm-AMM. The rule lives on-chain as deadline:owner/repo#issue; GitHub's close/reopen history proposes the outcome at expiry. A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds. Two of six live markets are external (a PREDICT issue, a Solana SIMD). Our quotes are pinned to the program's source, and market creation, trading and settlement are proven on devnet. Devnet only; test funds have no value.
+
+Live: https://xshadowxiq.github.io/deadline-markets/
+```
+
+**Tighter (463 characters), if the field is stricter still:**
+
+```
+Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market on PREDICT's pm-AMM. The rule lives on-chain as deadline:owner/repo#issue; GitHub's close/reopen history proposes the outcome at expiry. A rule simulator replays any issue's history against a date so a judge can check the rule in 15 seconds. Two of six live markets are external. Devnet only; test funds have no value.
+
+Live: https://xshadowxiq.github.io/deadline-markets/
+```
+
 ## 3. Numbers to update
 
 | Claim | Old | New |
 |---|---|---|
-| Tests | 63 | **115** unit and component tests |
+| Tests | 63 | **122** unit and component tests |
 | Video length | 89 seconds | **95 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **6 swaps / 10.89 mUSDC / 0.218 mUSDC fees** |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
