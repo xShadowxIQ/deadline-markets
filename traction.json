@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T03:16:13.822Z",
+  "generatedAt": "2026-12-07T03:48:29.309Z",
   "network": "devnet",
   "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
   "excludedWallets": [
@@ -27,6 +27,12 @@
       "marketId": "202847948557821",
       "pda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
       "issue": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
+    },
+    {
+      "marketId": "66488752408300",
+      "pda": "BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ",
+      "issue": "https://github.com/solana-foundation/solana-improvement-documents/issues/747",
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
     },
     {
