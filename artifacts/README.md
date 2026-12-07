@@ -43,8 +43,9 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`sponsor-app-listing.json`](sponsor-app-listing.json) | Proof that our markets are reachable from PREDICT's own devnet front end: we intercept the sponsor app's own `getProgramAccounts` call for the pm-AMM program and find all four of our live market PDAs in the account set it fetched (12,316 accounts). Their app has no internal market API, so our markets are in its list by construction. |
 | [`connect-wallet-check.json`](connect-wallet-check.json) | A real browser on the deployed app with a fake injected wallet: the **Connect wallet** button appears, the pill switches to the connected address, and **Use burner wallet** switches the burner back — no page errors. |
 | [`impact-table-live.json`](impact-table-live.json) | The live market page's price-impact table read from the deployed app: 1 / 5 / 25 / 100 mUSDC with the realised average price, where the pool lands, and the fee — no page errors. |
+| `upstream-count-audit` | `node scripts/upstream-count-audit.cjs` — checks the instruction and test counts we quote from PREDICT against the upstream source and README, so our README cannot drift out of sync with the program. |
 | [`rules-check.json`](rules-check.json) | The official rules re-read from the hackathon page, with each stated requirement and how our entry satisfies it (and the current counts: 289 submissions, 1,708 registered, closing Dec 8 4pm ET). |
-| [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 39 links, 0 broken. Explorer links that block scripts are verified on devnet instead. |
+| [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 42 links, 0 broken. Explorer links that block scripts are verified on devnet instead. |
 | [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
 | [`simulator-live.json`](simulator-live.json) | The rule simulator against the real GitHub API: open issue → NO, closed issue after its close → YES, the same issue at a deadline before its close → NO marked *after the deadline — not counted*. |
 | [`simulator-funnel-live.json`](simulator-funnel-live.json) / [`simulator-to-market.png`](simulator-to-market.png) | One click from a simulated issue to a market form prefilled with it. |
@@ -68,6 +69,7 @@ change to the traction report, the market count or the test suite.
 node scripts/traction-report.cjs        # -> artifacts/traction.json
 node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
+node scripts/upstream-count-audit.cjs       # -> checks the instruction/test counts we quote from PREDICT
 node scripts/rules-check.cjs              # -> artifacts/rules-check.json (requirements vs. our entry)
 node scripts/publish-markets-api.cjs     # -> public/markets.json + artifacts/markets.json
 node scripts/judge-path-check.cjs        # -> artifacts/judge-path-report.json (+ screenshots)

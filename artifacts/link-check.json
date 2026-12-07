@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T13:53:34.477Z",
+  "generatedAt": "2026-12-07T14:37:29.638Z",
   "checked": 42,
   "broken": 0,
   "results": [
@@ -81,6 +81,24 @@
       "docs": [
         "README.md",
         "SUBMISSION-FORM.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/16",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
         "OUTREACH.md"
       ]
     },
@@ -188,14 +206,6 @@
       ]
     },
     {
-      "url": "https://github.com/sparkfun-labs/pm-amm",
-      "status": 200,
-      "note": "text/html; charset=utf-8",
-      "docs": [
-        "README.md"
-      ]
-    },
-    {
       "url": "https://hackathons.solana.com/hackathons/perps-and-prediction-markets",
       "status": 200,
       "note": "text/html; charset=utf-8",
@@ -222,16 +232,6 @@
         "README.md",
         "SUBMISSION.md",
         "JUDGING-SCORECARD.md",
-        "OUTREACH.md"
-      ]
-    },
-    {
-      "url": "https://github.com/sparkfun-labs/pm-amm/issues/16",
-      "status": 200,
-      "note": "text/html; charset=utf-8",
-      "docs": [
-        "README.md",
-        "SUBMISSION.md",
         "OUTREACH.md"
       ]
     },
