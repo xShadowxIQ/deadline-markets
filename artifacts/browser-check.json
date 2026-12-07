@@ -2,7 +2,7 @@
   "appUrl": "http://127.0.0.1:4173/",
   "checks": {
     "publicAppRendered": "Will it ship?",
-    "openMarketVisible": "sparkfun-labs/pm-amm#12\nWill it close by Dec 12, 2026, 04:37 PM UTC?\nMARKET #202847948557821\n50%\nYES\nYES 50%\nNO 50%\nTIME LEFT\n5d 18h",
+    "openMarketVisible": "xShadowxIQ/deadline-markets#2\nWill it close by Dec 11, 2026, 08:12 PM UTC?\nMARKET #161751696497201\n49%\nYES\nYES 49%\nNO 51%\nTIME LEFT\n4d 19h",
     "resolvedYesMarketVisible": true,
     "desktopHasNoOverflow": true,
     "judgePathLink": true,
