@@ -4,6 +4,8 @@ Everything below is ready to copy into the official form. The form is login-gate
 
 **Choose these tracks/bounties:** `Main track` **and** `Best use of the pm-AMM by PREDICT`.
 
+**Already submitted?** Only the fields that changed are in [`SUBMISSION-UPDATE.md`](SUBMISSION-UPDATE.md) — video URL, test count, the live trade proof, and the explicit "built during the hackathon" sentence. Everything below is the full copy.
+
 ---
 
 ## Project name
