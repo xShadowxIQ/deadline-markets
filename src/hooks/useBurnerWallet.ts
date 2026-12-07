@@ -33,8 +33,8 @@ import {
 export type BurnerStatus = "loading" | "funding" | "ready" | "unfunded" | "error";
 
 /** A wallet is usable when it can pay fees and buy at least a small amount. */
-export function isFunded(balances: Balances | null): boolean {
-  return Boolean(balances && balances.sol >= LOW.sol && balances.usdc >= LOW.usdc);
+export function isFunded(balances: Balances | null, needUsdc = LOW.usdc): boolean {
+  return Boolean(balances && balances.sol >= LOW.sol && balances.usdc >= needUsdc);
 }
 
 export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}) {
@@ -143,7 +143,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
    * Fund the wallet only when the visitor wants to trade. Returns whether the
    * wallet is usable afterwards.
    */
-  const fundIfNeeded = useCallback(async (): Promise<boolean> => {
+  const fundIfNeeded = useCallback(async (needUsdc = LOW.usdc): Promise<boolean> => {
     // A visitor's own wallet is never topped up from the shared faucet: it
     // holds their own SOL and mUSDC, and the faucet claim would be for a key
     // that never signs.
@@ -163,7 +163,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
       setStatus("ready");
       return true;
     }
-    if (isFunded(current)) {
+    if (isFunded(current, needUsdc)) {
       if (fresh) setBalances(fresh);
       setError(null);
       setStatus("ready");
@@ -173,7 +173,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     try {
       const result = await ensureFunded(connection, keypair.publicKey);
       setBalances(result.balances);
-      if (result.fund && !result.fund.funded && !isFunded(result.balances)) {
+      if (result.fund && !result.fund.funded && !isFunded(result.balances, needUsdc)) {
         setError(result.fund.reason);
         setStatus("error");
         return false;

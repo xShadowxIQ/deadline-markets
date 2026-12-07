@@ -68,7 +68,8 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
     onTradingChange?.(true);
     try {
       // First trade funds the burner wallet; browsing never does.
-      const funded = await wallet.fundIfNeeded();
+      const needed = mode === "buy" ? Math.max(rawAmount / 1e6, 0) : 0;
+      const funded = await wallet.fundIfNeeded(needed);
       if (!funded) {
         setError("Your test wallet could not be funded. Use the banner above to retry, or copy the address and fund it from the devnet faucets.");
         return;

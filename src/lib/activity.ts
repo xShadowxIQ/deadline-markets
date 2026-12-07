@@ -45,10 +45,10 @@ export const DEFAULT_SIGNATURE_LIMIT = 12;
 export const SWAP_FEE_RATE = 0.02;
 
 const DIRECTION_LABELS: Record<string, string> = {
-  usdcToYes: "USDC → YES",
-  usdcToNo: "USDC → NO",
-  yesToUsdc: "YES → USDC",
-  noToUsdc: "NO → USDC",
+  usdcToYes: "mUSDC → YES",
+  usdcToNo: "mUSDC → NO",
+  yesToUsdc: "YES → mUSDC",
+  noToUsdc: "NO → mUSDC",
   yesToNo: "YES → NO",
   noToYes: "NO → YES",
 };

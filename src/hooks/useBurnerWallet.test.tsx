@@ -70,6 +70,16 @@ describe("burner wallet resilience", () => {
     expect(ensureFunded).not.toHaveBeenCalled();
   });
 
+  it("only needs the mUSDC the trade actually costs", async () => {
+    // A wallet with 6 mUSDC can still trade 5 mUSDC: the floor follows the
+    // trade size, so we must not ask the faucet for a flat 10.
+    getBalances.mockResolvedValue({ sol: 0.2, usdc: 6 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.status).toBe("unfunded"));
+    await expect(result.current.fundIfNeeded(5)).resolves.toBe(true);
+    expect(ensureFunded).not.toHaveBeenCalled();
+  });
+
   it("asks the faucet only when the visitor wants to trade", async () => {
     getBalances.mockResolvedValue({ sol: 0, usdc: 0 });
     ensureFunded.mockResolvedValue({ balances: { sol: 0.2, usdc: 1000 }, fund: { funded: true, signature: "sig", usdc: 1000, sol: 0.2 } });

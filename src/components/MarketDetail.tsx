@@ -109,7 +109,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
 
       <div className="detail-rest">
         <section className="activity-strip">
-          <div className="section-label"><Radio size={15} /> PM-AMM ACTIVITY · READ FROM CHAIN</div>
+          <div className="section-label"><Radio size={15} /> PM-AMM ACTIVITY · {activityStalled ? "LAST READ, NOT LIVE" : "READ FROM CHAIN"}</div>
           {activity ? <div className="activity-grid">
             <div><span>Traders</span><strong>{activity.traders}</strong><small>creator excluded</small></div>
             <div><span>Swaps</span><strong>{activity.swaps}</strong><small>successful</small></div>

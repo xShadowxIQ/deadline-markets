@@ -160,9 +160,9 @@ describe("trade tape", () => {
     ]);
     expect(trades).toHaveLength(2);
     expect(trades[0].at).toBe(new Date(2_000 * 1000).toISOString());
-    expect(trades[0].label).toBe("YES → USDC");
+    expect(trades[0].label).toBe("YES → mUSDC");
     expect(trades[0].size).toBeCloseTo(0.5, 6);
-    expect(trades[1].label).toBe("USDC → YES");
+    expect(trades[1].label).toBe("mUSDC → YES");
     expect(trades[1].size).toBeCloseTo(1, 6);
   });
 
