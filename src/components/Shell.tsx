@@ -10,11 +10,17 @@ export function Logo() {
   </a>;
 }
 
-export function Header({ onCreate, wallet, balance, status }: {
+export function Header({ onCreate, wallet, balance, status, canConnectWallet, onConnectWallet, connectedWallet, onDisconnectWallet }: {
   onCreate: () => void;
   wallet: string | null;
   balance: number | null;
   status: string;
+  /** True when the visitor has a browser wallet we could use instead. */
+  canConnectWallet?: boolean;
+  onConnectWallet?: () => void;
+  /** True when a visitor's own wallet is in use (not the burner). */
+  connectedWallet?: boolean;
+  onDisconnectWallet?: () => void;
 }) {
   return <header className="site-header">
     <Logo />
@@ -22,11 +28,14 @@ export function Header({ onCreate, wallet, balance, status }: {
       <a className="icon-link" href="https://github.com/xShadowxIQ/deadline-markets" target="_blank" rel="noreferrer" aria-label="Source code">
         <Github size={19} />
       </a>
-      <div className={`wallet-pill ${status === "ready" ? "is-ready" : ""}`} title="Temporary browser wallet on Solana devnet">
+      <div className={`wallet-pill ${status === "ready" ? "is-ready" : ""}`} title={connectedWallet ? "Your own Solana devnet wallet" : "Temporary browser wallet on Solana devnet"}>
         <Wallet size={15} />
         <span>{wallet ? shortKey(wallet) : "Preparing wallet"}</span>
         {balance !== null && <strong>{balance.toFixed(1)} mUSDC</strong>}
       </div>
+      {connectedWallet
+        ? <button className="wallet-connect" onClick={onDisconnectWallet} title="Switch back to the temporary burner wallet">Use burner wallet</button>
+        : canConnectWallet && <button className="wallet-connect" onClick={onConnectWallet} title="Use your own Solana devnet wallet instead of the temporary one">Connect wallet</button>}
       <button className="button button-primary create-top" onClick={onCreate}><Plus size={17} /> New market</button>
     </div>
   </header>;

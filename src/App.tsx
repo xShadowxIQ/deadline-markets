@@ -123,7 +123,16 @@ export default function App() {
   };
 
   return <div className="app-shell">
-    <Header onCreate={() => setCreating(true)} wallet={wallet.publicKey?.toBase58() ?? null} balance={wallet.balances?.usdc ?? null} status={wallet.status} />
+    <Header
+      onCreate={() => setCreating(true)}
+      wallet={wallet.publicKey?.toBase58() ?? null}
+      balance={wallet.balances?.usdc ?? null}
+      status={wallet.status}
+      canConnectWallet={wallet.externalAvailable}
+      connectedWallet={Boolean(wallet.externalAddress)}
+      onConnectWallet={() => void wallet.connectExternalWallet()}
+      onDisconnectWallet={wallet.disconnectExternalWallet}
+    />
     {wallet.status === "unfunded" && (
       <div className="funding-strip">
         <span>Your temporary devnet test wallet is not funded yet — your first trade funds it automatically from the faucet.</span>

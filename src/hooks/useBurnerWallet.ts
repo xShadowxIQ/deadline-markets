@@ -9,7 +9,7 @@
  * See burner.ts for the DEVNET-ONLY caveat.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Connection, Keypair } from "@solana/web3.js";
+import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { friendlyError } from "../lib/view";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import {
@@ -24,6 +24,11 @@ import {
   loadOrCreateBurner,
   resetBurner,
 } from "../lib/burner";
+import {
+  connectInjectedWallet,
+  createInjectedClient,
+  detectInjectedProvider,
+} from "../lib/injected-wallet";
 
 export type BurnerStatus = "loading" | "funding" | "ready" | "unfunded" | "error";
 
@@ -36,6 +41,9 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   const { storageKey, rpc = DEVNET.rpc } = opts;
   const connection = useMemo(() => new Connection(rpc, "confirmed"), [rpc]);
   const [keypair, setKeypair] = useState<Keypair | null>(null);
+  /** A wallet the visitor connected themselves (Phantom, Solflare, Backpack). */
+  const [external, setExternal] = useState<{ address: string; client: PmAmmClient } | null>(null);
+  const [externalAvailable, setExternalAvailable] = useState(false);
   const [balances, setBalances] = useState<Balances | null>(null);
   const [status, setStatus] = useState<BurnerStatus>("loading");
   const [error, setError] = useState<string | null>(null);
@@ -43,9 +51,39 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   // localStorage only exists in the browser: create/load after mount (SSR-safe).
   useEffect(() => setKeypair(loadOrCreateBurner(storageKey)), [storageKey]);
 
+  // A visitor may bring their own wallet instead of the burner.
+  useEffect(() => {
+    setExternalAvailable(Boolean(detectInjectedProvider()));
+  }, []);
+
+  /** Connects a wallet the visitor already has and switches to it. */
+  const connectExternalWallet = useCallback(async (): Promise<string | null> => {
+    const provider = detectInjectedProvider();
+    if (!provider) return null;
+    try {
+      const address = await connectInjectedWallet(provider);
+      setExternal({ address, client: createInjectedClient(provider, address, connection) });
+      setError(null);
+      setStatus("ready");
+      const balances = await getBalances(connection, new PublicKey(address)).catch(() => null);
+      if (balances) setBalances(balances);
+      return address;
+    } catch (caught) {
+      setError(friendlyError(caught));
+      setStatus("error");
+      return null;
+    }
+  }, [connection]);
+
+  /** Goes back to the burner wallet. */
+  const disconnectExternalWallet = useCallback(() => {
+    setExternal(null);
+    setStatus("loading");
+  }, []);
+
   const client: PmAmmClient | null = useMemo(
-    () => (keypair ? createBurnerClient(connection, keypair) : null),
-    [connection, keypair],
+    () => external?.client ?? (keypair ? createBurnerClient(connection, keypair) : null),
+    [connection, external, keypair],
   );
 
   // On load we only *read* the balances. Asking the faucet for a top-up is a
@@ -53,7 +91,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   // the shared public endpoint and slows the board down for everyone. The
   // top-up happens when the visitor actually wants to trade.
   useEffect(() => {
-    if (!keypair) return;
+    if (!keypair || external) return;
     let cancelled = false;
     setStatus("loading");
     getBalances(connection, keypair.publicKey).then((balances) => {
@@ -71,18 +109,19 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     return () => {
       cancelled = true;
     };
-  }, [connection, keypair]);
+  }, [connection, external, keypair]);
 
   /** Re-read balances (call after a trade). Never throws: a rate-limited RPC
    *  should not break the page, it just leaves the last known balance. */
   const refresh = useCallback(async () => {
-    if (!keypair) return;
+    const owner = external ? new PublicKey(external.address) : keypair?.publicKey;
+    if (!owner) return;
     try {
-      setBalances(await getBalances(connection, keypair.publicKey));
+      setBalances(await getBalances(connection, owner));
     } catch {
       // keep the previous balances
     }
-  }, [connection, keypair]);
+  }, [connection, external, keypair]);
 
   /**
    * Fund the wallet only when the visitor wants to trade. Returns whether the
@@ -147,7 +186,11 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   }, [connection, keypair]);
 
   return {
-    publicKey: keypair?.publicKey ?? null,
+    publicKey: external ? new PublicKey(external.address) : keypair?.publicKey ?? null,
+    externalAddress: external?.address ?? null,
+    externalAvailable,
+    connectExternalWallet,
+    disconnectExternalWallet,
     fundIfNeeded,
     retryFunding,
     client,
