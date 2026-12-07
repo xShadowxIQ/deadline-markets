@@ -89,9 +89,10 @@ Vitest + Testing Library (100 tests) · Playwright browser regressions · GitHub
 4. Select **both** Main track and **Best use of the pm-AMM by PREDICT**.
 5. Invite teammates in the form if this is a team submission (one submission per team).
 6. Re-check the traction line against `artifacts/traction.json` — if real users traded before you submit, update the number and say so.
-7. Make sure the description states **what was built during the hackathon** — the rules score that explicitly, and our copy says the program/IDL/SDK are unchanged and everything else is ours.
-8. Keep the devnet-only caveat and the creator-submits trust boundary: they are the two most credible sentences in the entry.
-9. Edits are allowed until submissions close (Dec 8, 4:00pm ET), so you can improve the description after posting.
+7. Run `node scripts/rules-check.cjs` — it re-reads the official page and lists every stated requirement against how this entry satisfies it (artifact: `artifacts/rules-check.json`).
+8. Make sure the description states **what was built during the hackathon** — the rules score that explicitly, and our copy says the program/IDL/SDK are unchanged and everything else is ours.
+9. Keep the devnet-only caveat and the creator-submits trust boundary: they are the two most credible sentences in the entry.
+10. Edits are allowed until submissions close (Dec 8, 4:00pm ET), so you can improve the description after posting.
 
 ## If a judge asks in one sentence
 
