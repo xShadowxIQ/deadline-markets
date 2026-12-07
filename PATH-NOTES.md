@@ -328,3 +328,35 @@ chain's own error.
 
 WORKAROUND When a dependency is shared and rate-limited, our own reads must yield to the user's action, and
 "we could not check" must never be reported as "it is not there".
+
+---
+
+## Entry 12 — The judge's first click, proven live
+
+FINDING   The trade path had never been exercised through the shipped UI with the current build. A real
+browser on the deployed app, clicking Buy YES, failed for three different reasons in one evening: the SOL
+floor was an arbitrary round number, a failed balance read was reported as an empty wallet, and our own
+background reads competed with the click for the public RPC's request budget.
+
+TURN      The floors are now cost-based (a swap needs ~0.0025 SOL, creating a market ~0.05), an unreadable
+balance is treated as unknown rather than empty, the background reads yield while a trade is in flight, and
+the balance read never blocks a click. A bounded retry loop kept attempting the proof until the public
+endpoint accepted a transaction.
+
+PATH      Live proof script -> 429 on every browser request -> measured the real costs -> cost-based floors ->
+balance-read semantics -> background reads yield -> retry loop -> a confirmed swap: signature
+5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN, verified on chain
+(err: null, 5,000-lamport fee, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same
+transaction) -> v1.7.0 published with the proof and the refreshed video.
+
+RULED OUT Treating a failed read as a failed wallet, and treating a busy endpoint as a broken product: both
+produced messages we could not prove, which is worse than an honest error from the chain itself.
+
+SPAWNED   `scripts/verify-trade-signature.cjs` — reads the receipt back from devnet and checks the transaction
+involved the right market and mints.
+
+SURPRISE  The proof only succeeded once the *background* reads stopped competing: the trade's own requests are
+few, but the page had been spending the same budget on the tape and the activity strip.
+
+WORKAROUND Prove the one interaction the judge will perform, in the real UI, on the deployed site — then make
+the code paths around it give that interaction the whole budget.
