@@ -65,7 +65,7 @@ const cards = [
 
 // Verified screenshots, each with a burned-in caption.
 const frameShots = [
-  { file: "01-board.png", duration: 3, caption: "Every market is a public GitHub issue — the board renders even when the RPC is busy" },
+  { file: "01-board.png", duration: 4, caption: "Three open markets, two of them on issues we don't control" },
   { file: "01b-traction.png", duration: 5, caption: "Live traction, decoded from chain — our own trades excluded" },
   { file: "02-market.png", duration: 5, caption: "sparkfun-labs/pm-amm#12 — a market we don't control" },
   { file: "03-activity.png", duration: 3, caption: "Live pm-AMM activity read from chain" },

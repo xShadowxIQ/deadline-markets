@@ -1,13 +1,13 @@
 # Artifacts — what each file proves
 
 Everything here is regenerated from Solana, GitHub or a live browser run. The current demo video is
-`deadline-demo-v3.mp4` (89 seconds, also published as release **v1.7.0**).
+`deadline-demo-v3.mp4` (90 seconds, also published as release **v1.8.0**).
 
 ## The demo video
 
 | File | What it is |
 |---|---|
-| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 89-second walkthrough.** Cards plus ten captured app frames: board, live traction panel, external market with a pm-AMM quote, chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
+| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 90-second walkthrough.** Cards plus ten captured app frames: board, live traction panel, external market with a pm-AMM quote, chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
 | [`deadline-demo-v3.json`](deadline-demo-v3.json) | Manifest: duration, segment list, and the source numbers the cards were built from. |
 | [`deadline-demo-v3-qc.json`](deadline-demo-v3-qc.json) | Automated QC: one frame sampled per second, pixel-variance check, `blankSeconds: []`. |
 

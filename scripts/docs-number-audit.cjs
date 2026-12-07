@@ -32,6 +32,8 @@ for (const doc of docs) {
       [/(\d+) third-party wallets/, "thirdPartyWallets"],
       [/(\d+) third-party swaps/, "thirdPartySwaps"],
       [/(\d+) swaps, (\d+\.\d+) mUSDC/, "projectSwaps"],
+      [/own (\d+) swaps \(/, "projectSwaps"],
+      [/(\d+) swaps \/ (\d+\.\d+) mUSDC volume \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
     ];
     for (const [pattern, key] of patterns) {
       const match = pattern.exec(line);

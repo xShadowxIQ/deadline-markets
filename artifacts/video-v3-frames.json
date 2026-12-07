@@ -5,37 +5,37 @@
       "name": "01-board",
       "file": "artifacts/video-v3-frames/01-board.png",
       "description": "Market board with the external issue market",
-      "bytes": 88141
+      "bytes": 77004
     },
     {
       "name": "01b-traction",
       "file": "artifacts/video-v3-frames/01b-traction.png",
       "description": "Live traction decoded from chain, with project trades excluded",
-      "bytes": 80105
+      "bytes": 79921
     },
     {
       "name": "02-market",
       "file": "artifacts/video-v3-frames/02-market.png",
       "description": "External issue market with the pm-AMM quote",
-      "bytes": 108024
+      "bytes": 104208
     },
     {
       "name": "03-activity",
       "file": "artifacts/video-v3-frames/03-activity.png",
       "description": "Live pm-AMM activity read from chain",
-      "bytes": 98188
+      "bytes": 91639
     },
     {
       "name": "04-liquidity",
       "file": "artifacts/video-v3-frames/04-liquidity.png",
       "description": "pm-AMM liquidity panel: pool value, daily LVR, LP position",
-      "bytes": 103813
+      "bytes": 98492
     },
     {
       "name": "05-simulator",
       "file": "artifacts/video-v3-frames/05-simulator.png",
       "description": "Rule simulator: verdict and the GitHub events it counted",
-      "bytes": 71529
+      "bytes": 71673
     },
     {
       "name": "06-resolution",
@@ -47,19 +47,19 @@
       "name": "07-trade-tape",
       "file": "artifacts/video-v3-frames/07-trade-tape.png",
       "description": "Recent trades decoded from on-chain swap instructions",
-      "bytes": 98121
+      "bytes": 94929
     },
     {
       "name": "08-simulator-action",
       "file": "artifacts/video-v3-frames/08-simulator-action.png",
       "description": "Simulated verdict with a one-click market action",
-      "bytes": 54495
+      "bytes": 55095
     },
     {
       "name": "07-create",
       "file": "artifacts/video-v3-frames/07-create.png",
       "description": "Creating a market from any public issue",
-      "bytes": 126735
+      "bytes": 126772
     }
   ],
   "pageErrors": [],
@@ -74,12 +74,13 @@
     "simulatorCreateActionVisible": true,
     "previewVisible": true
   },
-  "tractionText": "THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-06 22:21 UTC · RETRY THE CHAIN READ · THIRD-PARTY SWAP FEES · 0.000 · mUSDC to the protocol · CREATOR FEES · 0.000 · mUSDC to market creators · PROJECT WALLET (EXCLUDED) · 5 · 9.90 mUSDC volume · 0.198 mUSDC fees",
+  "tractionText": "THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-07 03:48 UTC · RETRY THE CHAIN READ · THIRD-PARTY SWAP FEES · 0.000 · mUSDC to the protocol · CREATOR FEES · 0.000 · mUSDC to market creators · PROJECT WALLET (EXCLUDED) · 6 · 10.89 mUSDC volume · 0.218 mUSDC fees",
   "simulatorVerdict": "YES",
   "tradeTapeRows": [
+    "USDC → YES\n1.00\n8EJd…hYtn\n12/6/2026, 8:26:40 PM",
     "USDC → NO\n1.00\n8EJd…hYtn\n12/5/2026, 12:31:58 PM",
     "USDC → NO\n1.00\n8EJd…hYtn\n12/5/2026, 12:26:26 PM",
     "USDC → YES\n2.00\n8EJd…hYtn\n12/5/2026, 11:37:45 AM"
   ],
-  "generatedAt": "2026-12-06T22:50:17.597Z"
+  "generatedAt": "2026-12-07T03:52:25.685Z"
 }

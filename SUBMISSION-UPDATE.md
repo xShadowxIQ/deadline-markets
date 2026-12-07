@@ -8,7 +8,7 @@ only fields that need replacing if you want the entry to match the current build
 
 | Field | Old | New |
 |---|---|---|
-| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4` |
+| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4` |
 | Source | unchanged | `https://github.com/xShadowxIQ/deadline-markets` |
 | App | unchanged | `https://xshadowxiq.github.io/deadline-markets/` |
 
@@ -22,6 +22,7 @@ only fields that need replacing if you want the entry to match the current build
 | Claim | Old | New |
 |---|---|---|
 | Tests | 63 | **100** unit and component tests |
+| Video length | 89 seconds | **90 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **6 swaps / 10.89 mUSDC / 0.218 mUSDC fees** |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
 
@@ -33,6 +34,7 @@ only fields that need replacing if you want the entry to match the current build
 - **A liquidity panel**: pool value, expected daily LVR, LP shares, and the permissionless `dC_t` accrual.
 - **Resilience work**: the board renders even when the public devnet RPC refuses, the traction panel falls
   back to the audited report, and the funding action is available on every page.
+- **A second external market** on `solana-foundation/solana-improvement-documents#747`, created through the app's own New market flow in a real browser (market `66488752408300`) — six markets on devnet now, two of them external.
 - **Two upstream pull requests** to the sponsor: a runnable GitHub-issue market example (#13) and the
   client-side handling for the compute-unit limit (#15) — both open, and marked as such.
 
