@@ -17,13 +17,15 @@ describes the current one.
 3. **The board** — three open markets, two of them on issues we do not control.
 4. **Live traction** — decoded from chain, with our own trades excluded and labelled.
 5. **The external market** — `sparkfun-labs/pm-amm#12`, the rule, and an exact pm-AMM quote.
-6. **Live pm-AMM activity** — the swap tape read from chain.
-7. **Liquidity** — pool value, expected daily LVR, LP shares, and the permissionless `dC_t` accrual.
-8. **The rule simulator** — any issue's close/reopen history replayed against a date, with the events it counted.
-9. **The simulator's create action** — one click from a simulated issue to a prefilled market form.
-10. **Settlement** — a resolved market with its on-chain outcome and explorer links.
-11. **The proof** — the live create, trade, liquidity-deposit and resolution receipts.
-12. **The caveat and the CTA** — creator-submitted resolution, devnet only, and where to go next.
+6. **What a trade costs here** — the live price-impact table: 1 / 5 / 25 / 100 mUSDC with the realised
+   average price, where the pool lands, and the fee, computed with the program's own curve.
+7. **Live pm-AMM activity** — the swap tape read from chain.
+8. **Liquidity** — pool value, expected daily LVR, LP shares, and the permissionless `dC_t` accrual.
+9. **The rule simulator** — any issue's close/reopen history replayed against a date, with the events it counted.
+10. **The simulator's create action** — one click from a simulated issue to a prefilled market form.
+11. **Settlement** — a resolved market with its on-chain outcome and explorer links.
+12. **The proof** — the live create, trade, liquidity-deposit and resolution receipts.
+13. **The caveat and the CTA** — creator-submitted resolution, devnet only, and where to go next.
 
 ## What is proven on camera
 

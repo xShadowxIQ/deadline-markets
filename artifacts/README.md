@@ -9,7 +9,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 | File | What it is |
 |---|---|
-| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 95-second walkthrough.** Cards plus ten captured app frames: board, live traction panel, external market with a pm-AMM quote, chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
+| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 95-second walkthrough.** Cards plus eleven captured app frames: board, live traction panel, external market with a pm-AMM quote, the live price-impact table, chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
 | [`deadline-demo-v3.json`](deadline-demo-v3.json) | Manifest: duration, segment list, and the source numbers the cards were built from. |
 | [`deadline-demo-v3-qc.json`](deadline-demo-v3-qc.json) | Automated QC: one frame sampled per second, pixel-variance check, `blankSeconds: []`. |
 
@@ -35,7 +35,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 | File | What it shows |
 |---|---|
-| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 20 checks, per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. |
+| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 22 checks, per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. |
 | [`create-flow-live.json`](create-flow-live.json) | The shipped **New market** flow in a real browser against the deployed app: the GitHub issue preview, the on-chain market it created (`deadline:solana-foundation/solana-improvement-documents#747`, market `66488752408300`) and the confirmation toast. |
 | [`trade-path-live.json`](trade-path-live.json) | The shipped trade path in a real browser against the deployed app: the funded burner, the exact pm-AMM quote, the confirmation toast and the on-chain receipt — verified on chain (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction). It also records the honest failure when the public RPC refuses. |
 | `demo-preview.gif` | A 10-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. |
@@ -69,7 +69,6 @@ node scripts/traction-report.cjs        # -> artifacts/traction.json
 node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
 node scripts/rules-check.cjs              # -> artifacts/rules-check.json (requirements vs. our entry)
-node scripts/sponsor-app-check.cjs         # -> artifacts/sponsor-app-listing.json (our markets in PREDICT's app)
 node scripts/publish-markets-api.cjs     # -> public/markets.json + artifacts/markets.json
 node scripts/judge-path-check.cjs        # -> artifacts/judge-path-report.json (+ screenshots)
 node scripts/fresh-visitor-check.cjs     # -> artifacts/fresh-visitor.json
