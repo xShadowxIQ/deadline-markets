@@ -360,3 +360,34 @@ few, but the page had been spending the same budget on the tape and the activity
 
 WORKAROUND Prove the one interaction the judge will perform, in the real UI, on the deployed site — then make
 the code paths around it give that interaction the whole budget.
+
+---
+
+## Entry 13 — The second external market, created through the app itself
+
+FINDING   The board had one external market and the "New market" flow had never been exercised with the
+current build. The dialog also turned out to require an explicit **Check issue** click before it previews
+anything — my first proof script filled the URL and waited, so it looked like a silent failure when the app
+was behaving exactly as designed.
+
+TURN      The proof script was corrected, and the market was created through the shipped UI: preview the
+issue, choose 7 days and 25 mUSDC of seed liquidity, click Create on Solana. The subject was chosen to be
+external and meaningful rather than ours: `solana-foundation/solana-improvement-documents#747`, a live SIMD
+discussion in the canonical Solana repo.
+
+PATH      Real browser -> Check issue -> preview (title, OPEN, author) -> Create on Solana -> toast "Market
+created with real devnet liquidity" -> market `66488752408300` verified on chain (6 markets now, seeded
+liquidity, PDA BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ) -> published index regenerated -> judge path
+21/21 -> the walkthrough re-cut from the current build (90 s, QC zero blank seconds) -> v1.8.0.
+
+RULED OUT A subject from our own repository: it would have read as self-referential, the weakness we name
+ourselves in the scorecard.
+
+SPAWNED   `scripts/create-flow-proof.cjs` (the market-creation proof) and `scripts/list-markets.cjs` (a
+chain-wide listing of our markets with their rules and PDAs).
+
+SURPRISE  The docs audit did not catch a stale project-swap count in the scorecard because that line used a
+different phrasing; the audit now covers that format too.
+
+WORKAROUND When a number in prose can be written several ways, teach the audit every phrasing, or the audit
+only certifies the wording it knows.
