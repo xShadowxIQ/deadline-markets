@@ -1,0 +1,356 @@
+{
+  "generatedAt": "2026-12-07T01:56:53.665Z",
+  "checked": 39,
+  "broken": 0,
+  "results": [
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "SUBMISSION-FORM.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "SUBMISSION-FORM.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4",
+      "status": 200,
+      "note": "application/octet-stream",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "SUBMISSION-FORM.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/tag/v1.7.0",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://predict-pm-amm.dev/hackathon.md",
+      "status": 200,
+      "note": "text/markdown; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "JUDGING-SCORECARD.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/markets.json",
+      "status": 200,
+      "note": "application/json; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION-FORM.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://predict-pm-amm.dev/",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "JUDGING-SCORECARD.md"
+      ]
+    },
+    {
+      "url": "https://www.paradigm.xyz/writing/pm-amm",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/12",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "JUDGING-SCORECARD.md"
+      ]
+    },
+    {
+      "url": "https://api.devnet.solana.com",
+      "status": 200,
+      "note": "text/html",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://solscan.io/tx/5KMV9nHotQvYG64VmSvrxxQmBdnDUmnPhXN91RcmZo6ZNQWabUJN3qikQjay9QNSpwUwANXKectLM9zN8PXrsif8?cluster=devnet",
+      "status": 200,
+      "note": "explorer blocks scripts; transaction verified on devnet",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://solscan.io/tx/3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy?cluster=devnet",
+      "status": 200,
+      "note": "explorer blocks scripts; transaction verified on devnet",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://solscan.io/tx/5aLYvdJgzJ8iZ557yXbzdEEkWTspxvMKHbPRfVfm5XXF1om1dqvztKEmryEURGB1pmCDPT36FSssuHJNpiuXAms1?cluster=devnet",
+      "status": 200,
+      "note": "explorer blocks scripts; transaction verified on devnet",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://solscan.io/tx/3TmKrtuUnxMKwqoAZh8YPWy61Xj4wRKAhmjKZ8ZanKYdBMzZizTEiMEfWsD4BmGRFiBhd9MbMLoVRaAG9SYVXyYQ?cluster=devnet",
+      "status": 200,
+      "note": "explorer blocks scripts; transaction verified on devnet",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://solscan.io/tx/3YVv6bA1upCzTf481XDH4F1QLWyAtoJm62NoNVdh2vU9DvLrcBfQq8Byu6GLXTEZKxr9BuC2ao1LjPtypD4TB7xi?cluster=devnet",
+      "status": 200,
+      "note": "explorer blocks scripts; transaction verified on devnet",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://solscan.io/tx/3T7BNeYsdjeNw4eEQTdwqHKRnG4GDjXwL5zqZNKNfSfe7ko12tAg186ZoPUebGXzYuAdFWtzdSWs6jHvJt8AkqiL?cluster=devnet",
+      "status": 200,
+      "note": "explorer blocks scripts; transaction verified on devnet",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://hackathons.solana.com/hackathons/perps-and-prediction-markets",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/13",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/15",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7448742190",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/14",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION.md",
+        "SUBMISSION-FORM.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/external-demo.json",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7442400833",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION-FORM.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION-FORM.md",
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://hackathons.solana.com/hackathons/perps-and-prediction-markets#rules",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "JUDGING-SCORECARD.md"
+      ]
+    },
+    {
+      "url": "https://x.com/solana/status/2127781103926952198",
+      "status": 200,
+      "note": "text/html; charset=UTF-8",
+      "docs": [
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://x.com/Predict_PM_AMM",
+      "status": 200,
+      "note": "text/html; charset=UTF-8",
+      "docs": [
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://x.com/JustSparkIdeas",
+      "status": 200,
+      "note": "text/html; charset=UTF-8",
+      "docs": [
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://discord.gg/orbitflare",
+      "status": 200,
+      "note": "text/html",
+      "docs": [
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/simulate?issue=sparkfun-labs%2Fpm-amm%2312",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/",
+      "status": 200,
+      "note": "from the live app",
+      "docs": [
+        "live app"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#how-it-works",
+      "status": 200,
+      "note": "from the live app",
+      "docs": [
+        "live app"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#why-pmamm",
+      "status": 200,
+      "note": "from the live app",
+      "docs": [
+        "live app"
+      ]
+    }
+  ]
+}
