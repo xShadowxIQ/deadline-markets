@@ -77,6 +77,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
         <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
         <a href="#why-pmamm">Why the pm-AMM</a>
         <a href="#/simulate?issue=sparkfun-labs%2Fpm-amm%2312">Test the resolution rule</a>
+        <a href="https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md">Criterion → evidence</a>
       </div>
     </section>
 
