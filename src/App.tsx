@@ -152,9 +152,20 @@ export default function App() {
             {publishedSummary.resolved
               ? `Settled — ${publishedSummary.winner?.toUpperCase()} won.`
               : `YES ${Math.round(publishedSummary.price * 100)}¢ · NO ${Math.round((1 - publishedSummary.price) * 100)}¢`}
-            {" "}These are the last published figures; live pricing needs a chain read.
+            {" "}These are the last published figures; live pricing and trading need a chain read.
           </p>
-          <a href={publishedSummary.issue.url ?? `https://github.com/${publishedSummary.issue.owner}/${publishedSummary.issue.repo}/issues/${publishedSummary.issue.number}`} target="_blank" rel="noreferrer">Open the GitHub issue</a>
+          <div className="resolution-rule">
+            <span>RESOLUTION RULE (CARRIED ON-CHAIN IN THE MARKET NAME)</span>
+            <p>YES if the issue’s last close/reopen transition at the deadline is closed. Otherwise NO. GitHub timestamps at the deadline count.</p>
+          </div>
+          <div className="resolution-limitations">
+            <p><strong>Trust boundary:</strong> the UI proposes the GitHub result, but cannot stop the creator submitting something else on-chain through another client. Verify the submitted outcome, not just this evidence check.</p>
+            <p>If the creator never resolves, this market stays unsettled; V1 has no dispute or timeout path.</p>
+          </div>
+          <div className="not-found-links">
+            <a href={publishedSummary.issue.url ?? `https://github.com/${publishedSummary.issue.owner}/${publishedSummary.issue.repo}/issues/${publishedSummary.issue.number}`} target="_blank" rel="noreferrer">Open the GitHub issue</a>
+            <a href={`https://solscan.io/account/${publishedSummary.pda}?cluster=devnet`} target="_blank" rel="noreferrer">Open the market on Solscan</a>
+          </div>
         </div>}
         <p>{loading
           ? "Looking for its public rule on Solana."
