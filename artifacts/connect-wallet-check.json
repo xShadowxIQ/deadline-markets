@@ -1,11 +1,15 @@
 {
-  "visible": true,
-  "label": "Connect wallet",
-  "switched": {
+  "before": {
+    "pill": "Ebhx…1rtY",
+    "button": "Connect wallet"
+  },
+  "connected": {
     "pill": "6uBS…h8pf",
-    "buttons": [
-      "Use burner wallet"
-    ]
+    "button": "Use burner wallet"
+  },
+  "back": {
+    "pill": "Ebhx…1rtY",
+    "button": "Connect wallet"
   },
   "pageErrors": []
 }

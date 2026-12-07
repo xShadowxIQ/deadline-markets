@@ -1,8 +1,20 @@
 {
-  "generatedAt": "2026-12-07T04:08:16.006Z",
-  "checked": 40,
+  "generatedAt": "2026-12-07T07:00:32.002Z",
+  "checked": 41,
   "broken": 0,
   "results": [
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4",
+      "status": 200,
+      "note": "application/octet-stream",
+      "docs": [
+        "README.md",
+        "SUBMISSION.md",
+        "SUBMISSION-FORM.md",
+        "JUDGING-SCORECARD.md",
+        "OUTREACH.md"
+      ]
+    },
     {
       "url": "https://xshadowxiq.github.io/deadline-markets/",
       "status": 200,
@@ -36,15 +48,12 @@
       ]
     },
     {
-      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4",
+      "url": "https://pm-amm-devnet.vercel.app/markets",
       "status": 200,
-      "note": "application/octet-stream",
+      "note": "text/html; charset=utf-8",
       "docs": [
         "README.md",
-        "SUBMISSION.md",
-        "SUBMISSION-FORM.md",
-        "JUDGING-SCORECARD.md",
-        "OUTREACH.md"
+        "SUBMISSION.md"
       ]
     },
     {
