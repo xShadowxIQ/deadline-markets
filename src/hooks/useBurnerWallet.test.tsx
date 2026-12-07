@@ -50,6 +50,14 @@ describe("burner wallet resilience", () => {
     await waitFor(() => expect(result.current.status).toBe("ready"));
   });
 
+  it("does not block a trade when the balance read itself fails", async () => {
+    // Unknown balance: the chain should decide, not a failed balance read.
+    getBalances.mockRejectedValue(new Error("429 : Connection rate limits exceeded"));
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.status).toBe("error"));
+    await expect(result.current.fundIfNeeded()).resolves.toBe(true);
+  });
+
   it("reports an RPC failure while funding instead of throwing an unhandled error", async () => {
     getBalances.mockResolvedValue({ sol: 0, usdc: 0 });
     ensureFunded.mockRejectedValue(new Error("429 : Connection rate limits exceeded"));

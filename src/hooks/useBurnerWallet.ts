@@ -90,10 +90,16 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
    */
   const fundIfNeeded = useCallback(async (): Promise<boolean> => {
     if (!keypair) return false;
-    // A throttled balance read must not look like an empty wallet: if we last
-    // saw this wallet funded, trust that and let the transaction itself decide.
+    // A throttled balance read must not look like an empty wallet. If we last
+    // saw this wallet funded, trust that. If we could not read it at all, let
+    // the transaction itself decide: the chain's own error is the honest one,
+    // and blocking the click on a failed balance read is not.
     const fresh = await getBalances(connection, keypair.publicKey).catch(() => null);
     const current = fresh ?? balances;
+    if (current === null || current === undefined) {
+      setStatus("ready");
+      return true;
+    }
     if (isFunded(current)) {
       if (fresh) setBalances(fresh);
       setError(null);

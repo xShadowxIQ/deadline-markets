@@ -55,7 +55,7 @@ const BURNER_KEY = "deadline-devnet-burner-v1";
         const failure = await page.locator(".trade-panel .form-error").innerText().catch(() => "");
         report.steps.attempts = (report.steps.attempts ?? 0) + 1;
         report.steps.lastFailure = failure;
-        if (!/busy|rate limit/i.test(failure)) break;
+        if (!/busy|rate limit|could not be funded/i.test(failure)) break;
         await page.waitForTimeout(15_000);
       }
     }
@@ -70,12 +70,15 @@ const BURNER_KEY = "deadline-devnet-burner-v1";
     await page.screenshot({ path: path.join(ARTIFACTS, "trade-path-after.png"), fullPage: false, timeout: 120_000 });
     report.steps.noPageErrors = pageErrors.length === 0;
     report.pageErrors = pageErrors;
+  } catch (error) {
+    report.steps.failure = error.message;
+    report.steps.tradePanelError = await page.locator(".trade-panel .form-error").innerText().catch(() => "none");
   } finally {
+    fs.writeFileSync(path.join(ARTIFACTS, "trade-path-live.json"), JSON.stringify(report, null, 2));
     await context.close();
     await browser.close();
   }
 
-  fs.writeFileSync(path.join(ARTIFACTS, "trade-path-live.json"), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 })().catch((error) => {
   console.error(`TRADE PATH PROOF FAILED: ${error.message}`);

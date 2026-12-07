@@ -91,7 +91,7 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 
 `artifacts/README.md` indexes every proof file with the command that regenerates it, so a reviewer can go straight from a claim to the artifact that supports it.
 
-- 99 unit and component tests passing locally and in GitHub Actions.
+- 100 unit and component tests passing locally and in GitHub Actions.
 - The judge path survives a throttled public RPC: the board renders from our published index and upgrades to live chain state (`artifacts/board-load-check.json` measures a 2.1 s cold load with no program-wide scan), the trade tape and traction panel degrade to an explicit "unavailable" message instead of a fabricated zero, and a phone-sized layout plus keyboard-reachability pass covers the judge on a small screen (`artifacts/mobile-keyboard-qa.json`).
 - Server-side RPC filtering returns only Deadline markets instead of downloading thousands of unrelated PREDICT accounts.
 - Strict TypeScript and production Vite build passing.

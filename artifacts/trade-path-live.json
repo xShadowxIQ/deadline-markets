@@ -1,14 +1,11 @@
 {
-  "generatedAt": "2026-12-06T23:24:32.654Z",
+  "generatedAt": "2026-12-07T00:08:21.121Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821",
   "steps": {
-    "walletPill": "8EJd…hYtn 4819.6 mUSDC",
     "quote": "You receive · 1.95 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.931 · If YES wins · 1.95 mUSDC payout",
-    "signature": "simulate?issue=sparkfun-labs%2Fpm-amm%2312",
-    "solscanUrl": "#/simulate?issue=sparkfun-labs%2Fpm-amm%2312",
-    "toast": "",
-    "tradePanelError": "Devnet RPC is busy. Wait a moment and retry.",
-    "noPageErrors": true
-  },
-  "pageErrors": []
+    "attempts": 1,
+    "lastFailure": "Your test wallet could not be funded. Use the banner above to retry, or copy the address and fund it from the devnet faucets.",
+    "failure": "locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator('.trade-panel a.tx-link') to be visible\n",
+    "tradePanelError": "Your test wallet could not be funded. Use the banner above to retry, or copy the address and fund it from the devnet faucets."
+  }
 }
