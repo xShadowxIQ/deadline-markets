@@ -1,4 +1,4 @@
-# Submission update — paste-ready (v1.7.0)
+# Submission update — paste-ready (v1.9.0)
 
 You already submitted the entry. The form stays editable until **Dec 8, 4:00 PM ET**, so these are the
 only fields that need replacing if you want the entry to match the current build. Everything else in
@@ -21,7 +21,7 @@ only fields that need replacing if you want the entry to match the current build
 
 | Claim | Old | New |
 |---|---|---|
-| Tests | 63 | **100** unit and component tests |
+| Tests | 63 | **115** unit and component tests |
 | Video length | 89 seconds | **95 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **6 swaps / 10.89 mUSDC / 0.218 mUSDC fees** |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
@@ -35,8 +35,17 @@ only fields that need replacing if you want the entry to match the current build
 - **Resilience work**: the board renders even when the public devnet RPC refuses, the traction panel falls
   back to the audited report, and the funding action is available on every page.
 - **A second external market** on `solana-foundation/solana-improvement-documents#747`, created through the app's own New market flow in a real browser (market `66488752408300`) — six markets on devnet now, two of them external.
-- **Two upstream pull requests** to the sponsor: a runnable GitHub-issue market example (#13) and the
-  client-side handling for the compute-unit limit (#15) — both open, and marked as such.
+- **A live price-impact table** on every market page: 1 / 5 / 25 / 100 mUSDC with the realised average
+  price, where the pool lands, and the fee, computed with the program's own curve — the pm-AMM's shape in
+  numbers rather than adjectives.
+- **Connect your own wallet**: Phantom / Solflare / Backpack can sign the trades, so a judge whose devnet
+  SOL already works can trade even when the shared faucet has no SOL to give.
+- **Our markets are listed in PREDICT's own devnet app** (11,728 markets, 2,692 active) — both external
+  markets are visible to every builder using the sponsor's front end.
+- **Three upstream contributions**: a runnable GitHub-issue market example (PR #13), the client-side
+  handling for the compute-unit limit (PR #15) and a measured SDK finding — `estimateSwapOutput` returns
+  the pre-fee output, so a client showing it as "you receive" over-promises by the 2% swap fee (issue #16).
+  All open, and marked as such.
 
 ## 5. What not to change
 
