@@ -425,3 +425,32 @@ SURPRISE  The reference app does its own fee math (`app/src/hooks/use-swap-quote
 
 WORKAROUND When two implementations disagree, find a case where the chain is the referee — a real receipt
 with token deltas — instead of arguing from formulas.
+
+---
+
+## Entry 15 — The sponsor's app lists our markets because it scans the chain, and we proved it
+
+FINDING   Our markets appear in PREDICT's own devnet app. The first check was a DOM scrape, and it was
+unreliable: one run found all four of our markets, the next found none. A judge-facing claim cannot rest on
+a flaky sample.
+
+TURN      The sponsor's app has no internal market API — it calls `getProgramAccounts` on the pm-AMM program
+on devnet (their filters: discriminator `dkokXHR3DTw` at offset 0 with `dataSize: 443`, plus other account
+types). So instead of scraping, we intercepted their own RPC call, read the response ourselves, and looked
+for our market PDAs inside it. All four of our live PDAs are in the account set their front end fetched
+(12,316 accounts). The claim is now deterministic and the mechanism is understood: our markets are in their
+list by construction, not by a listing.
+
+PATH      DOM scrape (flaky) -> network capture to find the data source (their RPC, no API) -> route
+interception to read the response body -> PDA check -> deterministic script (`scripts/sponsor-app-check.cjs`)
+-> docs claim rewritten with the mechanism.
+
+RULED OUT A screenshot-only proof, and a DOM-text proof: the first is not reproducible, the second is a race.
+
+SPAWNED   `scripts/sponsor-app-check.cjs` (now fails loudly if our PDAs are missing from their scan).
+
+SURPRISE  Their list also renders progressively, which is why the scrape missed us twice — their front end
+loads the market set in chunks.
+
+WORKAROUND When a claim about someone else's product is flaky to observe, find the data path they use and
+read it at that level: a programmatic check beats a screenshot that happens to have worked.
