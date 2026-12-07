@@ -294,3 +294,37 @@ nothing, and it is what a judge needs to see.
 
 WORKAROUND Any panel that reads a flaky dependency gets two states: a live read and a labelled fallback from
 our own published audit — never a dash and never a zero it cannot prove.
+
+---
+
+## Entry 11 — The judge's click lost the race with our own background reads
+
+FINDING   Trying to prove the shipped trade path live exposed a chain-budget problem: from this IP the public
+devnet RPC answered 429 to every browser request, and the trade never went through. Three causes were ours.
+The SOL floor (0.08) was an arbitrary round number rather than what a swap costs (~0.0005 SOL in fees plus
+~0.002 SOL for the outcome-token account), so a wallet with 0.058 SOL was treated as unfunded. A failed
+*balance read* was treated as an *empty wallet*, so a throttled read blocked the trade with "could not be
+funded" — the opposite of what the user asked for. And the market page's background reads (the trade tape,
+the activity strip) competed with the click for the same request budget.
+
+TURN      The SOL floor is now what a trade actually costs, with a separate heavier floor for creating a
+market (four rented accounts). An unreadable balance is unknown, not empty: the swap is submitted and the
+chain's own error is shown. Background reads wait for the page to settle and yield entirely while a trade is
+in flight.
+
+PATH      Live trade proof -> 429 on every browser request -> measured the real costs -> cost-based floors ->
+balance-read semantics -> background reads yield to the click -> 100 tests green -> a bounded retry loop now
+keeps attempting the live proof until the public RPC accepts a transaction from this IP.
+
+RULED OUT An alternative public devnet endpoint as a fallback: Ankr, Alchemy, Helius, dRPC, PublicNode and
+Blockeden all need keys or refuse devnet (401/404/400), so the public endpoint stays the only free one.
+
+SPAWNED   `scripts/trade-path-proof.cjs` (a real browser, the deployed app, a real Buy YES click, the
+receipt) and `scripts/trade-path-retry.cjs` (bounded retries until the endpoint accepts it).
+
+SURPRISE  The honest "your wallet could not be funded" message was *wrong*: the wallet was funded, the
+endpoint was busy. Degrading to a message we cannot prove is worse than attempting the action and showing the
+chain's own error.
+
+WORKAROUND When a dependency is shared and rate-limited, our own reads must yield to the user's action, and
+"we could not check" must never be reported as "it is not there".
