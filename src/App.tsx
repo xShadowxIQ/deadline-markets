@@ -110,6 +110,13 @@ export default function App() {
     return () => window.clearTimeout(timeout);
   }, [toast]);
 
+  // A route change (browser Back, a market link) must not leave the create
+  // dialog open on top of the new page.
+  useEffect(() => {
+    setCreating(false);
+    setCreatePrefill(undefined);
+  }, [route]);
+
   const selected = route.view === "market" ? markets.find((market) => market.id === route.id) : null;
   const liveSummaries = markets.map((market) => toSummary(market));
   const publishedSummary = route.view === "market" ? publishedSummaries.find((entry) => entry.id === route.id) : undefined;

@@ -232,7 +232,10 @@ export async function fetchDeadlineMarkets(
     const markets = accounts
       .map((account, index) => (account ? toDeadlineMarket(pdas[index], account) : null))
       .filter((market): market is DeadlineMarket => market !== null);
-    if (markets.length > 0) return markets.sort((a, b) => b.startTs - a.startTs);
+    // A PARTIAL read would silently shorten the board. Only trust it when
+    // every known market came back; otherwise fall through to the full scan.
+    const complete = markets.length === pdas.length;
+    if (complete && markets.length > 0) return markets.sort((a, b) => b.startTs - a.startTs);
   }
   const namespace = client.program.account as unknown as MarketAccountNamespace;
   const accounts = await namespace.market.all([

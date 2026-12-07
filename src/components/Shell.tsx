@@ -36,7 +36,7 @@ export function Header({ onCreate, wallet, balance, status, canConnectWallet, on
       {connectedWallet
         ? <button className="wallet-connect" onClick={onDisconnectWallet} title="Switch back to the temporary burner wallet">Use burner wallet</button>
         : canConnectWallet && <button className="wallet-connect" onClick={onConnectWallet} title="Use your own Solana devnet wallet instead of the temporary one">Connect wallet</button>}
-      <button className="button button-primary create-top" onClick={onCreate}><Plus size={17} /> New market</button>
+      <button className="button button-primary create-top" onClick={onCreate} aria-label="New market" title="New market"><Plus size={17} /><span className="create-top-label"> New market</span></button>
     </div>
   </header>;
 }

@@ -76,7 +76,19 @@ describe("on-chain Deadline market decoding", () => {
     expect(all).not.toHaveBeenCalled();
   });
 
-  it("falls back to the full scan when the batched read fails permanently", async () => {
+  it("falls back to the full scan when a batched read comes back partial", async () => {
+    // Anchor returns null for an account it could not decode; a partial read
+    // must not be shown as a complete board.
+    const pda = Keypair.generate().publicKey;
+    const all = vi.fn().mockResolvedValue([]);
+    const fetchMultiple = vi.fn().mockResolvedValue([null]);
+    const client = { program: { account: { market: { all, fetchMultiple } } } };
+    const result = await fetchDeadlineMarkets(client as never, [pda.toBase58()]);
+    expect(all).toHaveBeenCalled();
+    expect(result).toEqual([]);
+  });
+
+  it("falls back to the program-wide scan when the batched read fails", async () => {
     const pda = Keypair.generate().publicKey;
     const all = vi.fn().mockResolvedValue([]);
     const fetchMultiple = vi.fn().mockRejectedValue(new Error("Invalid public key"));

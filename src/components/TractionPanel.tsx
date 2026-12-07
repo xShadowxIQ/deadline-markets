@@ -64,7 +64,9 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
           ? "could not complete the chain read — the public devnet RPC is busy"
           : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
         {shownAt && <small className="traction-stamp">{shownAt}</small>}
-        {stalled && !reading && <button className="traction-retry" onClick={() => setAttempt((value) => value + 1)}>Retry the chain read</button>}
+        {stalled && <button className="traction-retry" onClick={() => setAttempt((value) => value + 1)} disabled={reading}>
+          {reading ? "Retrying the chain read…" : "Retry the chain read"}
+        </button>}
       </div>
       <div>
         <span>Third-party swap fees</span>

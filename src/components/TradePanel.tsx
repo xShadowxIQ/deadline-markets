@@ -24,6 +24,8 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
   const [mode, setMode] = useState<Mode>("buy");
   const [amount, setAmount] = useState("10");
   const [positions, setPositions] = useState({ yes: 0, no: 0 });
+  /** False when a balance read failed: the balances are unknown, not zero. */
+  const [positionsKnown, setPositionsKnown] = useState(false);
   const [loading, setLoading] = useState(false);
   const [lastTx, setLastTx] = useState("");
   const [error, setError] = useState("");
@@ -31,18 +33,20 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
 
   const refreshPositions = useCallback(async () => {
     if (!publicKey) return;
-    const balance = async (mint: typeof market.account.yesMint) => {
+    // null = "we could not read it", which is NOT the same as zero.
+    const balance = async (mint: typeof market.account.yesMint): Promise<number | null> => {
       try {
         const ata = getAssociatedTokenAddressSync(mint, publicKey);
         const result = await connection.getTokenAccountBalance(ata);
         return Number(result.value.amount);
-      } catch { return 0; }
+      } catch { return null; }
     };
     const [yes, no] = await Promise.all([
       balance(market.account.yesMint),
       balance(market.account.noMint),
     ]);
-    setPositions({ yes, no });
+    setPositions({ yes: yes ?? 0, no: no ?? 0 });
+    setPositionsKnown(yes !== null && no !== null);
   }, [connection, market.account.yesMint, market.account.noMint, publicKey]);
 
   useEffect(() => { void refreshPositions(); }, [refreshPositions, market.state.resolved]);
@@ -55,7 +59,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
     if (!Number.isFinite(rawAmount) || rawAmount <= 0 || market.state.expired || market.state.resolved) return null;
     try { return quoteSwap(market.account, direction, rawAmount); } catch { return null; }
   }, [direction, market.account, market.state.expired, market.state.resolved, rawAmount]);
-  const balanceError = mode === "sell" && rawAmount > positions[side];
+  const balanceError = mode === "sell" && positionsKnown && rawAmount > positions[side];
 
   const trade = async () => {
     if (!client || !quote || rawAmount <= 0 || balanceError) return;
@@ -139,10 +143,12 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
       <div><span>You receive</span><strong>{quote ? tokens(quote.out) : "—"} {mode === "buy" ? side.toUpperCase() : "mUSDC"}</strong></div>
       <div><span>pm-AMM swap fee</span><span>{quote ? `${tokens(quote.fee)} mUSDC` : "—"}</span></div>
       <div><span>Minimum received · 1% slippage</span><span>{quote ? tokens(minOutput(quote)) : "—"}</span></div>
+      <div className="quote-footnote"><span>Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation.</span></div>
       {mode === "buy" && quote && <div className="potential-payout"><span>If {side.toUpperCase()} wins</span><span>{tokens(quote.out)} mUSDC payout</span></div>}
     {wallet.status === "unfunded" && <p className="muted-note">Your temporary test wallet funds itself from the devnet faucet when you trade — usually a few seconds.</p>}
     </div>
     {balanceError && <p className="form-error">You only hold {tokens(positions[side])} {side.toUpperCase()} tokens.</p>}
+    {mode === "sell" && !positionsKnown && <p className="muted-note">We could not read your {side.toUpperCase()} balance just now, so the sell amount is unchecked — the transaction itself will refuse it if it is too large.</p>}
     {error && <p className="form-error" role="alert">{error}</p>}
     <button className={`button button-full ${side === "yes" ? "button-primary" : "button-no"}`} onClick={trade} disabled={loading || !client || !quote || rawAmount <= 0 || balanceError || market.state.expired}>
       {loading ? <span className="button-loader" /> : <ArrowUpRight size={17} />}{market.state.expired ? "Market ended" : `${mode === "buy" ? "Buy" : "Sell"} ${side.toUpperCase()}`}

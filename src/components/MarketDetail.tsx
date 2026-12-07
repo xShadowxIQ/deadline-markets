@@ -129,7 +129,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
                 <span className={`trade-side ${trade.label.startsWith("USDC") ? "is-buy" : "is-sell"}`}>{trade.label}</span>
                 <span className="trade-size">{trade.size.toFixed(2)}</span>
                 <span className="trade-wallet">{shortKey(trade.wallet)}</span>
-                <span className="trade-time">{new Date(trade.at).toLocaleString()}</span>
+                <span className="trade-time">{formatDate(Math.floor(new Date(trade.at).getTime() / 1000))}</span>
               </li>)}
             </ul>
             <p className="activity-note">Each row is one successful swap instruction decoded from chain, with its direction and input size.</p>
@@ -143,7 +143,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
           {issue ? <div className="issue-receipt-grid">
             <div><span>Issue state</span><strong className={issue.state === "closed" ? "text-yes" : "text-open"}>{issue.state.toUpperCase()}</strong></div>
             <div><span>Opened by</span><strong>@{issue.user?.login ?? "unknown"}</strong></div>
-            <div><span>Last updated</span><strong>{new Date(issue.updated_at).toLocaleString()}</strong></div>
+            <div><span>Last updated</span><strong>{formatDate(Math.floor(new Date(issue.updated_at).getTime() / 1000))}</strong></div>
             <a href={issue.html_url} target="_blank" rel="noreferrer">Open source issue <ExternalLink size={14} /></a>
           </div> : <p className="receipt-loading">{issueError || "Reading the public issue receipt…"}</p>}
         </section>
