@@ -1,0 +1,11 @@
+{
+  "present": 1,
+  "text": "What a trade costs you here\npool 131.4 mUSDC · mid 50.5%",
+  "rows": [
+    "1 mUSDC\t1.93 YES\t51.87%\t51.13%\t0.02",
+    "5 mUSDC\t9.43 YES\t53.03%\t53.40%\t0.10",
+    "25 mUSDC\t42.98 YES\t58.16%\t63.33%\t0.50",
+    "100 mUSDC\t140.16 YES\t71.35%\t86.00%\t2.00"
+  ],
+  "pageErrors": []
+}

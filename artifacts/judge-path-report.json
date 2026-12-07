@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T03:38:45.129Z",
+  "generatedAt": "2026-12-07T09:32:54.355Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -29,6 +29,11 @@
       "detail": ""
     },
     {
+      "name": "market page shows the live price-impact table",
+      "ok": true,
+      "detail": "What a trade costs you here · pool 131.2 mUSDC · mid 50.5%"
+    },
+    {
       "name": "live pm-AMM quote shown",
       "ok": true,
       "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.928 YES · pm-AMM"
@@ -46,7 +51,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 53.55 · mUSDC · EXPECTED DAILY LVR · 4.833 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 52.35 · mUSDC · EXPECTED DAILY LVR · 4.944 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -123,8 +128,8 @@
   "checks": {
     "allStepsPassed": true,
     "noPageErrors": true,
-    "passed": 21,
-    "total": 21,
+    "passed": 22,
+    "total": 22,
     "liveChainReads": true
   }
 }

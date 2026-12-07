@@ -77,6 +77,9 @@ function step(name, ok, detail) {
     if (liveMarket) {
       await page.getByLabel("Trade amount").fill("1");
       await page.waitForTimeout(2500);
+      const impactSummary = page.locator(".impact-table summary").first();
+      const hasImpact = (await impactSummary.count()) > 0;
+      step("market page shows the live price-impact table", hasImpact, hasImpact ? (await impactSummary.innerText()).replace(/\n+/g, " · ") : "");
       const quoteText = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
       step("live pm-AMM quote shown", /You receive/.test(quoteText), quoteText.slice(0, 120));
       step("slippage bound shown", /slippage/i.test(quoteText));
