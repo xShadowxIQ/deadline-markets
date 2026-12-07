@@ -2,6 +2,10 @@
 
 PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a public issue into a YES/NO market, trade whether it closes on time, and use its public event history to propose a resolution on Solana devnet.
 
+![The live board: three open markets, two of them on issues we do not control, with the traction panel decoded from chain](artifacts/demo-preview.gif)
+
+<sub>The live app, captured frame by frame: the board, the traction panel read from chain, and the external market's pm-AMM quote. The full 90-second walkthrough is <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.8.0/deadline-demo-v3.mp4">here</a>.</sub>
+
 - **Live app:** https://xshadowxiq.github.io/deadline-markets/
 - **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
 - **Second external market:** [solana-foundation/solana-improvement-documents#747](https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300) — a live SIMD discussion in the canonical Solana repo, created through the app's own **New market** flow (`artifacts/create-flow-live.json`)

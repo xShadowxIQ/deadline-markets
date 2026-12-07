@@ -38,6 +38,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 20 checks, per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. |
 | [`create-flow-live.json`](create-flow-live.json) | The shipped **New market** flow in a real browser against the deployed app: the GitHub issue preview, the on-chain market it created (`deadline:solana-foundation/solana-improvement-documents#747`, market `66488752408300`) and the confirmation toast. |
 | [`trade-path-live.json`](trade-path-live.json) | The shipped trade path in a real browser against the deployed app: the funded burner, the exact pm-AMM quote, the confirmation toast and the on-chain receipt — verified on chain (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction). It also records the honest failure when the public RPC refuses. |
+| `demo-preview.gif` | A 10-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. |
 | [`rules-check.json`](rules-check.json) | The official rules re-read from the hackathon page, with each stated requirement and how our entry satisfies it (and the current counts: 289 submissions, 1,708 registered, closing Dec 8 4pm ET). |
 | [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 39 links, 0 broken. Explorer links that block scripts are verified on devnet instead. |
 | [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
@@ -74,4 +75,5 @@ node scripts/trade-path-proof.cjs         # -> artifacts/trade-path-live.json (r
 node scripts/create-flow-proof.cjs         # -> artifacts/create-flow-live.json (real UI market creation)
 node scripts/trade-path-retry.cjs         # retries the UI trade until the public RPC accepts it
 node scripts/record-frames.cjs && node scripts/make-video-v3.cjs && node scripts/video-qc.cjs
+ffmpeg -y -ss 31 -t 10 -i artifacts/deadline-demo-v3.mp4 -vf "fps=10,scale=720:-1" artifacts/demo-preview.gif
 ```
