@@ -32,12 +32,20 @@ Prediction markets for software deadlines.
 Deadline turns public GitHub issues into YES/NO "will it close by the deadline?" markets on PREDICT's pm-AMM.
 ```
 
-## Short description (759 characters, use if the field is small)
+## Short description (807 characters, use if the field is small)
+
+**Tighter variant (if the field is stricter still):**
 
 ```
-Deadline is a prediction market for public bounties and cross-team GitHub deadlines: paste a public issue and get a YES/NO market with an on-chain deadline; at expiry GitHub's close/reopen history proposes the outcome, which the creator submits on-chain.
+Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market on PREDICT's pm-AMM. The rule lives on-chain as deadline:owner/repo#issue; GitHub's close/reopen history proposes the outcome at expiry. A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds. Devnet only; test funds have no value.
 
-Every quote, swap and settlement runs through PREDICT's pm-AMM (uniform LVR, dynamic L_t = L₀√(T−t) liquidity, continuous LP yield). The rule lives on-chain as deadline:owner/repo#issue.
+Live: https://xshadowxiq.github.io/deadline-markets/
+```
+
+```
+Deadline is a prediction market for public bounties and cross-team GitHub deadlines: paste a public issue and get a YES/NO market with an on-chain deadline; at expiry GitHub's close/reopen history proposes the outcome, which the creator submits on-chain. Built during the hackathon on PREDICT's unchanged program.
+
+Every quote, swap and settlement runs through PREDICT's pm-AMM (uniform LVR, dynamic L_t = L₀√(T−t) liquidity, LP yield). The rule lives on-chain as deadline:owner/repo#issue.
 
 A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds without a wallet. Devnet only; test funds have no value.
 
