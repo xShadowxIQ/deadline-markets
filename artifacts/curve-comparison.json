@@ -1,0 +1,204 @@
+{
+  "generatedAt": "2026-12-07T07:32:23.446Z",
+  "method": "Same starting price, same pool value, same 2% fee. pm-AMM quoted with @pm-amm/sdk estimateSwapOutput; constant-product solved directly (x*y=k).",
+  "markets": [
+    {
+      "marketId": "202847948557821",
+      "name": "deadline:sparkfun-labs/pm-amm#12",
+      "pda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+      "price": 0.5054118353551917,
+      "poolValueUsdc": 132.26907517738874,
+      "secondsLeft": 464721,
+      "rows": [
+        {
+          "sizeUsdc": 5,
+          "pmamm": {
+            "outputTokens": 9617182.443617456,
+            "avgPrice": 1.9234364887234912,
+            "priceImpactPct": 5.73083831167782
+          },
+          "constantProduct": {
+            "outputTokens": 4561995.406529945,
+            "avgPrice": 0.912399081305989,
+            "priceImpactPct": -4.064484137325482
+          },
+          "pmammAdvantageTokens": -5055187.03708751
+        },
+        {
+          "sizeUsdc": 25,
+          "pmamm": {
+            "outputTokens": 43800777.158511475,
+            "avgPrice": 1.752031086340459,
+            "priceImpactPct": 25.609554258290324
+          },
+          "constantProduct": {
+            "outputTokens": 17877248.718099333,
+            "avgPrice": 0.7150899487239734,
+            "priceImpactPct": -27.083805952147443
+          },
+          "pmammAdvantageTokens": -25923528.44041214
+        },
+        {
+          "sizeUsdc": 100,
+          "pmamm": {
+            "outputTokens": 142656485.75916857,
+            "avgPrice": 1.4265648575916856,
+            "priceImpactPct": 70.67368273251346
+          },
+          "constantProduct": {
+            "outputTokens": 39487025.57613611,
+            "avgPrice": 0.39487025576136114,
+            "priceImpactPct": -169.00672716025048
+          },
+          "pmammAdvantageTokens": -103169460.18303245
+        },
+        {
+          "sizeUsdc": 500,
+          "pmamm": {
+            "outputTokens": 551875010.7108307,
+            "avgPrice": 1.1037500214216613,
+            "priceImpactPct": 97.85563404229183
+          },
+          "constantProduct": {
+            "outputTokens": 58269935.11132552,
+            "avgPrice": 0.11653987022265104,
+            "priceImpactPct": -1255.4434870761022
+          },
+          "pmammAdvantageTokens": -493605075.5995052
+        }
+      ]
+    },
+    {
+      "marketId": "66488752408300",
+      "name": "deadline:solana-foundation/solana-improvement-documents#747",
+      "pda": "BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ",
+      "price": 0.5000000010000096,
+      "poolValueUsdc": 123.76377146079602,
+      "secondsLeft": 589764,
+      "rows": [
+        {
+          "sizeUsdc": 5,
+          "pmamm": {
+            "outputTokens": 9697046.956130765,
+            "avgPrice": 1.939409391226153,
+            "priceImpactPct": 6.245148739252695
+          },
+          "constantProduct": {
+            "outputTokens": 4540471.368284962,
+            "avgPrice": 0.9080942736569925,
+            "priceImpactPct": -4.411493910127887
+          },
+          "pmammAdvantageTokens": -5156575.587845803
+        },
+        {
+          "sizeUsdc": 25,
+          "pmamm": {
+            "outputTokens": 43862513.61909833,
+            "avgPrice": 1.754500544763933,
+            "priceImpactPct": 27.696456792136882
+          },
+          "constantProduct": {
+            "outputTokens": 17551205.1812181,
+            "avgPrice": 0.702048207248724,
+            "priceImpactPct": -29.609297558343307
+          },
+          "pmammAdvantageTokens": -26311308.43788023
+        },
+        {
+          "sizeUsdc": 100,
+          "pmamm": {
+            "outputTokens": 141596455.85934797,
+            "avgPrice": 1.4159645585934797,
+            "priceImpactPct": 74.74121062433528
+          },
+          "constantProduct": {
+            "outputTokens": 37930655.95814391,
+            "avgPrice": 0.3793065595814391,
+            "priceImpactPct": -184.15892651690672
+          },
+          "pmammAdvantageTokens": -103665799.90120405
+        },
+        {
+          "sizeUsdc": 500,
+          "pmamm": {
+            "outputTokens": 549374487.5961442,
+            "avgPrice": 1.0987489751922883,
+            "priceImpactPct": 99.99909461107265
+          },
+          "constantProduct": {
+            "outputTokens": 54943140.53769796,
+            "avgPrice": 0.10988628107539593,
+            "priceImpactPct": -1344.1563211810055
+          },
+          "pmammAdvantageTokens": -494431347.0584462
+        }
+      ]
+    },
+    {
+      "marketId": "161751696497201",
+      "name": "deadline:xShadowxIQ/deadline-markets#2",
+      "pda": "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS",
+      "price": 0.49372352846446793,
+      "poolValueUsdc": 100.79810314617642,
+      "secondsLeft": 391198,
+      "rows": [
+        {
+          "sizeUsdc": 5,
+          "pmamm": {
+            "outputTokens": 9746521.227805838,
+            "avgPrice": 1.9493042455611675,
+            "priceImpactPct": 7.8059308166834676
+          },
+          "constantProduct": {
+            "outputTokens": 4465815.338292625,
+            "avgPrice": 0.8931630676585249,
+            "priceImpactPct": -5.5922151991345626
+          },
+          "pmammAdvantageTokens": -5280705.889513213
+        },
+        {
+          "sizeUsdc": 25,
+          "pmamm": {
+            "outputTokens": 43239195.718609005,
+            "avgPrice": 1.72956782874436,
+            "priceImpactPct": 33.73531850951714
+          },
+          "constantProduct": {
+            "outputTokens": 16485879.829008752,
+            "avgPrice": 0.6594351931603502,
+            "priceImpactPct": -38.714372876502914
+          },
+          "pmammAdvantageTokens": -26753315.889600255
+        },
+        {
+          "sizeUsdc": 100,
+          "pmamm": {
+            "outputTokens": 136812256.85817838,
+            "avgPrice": 1.3681225685817837,
+            "priceImpactPct": 84.34001789537503
+          },
+          "constantProduct": {
+            "outputTokens": 33282605.257959336,
+            "avgPrice": 0.33282605257959336,
+            "priceImpactPct": -240.14026598458122
+          },
+          "pmammAdvantageTokens": -103529651.60021904
+        },
+        {
+          "sizeUsdc": 500,
+          "pmamm": {
+            "outputTokens": 541010547.0910493,
+            "avgPrice": 1.0820210941820987,
+            "priceImpactPct": 102.5424956776131
+          },
+          "constantProduct": {
+            "outputTokens": 45698702.09602539,
+            "avgPrice": 0.09139740419205078,
+            "priceImpactPct": -1679.223393800644
+          },
+          "pmammAdvantageTokens": -495311844.9950239
+        }
+      ]
+    }
+  ]
+}

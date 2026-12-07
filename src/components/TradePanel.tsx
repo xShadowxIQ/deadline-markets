@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { solscanTxUrl } from "@pm-amm/sdk";
 import type { DeadlineMarket } from "../lib/markets";
+import { ImpactTable } from "./ImpactTable";
 import { minOutput, quoteSwap } from "../lib/pm-amm-helpers";
 import { friendlyError, tokens } from "../lib/view";
 import type { useBurnerWallet } from "../hooks/useBurnerWallet";
@@ -146,6 +147,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
     <button className={`button button-full ${side === "yes" ? "button-primary" : "button-no"}`} onClick={trade} disabled={loading || !client || !quote || rawAmount <= 0 || balanceError || market.state.expired}>
       {loading ? <span className="button-loader" /> : <ArrowUpRight size={17} />}{market.state.expired ? "Market ended" : `${mode === "buy" ? "Buy" : "Sell"} ${side.toUpperCase()}`}
     </button>
+    <ImpactTable market={market} />
     <p className="trade-disclaimer">Exact pm-AMM quote · 2% fee on the mUSDC leg · devnet funds only</p>
     {lastTx && <a className="tx-link" href={solscanTxUrl(lastTx, "devnet")} target="_blank" rel="noreferrer">Last transaction <ExternalLink size={14} /></a>}
     {(positions.yes > 0 || positions.no > 0) && <div className="wallet-position"><span>YOUR POSITION</span><div>{tokens(positions.yes)} YES · {tokens(positions.no)} NO</div></div>}
