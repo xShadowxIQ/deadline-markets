@@ -24,8 +24,23 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
 
   const report = { generatedAt: new Date().toISOString(), target: APP, checks: {}, notes: [] };
   try {
+    const coldStart = Date.now();
     await page.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
     await page.locator(".trade-panel").waitFor({ timeout: 60_000 });
+
+    // The traction panel must show a NUMBER quickly (the audited reading loads
+    // in parallel with the chain read) — a blank panel is a dead first screen.
+    let tractionValue = "";
+    let tractionAt = null;
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      const text = await page.locator(".traction-primary").innerText().catch(() => "");
+      tractionValue = (text.match(/THIRD-PARTY WALLETS\s*(\S+)/) || [])[1] || "";
+      if (tractionValue && tractionValue !== "\u2014") { tractionAt = Date.now() - coldStart; break; }
+      await page.waitForTimeout(500);
+    }
+    report.tractionValue = tractionValue;
+    report.tractionValueAfterMs = tractionAt;
+    report.checks.tractionShowsANumberQuickly = Boolean(tractionAt) && tractionAt < 15_000;
 
     // The burner wallet is created in the browser and funded automatically.
     let wallet = "";

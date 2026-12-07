@@ -3,7 +3,7 @@ import { PmAmmClient } from "@pm-amm/sdk";
 import { useBurnerWallet } from "./hooks/useBurnerWallet";
 import { DEVNET } from "./lib/burner";
 import { withRetries } from "./lib/async";
-import { formatDate, friendlyError } from "./lib/view";
+import { friendlyError } from "./lib/view";
 import {
   fetchDeadlineMarkets,
   fetchPublishedMarketPdas,
@@ -20,6 +20,7 @@ import type { Route } from "./lib/route";
 import { Home } from "./components/Home";
 import { MarketDetail } from "./components/MarketDetail";
 import { CreateMarket } from "./components/CreateMarket";
+import { MarketFallback } from "./components/MarketFallback";
 import { Footer, FundingBanner, Header, Toast } from "./components/Shell";
 import { RuleSimulator } from "./components/RuleSimulator";
 
@@ -171,30 +172,9 @@ export default function App() {
     /> :
       route.view === "simulate" ? <main className="simulator-page"><RuleSimulator onCreateMarket={(issueUrl) => { setCreatePrefill(issueUrl); setCreating(true); }} /></main> :
       selected ? <MarketDetail market={selected} wallet={wallet} onChanged={refreshMarkets} notify={notify} /> :
+      publishedSummary ? <MarketFallback summary={publishedSummary} marketId={route.id} /> :
       <main className="not-found"><span className="eyebrow">MARKET #{route.id}</span>
         <h1>{loading ? "Reading the market…" : loadError ? "The devnet RPC is busy." : "Market not found."}</h1>
-        {publishedSummary && <div className="not-found-summary">
-          <span className="market-source">{publishedSummary.issue.owner}/{publishedSummary.issue.repo}#{publishedSummary.issue.number}</span>
-          <h2>Will it close by {formatDate(publishedSummary.endTs)}?</h2>
-          <p>
-            {publishedSummary.resolved
-              ? `Settled — ${publishedSummary.winner?.toUpperCase()} won.`
-              : `YES ${Math.round(publishedSummary.price * 100)}¢ · NO ${Math.round((1 - publishedSummary.price) * 100)}¢`}
-            {" "}These are the last published figures; live pricing and trading need a chain read.
-          </p>
-          <div className="resolution-rule">
-            <span>RESOLUTION RULE (CARRIED ON-CHAIN IN THE MARKET NAME)</span>
-            <p>YES if the issue’s last close/reopen transition at the deadline is closed. Otherwise NO. GitHub timestamps at the deadline count.</p>
-          </div>
-          <div className="resolution-limitations">
-            <p><strong>Trust boundary:</strong> the UI proposes the GitHub result, but cannot stop the creator submitting something else on-chain through another client. Verify the submitted outcome, not just this evidence check.</p>
-            <p>If the creator never resolves, this market stays unsettled; V1 has no dispute or timeout path.</p>
-          </div>
-          <div className="not-found-links">
-            <a href={publishedSummary.issue.url ?? `https://github.com/${publishedSummary.issue.owner}/${publishedSummary.issue.repo}/issues/${publishedSummary.issue.number}`} target="_blank" rel="noreferrer">Open the GitHub issue</a>
-            <a href={`https://solscan.io/account/${publishedSummary.pda}?cluster=devnet`} target="_blank" rel="noreferrer">Open the market on Solscan</a>
-          </div>
-        </div>}
         <p>{loading
           ? "Looking for its public rule on Solana."
           : loadError
