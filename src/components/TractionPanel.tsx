@@ -31,6 +31,11 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
     let active = true;
     setReading(true);
     const run = async () => {
+      // Load the audited reading in parallel with the chain read: a judge
+      // should see a number immediately, not an empty panel for 25 seconds.
+      void fetchPublishedTraction().then((audit) => {
+        if (active && audit) setPublished({ summary: publishedTractionToSummary(audit), generatedAt: audit.generatedAt });
+      }).catch(() => undefined);
       try {
         const perMarket = await withRetries(() => withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
@@ -39,9 +44,8 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
         if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
         if (active) { setSummary(null); setStalled(true); }
-        // Fall back to the audited report, labelled with its timestamp.
-        const audit = await fetchPublishedTraction();
-        if (active && audit) setPublished({ summary: publishedTractionToSummary(audit), generatedAt: audit.generatedAt });
+        // The audited report (fetched above) stays on screen, labelled with its
+        // timestamp, so the panel never goes blank.
       } finally {
         if (active) setReading(false);
       }

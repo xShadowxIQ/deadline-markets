@@ -39,7 +39,7 @@ describe("Home judge path and pm-AMM reasoning", () => {
     />);
     const row = screen.getByText(/sparkfun-labs\/pm-amm#12/);
     expect(row).toBeTruthy();
-    expect(document.querySelector(".chain-label")?.textContent).toMatch(/LAST PUBLISHED STATE/i);
+    expect(document.querySelector(".chain-label")?.textContent).toMatch(/LAST KNOWN STATE/i);
   });
 
   it("explains why the pm-AMM beats the alternatives the sponsor asks about", () => {

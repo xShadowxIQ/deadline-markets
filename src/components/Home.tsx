@@ -87,7 +87,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
             {item === "open" ? `Open ${openCount}` : item[0].toUpperCase() + item.slice(1)}
           </button>)}
         </div>
-        <span className="chain-label">{stale ? "LAST PUBLISHED STATE · RPC BUSY" : "LIVE ON SOLANA DEVNET"}</span>
+        <span className="chain-label">{stale ? "LAST KNOWN STATE · RPC BUSY" : "LIVE ON SOLANA DEVNET"}</span>
       </div>
       <div className="market-list">
         {loading && summaries.length === 0 ? <div className="empty-state"><span className="loader" /><p>Reading markets from Solana…</p></div> :

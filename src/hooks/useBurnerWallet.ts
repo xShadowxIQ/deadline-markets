@@ -63,6 +63,15 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     try {
       const address = await connectInjectedWallet(provider);
       setExternal({ address, client: createInjectedClient(provider, address, connection) });
+      // If the visitor switches accounts in their wallet, drop the stale
+      // connection rather than signing with an address they no longer use.
+      const onAccountChanged = () => {
+        setExternal(null);
+        setStatus("loading");
+        setError("Your wallet changed account. Connect again to trade with the new one.");
+      };
+      provider.on?.("accountChanged", onAccountChanged);
+      provider.on?.("disconnect", onAccountChanged);
       setError(null);
       setStatus("ready");
       const balances = await getBalances(connection, new PublicKey(address)).catch(() => null);

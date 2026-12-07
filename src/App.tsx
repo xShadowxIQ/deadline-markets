@@ -29,6 +29,8 @@ export default function App() {
   const [publishedSummaries, setPublishedSummaries] = useState<MarketSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  /** When the chain was last read successfully (for the freshness label). */
+  const [lastLiveAt, setLastLiveAt] = useState<number | null>(null);
   const [creating, setCreating] = useState(false);
   const [createPrefill, setCreatePrefill] = useState<string | undefined>(undefined);
   const [route, setRoute] = useState<Route>(() => readRoute());
@@ -48,6 +50,7 @@ export default function App() {
       );
       setMarkets(result);
       setLoadError("");
+      setLastLiveAt(Date.now());
       if (options.cacheResult !== false && result.length > 0) {
         writeCachedMarketPdas(result.map((market) => market.pda.toBase58()));
       }
@@ -121,7 +124,10 @@ export default function App() {
   const liveSummaries = markets.map((market) => toSummary(market));
   const publishedSummary = route.view === "market" ? publishedSummaries.find((entry) => entry.id === route.id) : undefined;
   const summaries = liveSummaries.length > 0 ? liveSummaries : publishedSummaries;
-  const staleBoard = liveSummaries.length === 0 && publishedSummaries.length > 0;
+  // The board is "live" only when the chain was actually read recently; after
+  // a failed refresh the rows are the last known state, and must say so.
+  const boardIsFresh = lastLiveAt !== null && Date.now() - lastLiveAt < 90_000;
+  const staleBoard = (liveSummaries.length === 0 && publishedSummaries.length > 0) || (!boardIsFresh && loadError !== "");
   const created = async (id: string) => {
     setCreating(false);
     notify("Market created with real devnet liquidity");
