@@ -27,6 +27,8 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 
 **What was built during the hackathon:** everything in this submission. The pm-AMM program, its IDL and the SDK are unchanged — no Rust was written, no program was deployed, and no upstream code was modified to make this work; the app is a client that integrates the sponsor's engine, and the two open upstream pull requests are separate documentation contributions, not dependencies.
 
+**Our markets are also listed in PREDICT's own devnet app** ([pm-amm-devnet.vercel.app/markets](https://pm-amm-devnet.vercel.app/markets)), which lists every market on the program — so both external markets are visible to every builder using the sponsor's front end, not only through ours (`artifacts/sponsor-app-listing.json`).
+
 **Two of the six markets are external** — one on `sparkfun-labs/pm-amm#12`, one on a live SIMD discussion in `solana-foundation/solana-improvement-documents` — and the second was created through the app's own **New market** flow in a real browser (`artifacts/create-flow-live.json`: the issue preview, the on-chain market `66488752408300`, and the toast "Market created with real devnet liquidity").
 
 **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 10.89 mUSDC pm-AMM volume and 0.218 mUSDC in swap fees across all six markets. The auditable report is `artifacts/traction.json`.
