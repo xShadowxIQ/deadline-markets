@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-07T03:21:32.255Z",
+  "target": "https://xshadowxiq.github.io/deadline-markets/",
+  "issue": "https://github.com/solana-foundation/solana-improvement-documents/issues/747",
+  "steps": {
+    "walletPill": "8EJd…hYtn 4818.6 mUSDC",
+    "preview": "solana-foundation/solana-improvement-documents#747 · SIMD: check full 4-byte LE u32 discriminant in Loader v3 CPI allowlist · OPEN · @cavemanloverboy",
+    "marketId": "66488752408300",
+    "toast": "Market created with real devnet liquidity",
+    "createError": "",
+    "noPageErrors": true
+  },
+  "pageErrors": []
+}

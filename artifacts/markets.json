@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07T02:45:03.820Z",
+  "generatedAt": "2026-12-07T03:28:13.739Z",
   "network": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
-  "count": 5,
+  "count": 6,
   "markets": [
     {
       "id": "233482415536131",
@@ -98,12 +98,7 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
       "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201",
       "solscanUrl": "https://solscan.io/account/EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS?cluster=devnet",
-      "activity": {
-        "swaps": 1,
-        "traders": 0,
-        "volumeUsdc": 0.99,
-        "swapFeesUsdc": 0.0198
-      }
+      "activity": null
     },
     {
       "id": "202847948557821",
@@ -128,6 +123,31 @@
         "traders": 0,
         "volumeUsdc": 4.95,
         "swapFeesUsdc": 0.099
+      }
+    },
+    {
+      "id": "66488752408300",
+      "pda": "BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ",
+      "name": "deadline:solana-foundation/solana-improvement-documents#747",
+      "issue": {
+        "owner": "solana-foundation",
+        "repo": "solana-improvement-documents",
+        "number": 747,
+        "url": "https://github.com/solana-foundation/solana-improvement-documents/issues/747"
+      },
+      "endTs": 1797218507,
+      "deadline": "2026-12-14T03:21:47.000Z",
+      "yesPrice": 0.5,
+      "resolved": false,
+      "winner": null,
+      "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+      "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300",
+      "solscanUrl": "https://solscan.io/account/BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ?cluster=devnet",
+      "activity": {
+        "swaps": 0,
+        "traders": 0,
+        "volumeUsdc": 0,
+        "swapFeesUsdc": 0
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T01:56:53.665Z",
-  "checked": 39,
+  "generatedAt": "2026-12-07T03:32:04.198Z",
+  "checked": 40,
   "broken": 0,
   "results": [
     {
@@ -25,6 +25,14 @@
         "SUBMISSION-FORM.md",
         "JUDGING-SCORECARD.md",
         "OUTREACH.md"
+      ]
+    },
+    {
+      "url": "https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md"
       ]
     },
     {
