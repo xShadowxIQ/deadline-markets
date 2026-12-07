@@ -391,3 +391,37 @@ different phrasing; the audit now covers that format too.
 
 WORKAROUND When a number in prose can be written several ways, teach the audit every phrasing, or the audit
 only certifies the wording it knows.
+
+---
+
+## Entry 14 — The SDK's quote helper is pre-fee, so we stopped trusting it for user-facing numbers
+
+FINDING   We wanted to quantify the pm-AMM's price impact against a constant-product AMM for the submission.
+The first step was to quote the pm-AMM, and the obvious helper — the SDK's `estimateSwapOutput` — did not
+agree with our own quote by ~20%. Two competing explanations: our maths was wrong, or the SDK's was.
+
+TURN      The chain settled it. Our live trade (receipt
+`5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN`) showed the app
+displaying "You receive 1.95 YES" and the chain moving 1,950,100 raw YES to the buyer — so our quote was
+right. Then the reconciliation: the SDK's estimate equals our quote *exactly* when both are given the same
+**net** amount (1,966,998 = 1,966,998 raw at 1 mUSDC, 9,616,222 at 5, 43,784,494 at 25). The SDK helper is
+**gross, pre-fee**; the program charges 2% on the USDC leg. A client that shows it as "you receive"
+over-promises by the fee.
+
+PATH      Measured the deltas on chain -> compared net-for-net -> proved the SDK returns the pre-fee output
+-> filed upstream issue #16 with the table and the receipt -> replaced the planned constant-product
+comparison with a live price-impact panel computed from the program's own curve (1 / 5 / 25 / 100 mUSDC,
+realised average price, where the pool lands, fee) -> 8 new tests -> judge-path check 21 -> 22.
+
+RULED OUT A numeric pm-AMM-vs-constant-product table. Every calibration is arguable: matching the price,
+the pool value, the local depth or the inventory each gives a different CP pool, and a judge can fairly
+call a rigged calibration a rigged calibration. The honest, checkable version is the impact curve of the
+pool you are actually trading in.
+
+SPAWNED   `src/lib/impact.ts` (+ tests), `src/components/ImpactTable.tsx` (+ tests), upstream issue #16.
+
+SURPRISE  The reference app does its own fee math (`app/src/hooks/use-swap-quote.ts`) and never calls
+`estimateSwapOutput`, which is why this sharp edge has not bitten the sponsor's own client.
+
+WORKAROUND When two implementations disagree, find a case where the chain is the referee — a real receipt
+with token deltas — instead of arguing from formulas.
