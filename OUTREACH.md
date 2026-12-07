@@ -115,6 +115,11 @@ unevenly and collapses at expiry. PREDICT's pm-AMM gives uniform loss-versus-reb
 **"Is it audited?"** — No. It is a devnet proof of concept built on PREDICT's open-source program; we inherit
 PREDICT's own limits (centralized resolution, single-key upgrade authority, no third-party audit).
 
+## If a judge asks for the latest
+
+`SUBMISSION-UPDATE.md` lists what changed since the entry was submitted (video URL, test count, the live
+trade proof) — paste-ready, old value next to new.
+
 ## Tracking rule
 
 After outreach, rerun:
