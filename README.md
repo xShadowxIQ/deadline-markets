@@ -105,6 +105,10 @@ Why that matters for GitHub-issue markets, and how it compares to the alternativ
 
 What we actually use: `createMarket` (binary, custom deadline, seeded liquidity) · exact time-aware quote from the SDK math · `swap` with a 1% slippage bound · `resolve` · `claim`. That is 34 instructions and 266 tests from PREDICT, on the same program ID for devnet and mainnet.
 
+**We checked the SDK against the program, and the program won.** Our quote is not a black box: `src/lib/pm-amm-contract.test.ts` pins every rule to the upstream Rust — the 2% fee on the USDC leg (`swap.rs`), `L_eff = L₀√(T−t)` and all six swap directions (`pm_math.rs`), the ±5.9 z-clamp, and the curve's `base(u) = uΦ(u) + φ(u)` — and cross-checks our client quote against an independent implementation at the same net amount. It matches to the raw unit, and it matches the chain: the app quoted 1.95 YES and the chain moved **1,950,100 raw YES** to the buyer.
+
+That check found a sharp edge worth passing on: the SDK's `estimateSwapOutput` returns the **pre-fee** output, so a client that shows it as "you receive" over-promises by the 2% swap fee. We filed it upstream with the measurement and the receipt ([sparkfun-labs/pm-amm#16](https://github.com/sparkfun-labs/pm-amm/issues/16)) and our client applies the fee itself.
+
 **Model caveat, stated plainly:** the pm-AMM paper notes it is optimal for random-walk-like scores and less so for one-off surprises. We use it for its liquidity and LVR properties on binary markets with deterministic, verifiable resolution—not because a deadline close is a perfect random walk. Sources: [pm-AMM docs](https://predict-pm-amm.dev/) and the [Paradigm paper](https://www.paradigm.xyz/writing/pm-amm).
 
 ## Provide liquidity (and the one known pm-AMM limit)
