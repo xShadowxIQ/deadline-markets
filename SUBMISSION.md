@@ -113,6 +113,11 @@ If GitHub returns 403 or a shared-IP rate limit during evidence checking, the UI
 - The external-issue outreach comment is public: https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7442400833
 - We contribute upstream instead of only consuming the engine: open pull requests **[#13](https://github.com/sparkfun-labs/pm-amm/pull/13)** (a runnable `examples/github-issue-market/` example) and **[#15](https://github.com/sparkfun-labs/pm-amm/pull/15)** (client-side handling for the compute-unit limit, added to the devnet guide) for the use case the sponsor’s own brief names (*“a market on every GitHub issue or tweet”*), with a dry-run default, duplicate protection, the creator-submits trust boundary documented, and the known compute-unit limit. Status: **open, not merged** — the sponsor lists merged contributors as authors on [predict-pm-amm.dev](https://predict-pm-amm.dev/), and we are not claiming credit we have not received. Our reproduction of the `deposit_liquidity` compute-unit limit is public in [pm-amm#12](https://github.com/sparkfun-labs/pm-amm/issues/12#issuecomment-7448742190), and our builder report upstream is [pm-amm#14](https://github.com/sparkfun-labs/pm-amm/issues/14) — it states what runs on devnet, the traction numbers (0 third-party wallets so far) and the weak spots we know about, because a submission that hides those reads worse than one that names them.
 
+## Updating the submitted entry
+
+The form stays editable until Dec 8. The only fields that changed since it was submitted are listed in
+[`SUBMISSION-UPDATE.md`](SUBMISSION-UPDATE.md) (paste-ready, with the old and new values).
+
 ## How to reach it
 
 Paste-ready posts for X, Discord and Telegram — including the community channels the hackathon page points to — are in [`OUTREACH.md`](OUTREACH.md). The same kit names the one thing we need from readers: someone opening the app and trading, so the chain-decoded traction count stops being zero.

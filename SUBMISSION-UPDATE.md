@@ -1,0 +1,44 @@
+# Submission update — paste-ready (v1.7.0)
+
+You already submitted the entry. The form stays editable until **Dec 8, 4:00 PM ET**, so these are the
+only fields that need replacing if you want the entry to match the current build. Everything else in
+`SUBMISSION-FORM.md` is unchanged.
+
+## 1. Links to swap
+
+| Field | Old | New |
+|---|---|---|
+| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4` |
+| Source | unchanged | `https://github.com/xShadowxIQ/deadline-markets` |
+| App | unchanged | `https://xshadowxiq.github.io/deadline-markets/` |
+
+## 2. One sentence to add to the description
+
+> The judge's first click is proven: a real browser on the deployed app clicked Buy YES on the external
+> market and produced a confirmed swap (`5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN`, `err: null`), verified on devnet.
+
+## 3. Numbers to update
+
+| Claim | Old | New |
+|---|---|---|
+| Tests | 63 | **100** unit and component tests |
+| Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **6 swaps / 10.89 mUSDC / 0.218 mUSDC fees** |
+| Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
+
+## 4. Optional: what is new since you submitted
+
+- A **rule simulator** (`#/simulate`) that replays any public issue's close/reopen history against a chosen
+  date, with a one-click path from a simulated issue to a prefilled market form.
+- **A public JSON API** for the board (`/markets.json`) and a **trade tape** that decodes every swap from chain.
+- **A liquidity panel**: pool value, expected daily LVR, LP shares, and the permissionless `dC_t` accrual.
+- **Resilience work**: the board renders even when the public devnet RPC refuses, the traction panel falls
+  back to the audited report, and the funding action is available on every page.
+- **Two upstream pull requests** to the sponsor: a runnable GitHub-issue market example (#13) and the
+  client-side handling for the compute-unit limit (#15) — both open, and marked as such.
+
+## 5. What not to change
+
+- Do **not** inflate traction. `0 third-party wallets / 0 third-party swaps` is the number, and naming the
+  weakness is worth more to a judge than a larger-sounding claim.
+- Keep the devnet-only caveat and the creator-submits trust boundary. They are the two most credible sentences
+  in the entry.
