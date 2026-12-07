@@ -44,7 +44,8 @@ The sponsor's brief asks for **a working app anyone can open and use** (deployed
 
 ---
 
-## Known risks to our own score
+| A dry shared faucet | The devnet faucet grants test mUSDC but its SOL drip stops when its reserve runs low, so a judge's first trade can fail on the network fee. We now: (a) name the missing fee in the banner, (b) set the SOL floors from measured costs, (c) let a visitor **connect their own devnet wallet** (Phantom/Solflare/Backpack) so their own SOL pays the fee — proven in a real browser (`artifacts/connect-wallet-check.json`), and (d) publish the burner address so the judge can fund it at any public devnet faucet. |
+| Known risks to our own score |
 
 Stated here so a judge does not have to find them:
 
