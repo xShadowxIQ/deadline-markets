@@ -1,11 +1,95 @@
 {
-  "generatedAt": "2026-12-07T06:04:06.991Z",
+  "generatedAt": "2026-12-07T12:17:29.553Z",
   "target": "https://pm-amm-devnet.vercel.app/markets",
+  "method": "Intercepted every getProgramAccounts call PREDICT's devnet front end makes for the pm-AMM program and checked whether our market PDAs are in the account sets it fetched.",
   "checks": {
-    "listsDeadlineRules": true,
-    "listsThePmdammIssueMarket": true,
-    "listsTheSimdMarket": true
+    "appScansThePmAmmProgramOnChain": true,
+    "theirScanIncludesOurMarkets": true
   },
-  "note": "PREDICT's own devnet front end lists every market on the program, so both Deadline markets are visible to every builder using it — not only through our app.",
-  "totals": null
+  "scans": [
+    {
+      "filters": [
+        {
+          "memcmp": {
+            "offset": 0,
+            "bytes": "A6qkiCbzDFM",
+            "encoding": "base58"
+          }
+        },
+        {
+          "dataSize": 560
+        }
+      ],
+      "accountsReturned": 0,
+      "ourMarketsFound": []
+    },
+    {
+      "filters": [
+        {
+          "memcmp": {
+            "offset": 0,
+            "bytes": "3UDmSPwh2fa",
+            "encoding": "base58"
+          }
+        },
+        {
+          "dataSize": 288
+        }
+      ],
+      "accountsReturned": 51,
+      "ourMarketsFound": []
+    },
+    {
+      "filters": [
+        {
+          "memcmp": {
+            "offset": 0,
+            "bytes": "dkokXHR3DTw",
+            "encoding": "base58"
+          }
+        },
+        {
+          "dataSize": 443
+        }
+      ],
+      "accountsReturned": 12316,
+      "ourMarketsFound": [
+        {
+          "pda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+          "issue": "sparkfun-labs/pm-amm#12"
+        },
+        {
+          "pda": "BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ",
+          "issue": "solana-foundation/solana-improvement-documents#747"
+        },
+        {
+          "pda": "VNo9oZeiyKUsVo5DGP2dmDfXwm3GyuVsJbLLZSzpBfa",
+          "issue": "xShadowxIQ/deadline-markets#3"
+        },
+        {
+          "pda": "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS",
+          "issue": "xShadowxIQ/deadline-markets#4"
+        }
+      ]
+    }
+  ],
+  "ourMarketsInTheirScan": [
+    {
+      "pda": "6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf",
+      "issue": "sparkfun-labs/pm-amm#12"
+    },
+    {
+      "pda": "BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ",
+      "issue": "solana-foundation/solana-improvement-documents#747"
+    },
+    {
+      "pda": "VNo9oZeiyKUsVo5DGP2dmDfXwm3GyuVsJbLLZSzpBfa",
+      "issue": "xShadowxIQ/deadline-markets#3"
+    },
+    {
+      "pda": "EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS",
+      "issue": "xShadowxIQ/deadline-markets#4"
+    }
+  ],
+  "note": "PREDICT's devnet front end has no internal market API: it scans the pm-AMM program on devnet, so every Deadline market is in its list by construction — visible to any builder using the sponsor's app, not only through ours."
 }

@@ -25,6 +25,7 @@ export function ImpactTable({ market }: { market: DeadlineMarket }) {
       <summary>
         <span>What a trade costs you here</span>
         <span className="impact-pool">pool {table.poolUsdc.toFixed(1)} mUSDC · mid {(table.price * 100).toFixed(1)}%</span>
+        <span className="impact-chevron" aria-hidden="true" />
       </summary>
       <table>
         <thead>
