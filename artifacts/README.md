@@ -40,6 +40,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`trade-path-live.json`](trade-path-live.json) | The shipped trade path in a real browser against the deployed app: the funded burner, the exact pm-AMM quote, the confirmation toast and the on-chain receipt — verified on chain (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction). It also records the honest failure when the public RPC refuses. |
 | `demo-preview.gif` | A 10-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. |
 | `.github/assets/social-preview.png` | The 1200×630 card GitHub shows when the repo link is shared — it states the two external markets, the browser proofs and the honest third-party number. |
+| [`sponsor-app-listing.json`](sponsor-app-listing.json) / [`sponsor-app-listing.png`](sponsor-app-listing.png) | Proof that both Deadline markets are listed in PREDICT's own devnet front end — the sponsor's app lists every market on the program, so the markets are visible to every builder using it. |
 | [`rules-check.json`](rules-check.json) | The official rules re-read from the hackathon page, with each stated requirement and how our entry satisfies it (and the current counts: 289 submissions, 1,708 registered, closing Dec 8 4pm ET). |
 | [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 39 links, 0 broken. Explorer links that block scripts are verified on devnet instead. |
 | [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
@@ -66,6 +67,7 @@ node scripts/traction-report.cjs        # -> artifacts/traction.json
 node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
 node scripts/rules-check.cjs              # -> artifacts/rules-check.json (requirements vs. our entry)
+node scripts/sponsor-app-check.cjs         # -> artifacts/sponsor-app-listing.json (our markets in PREDICT's app)
 node scripts/publish-markets-api.cjs     # -> public/markets.json + artifacts/markets.json
 node scripts/judge-path-check.cjs        # -> artifacts/judge-path-report.json (+ screenshots)
 node scripts/fresh-visitor-check.cjs     # -> artifacts/fresh-visitor.json

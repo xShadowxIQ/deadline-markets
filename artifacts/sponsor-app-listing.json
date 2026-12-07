@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-07T06:04:06.991Z",
+  "target": "https://pm-amm-devnet.vercel.app/markets",
+  "checks": {
+    "listsDeadlineRules": true,
+    "listsThePmdammIssueMarket": true,
+    "listsTheSimdMarket": true
+  },
+  "note": "PREDICT's own devnet front end lists every market on the program, so both Deadline markets are visible to every builder using it — not only through our app.",
+  "totals": null
+}
