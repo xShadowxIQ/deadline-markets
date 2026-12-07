@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:53:32.691Z",
+  "generatedAt": "2026-12-07T01:42:18.612Z",
   "video": "artifacts/deadline-demo-v3.mp4",
   "durationSeconds": 89,
   "method": "One frame sampled per second, downscaled to 64x36 greyscale; stddev measures pixel variation. A blank or single-colour shot scores near zero.",

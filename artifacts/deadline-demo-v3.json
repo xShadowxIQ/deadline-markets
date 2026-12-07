@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:52:38.668Z",
+  "generatedAt": "2026-12-07T01:41:54.939Z",
   "output": "/root/hackathons/perps-prediction-2026/deadline/artifacts/deadline-demo-v3.mp4",
   "durationSeconds": 89,
   "segments": [
@@ -90,7 +90,7 @@
       ]
     },
     "traction": {
-      "generatedAt": "2026-12-06T22:21:00.315Z",
+      "generatedAt": "2026-12-07T01:34:18.738Z",
       "network": "devnet",
       "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
       "excludedWallets": [
@@ -98,14 +98,14 @@
       ],
       "thirdPartySwapCount": 0,
       "uniqueThirdPartyWallets": 0,
-      "projectWalletSwapCount": 5,
+      "projectWalletSwapCount": 6,
       "pmAmmMetrics": {
         "thirdPartyVolumeUsdc": 0,
         "thirdPartySwapFeesUsdc": 0,
         "thirdPartyProtocolFeesUsdc": 0,
         "thirdPartyCreatorFeesUsdc": 0,
-        "projectVolumeUsdc": 9.9,
-        "projectSwapFeesUsdc": 0.198
+        "projectVolumeUsdc": 10.89,
+        "projectSwapFeesUsdc": 0.2178
       },
       "marketsScanned": [
         {

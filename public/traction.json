@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T01:08:23.532Z",
+  "generatedAt": "2026-12-07T01:40:15.969Z",
   "network": "devnet",
   "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
   "excludedWallets": [
@@ -7,14 +7,14 @@
   ],
   "thirdPartySwapCount": 0,
   "uniqueThirdPartyWallets": 0,
-  "projectWalletSwapCount": 5,
+  "projectWalletSwapCount": 6,
   "pmAmmMetrics": {
     "thirdPartyVolumeUsdc": 0,
     "thirdPartySwapFeesUsdc": 0,
     "thirdPartyProtocolFeesUsdc": 0,
     "thirdPartyCreatorFeesUsdc": 0,
-    "projectVolumeUsdc": 9.9,
-    "projectSwapFeesUsdc": 0.198
+    "projectVolumeUsdc": 10.89,
+    "projectSwapFeesUsdc": 0.2178
   },
   "marketsScanned": [
     {

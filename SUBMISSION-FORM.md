@@ -38,7 +38,7 @@ Deadline is a prediction market for public bounties and cross-team GitHub deadli
 Every market, quote, swap and settlement runs through PREDICT's pm-AMM: uniform loss-versus-rebalancing, dynamic L_t = L₀√(T−t) liquidity, continuous LP yield and 1:1 collateralized settlement. The market rule lives on-chain as deadline:owner/repo#issue, so there is no private registry.
 
 Live devnet demo: https://xshadowxiq.github.io/deadline-markets/
-89s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4
+89s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4
 ```
 
 ## Full description (use if the field is generous)
@@ -56,7 +56,7 @@ Why Solana: market state, liquidity, settlement and the resolution rule are publ
 
 Built during the hackathon: everything — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (100 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 89-second walkthrough and the deployment.
 
-Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own wallet's 5 swaps / 9.90 mUSDC volume / 0.198 mUSDC in fees are excluded and labelled as such in artifacts/traction.json. We publish the raw numbers rather than projections; a monitor we run every 30 minutes reports real on-chain changes in artifacts/traction-live.json.
+The judge's first click is proven: a real browser on the deployed app clicked Buy YES on the external market and got a confirmed swap (artifacts/trade-path-live.json, regenerate with node scripts/trade-path-proof.cjs). Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own wallet's 5 swaps / 10.89 mUSDC volume / 0.218 mUSDC in fees are excluded and labelled as such in artifacts/traction.json. We publish the raw numbers rather than projections; a monitor we run every 30 minutes reports real on-chain changes in artifacts/traction-live.json.
 
 Known limits, stated up front: resolution is creator-submitted rather than dispute-protected, and V1 deliberately scopes to cross-team and public-bounty issues because betting on your own deadline is weak incentive design.
 ```
@@ -65,7 +65,7 @@ Known limits, stated up front: resolution is creator-submitted rather than dispu
 
 ```
 Live app:      https://xshadowxiq.github.io/deadline-markets/
-Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4
+Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4
 Source:        https://github.com/xShadowxIQ/deadline-markets
 External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json

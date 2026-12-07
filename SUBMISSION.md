@@ -13,7 +13,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 ## Links
 
 - Live demo: https://xshadowxiq.github.io/deadline-markets/
-- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.6.0/deadline-demo-v3.mp4
+- Demo video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v1.7.0/deadline-demo-v3.mp4
 - Source: https://github.com/xShadowxIQ/deadline-markets
 - External demo market (PREDICT issue #12): https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 - External-market proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/external-demo.json
@@ -21,7 +21,11 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 - Resolved mechanics test: https://xshadowxiq.github.io/deadline-markets/#/market/233482415536131
 - Verified chain proof: https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/devnet-e2e.json
 
-**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 9.90 mUSDC pm-AMM volume and 0.198 mUSDC in swap fees across all five markets. The auditable report is `artifacts/traction.json`.
+**The judge's first click is proven, not asserted.** `artifacts/trade-path-live.json` records a real browser on the deployed app clicking Buy YES on the external market: the funded burner, the exact quote (1 mUSDC → 1.95 YES, fee 0.02, minimum 1.931 at 1% slippage), the toast `Bought YES · transaction confirmed`, and the receipt `5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN` — confirmed on chain with `err: null`, a 5,000-lamport fee and 537,365 compute units, touching the external market PDA and the mUSDC/YES/NO mints. Regenerate it with `node scripts/trade-path-proof.cjs`.
+
+**The judge's first click is proven, not asserted.** `artifacts/trade-path-live.json` records a real browser on the deployed app clicking Buy YES on the external market: the funded burner, the exact quote (1 mUSDC → 1.95 YES, fee 0.02, minimum 1.931 at 1% slippage), the toast `Bought YES · transaction confirmed`, and the receipt `5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN` — confirmed on chain with `err: null`, a 5,000-lamport fee and 537,365 compute units, touching the external market PDA and the mUSDC/YES/NO mints. Regenerate it with `node scripts/trade-path-proof.cjs`.
+
+**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 10.89 mUSDC pm-AMM volume and 0.218 mUSDC in swap fees across all five markets. The auditable report is `artifacts/traction.json`.
 
 ## Short description
 
