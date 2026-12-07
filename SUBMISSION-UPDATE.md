@@ -8,7 +8,7 @@ only fields that need replacing if you want the entry to match the current build
 
 | Field | Old | New |
 |---|---|---|
-| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4` |
+| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4` |
 | Source | unchanged | `https://github.com/xShadowxIQ/deadline-markets` |
 | App | unchanged | `https://xshadowxiq.github.io/deadline-markets/` |
 

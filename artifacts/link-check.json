@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T23:11:09.900Z",
-  "checked": 42,
+  "generatedAt": "2026-12-07T23:58:13.047Z",
+  "checked": 43,
   "broken": 0,
   "results": [
     {
-      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4",
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4",
       "status": 200,
       "note": "application/octet-stream",
       "docs": [
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/tag/v2.0.0",
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/tag/v2.1.0",
       "status": 200,
       "note": "text/html; charset=utf-8",
       "docs": [
@@ -366,6 +366,14 @@
     },
     {
       "url": "https://xshadowxiq.github.io/deadline-markets/#how-it-works",
+      "status": 200,
+      "note": "from the live app",
+      "docs": [
+        "live app"
+      ]
+    },
+    {
+      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4",
       "status": 200,
       "note": "from the live app",
       "docs": [

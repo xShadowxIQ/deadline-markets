@@ -7,6 +7,7 @@ file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segment
 file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/01b-traction.mp4'
 file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/02-market.mp4'
 file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/02b-impact.mp4'
+file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/02c-offline.mp4'
 file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/03-activity.mp4'
 file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/04-liquidity.mp4'
 file '/root/hackathons/perps-prediction-2026/deadline/artifacts/video-v3-segments/05-simulator.mp4'

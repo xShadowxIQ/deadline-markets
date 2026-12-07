@@ -4,13 +4,13 @@ PREDICT markets for public bounties and cross-team GitHub deadlines. Turn a publ
 
 ![The live board: three open markets, two of them on issues we do not control, with the traction panel decoded from chain](artifacts/demo-preview.gif)
 
-<sub>The live app, captured frame by frame: the board, the traction panel read from chain, and the external market's pm-AMM quote and price-impact table. The full 95-second walkthrough is <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4">here</a>.</sub>
+<sub>The live app, captured frame by frame: the board, the traction panel read from chain, and the external market's pm-AMM quote and price-impact table. The full 99-second walkthrough is <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4">here</a>.</sub>
 
 - **Live app:** https://xshadowxiq.github.io/deadline-markets/
 - **External demo:** [PREDICT issue #12 market](https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821)
 - **Second external market:** [solana-foundation/solana-improvement-documents#747](https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300) — a live SIMD discussion in the canonical Solana repo, created through the app's own **New market** flow (`artifacts/create-flow-live.json`)
 - **Also listed in PREDICT's own devnet app** ([pm-amm-devnet.vercel.app/markets](https://pm-amm-devnet.vercel.app/markets)), which has no internal market API — it scans the pm-AMM program on devnet, so our markets are in its list by construction and visible to every builder using the sponsor's front end, not only through ours. We verified this by intercepting the sponsor app's own `getProgramAccounts` call: all four of our live market PDAs are in the account set it fetched (`artifacts/sponsor-app-listing.json`)
-- **Demo video:** [95-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4) ([release v2.0.0](https://github.com/xShadowxIQ/deadline-markets/releases/tag/v2.0.0)) — built from individually verified frames (including the on-chain trade tape and the simulator's create action); an automated per-second check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
+- **Demo video:** [99-second MP4](https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4) ([release v2.1.0](https://github.com/xShadowxIQ/deadline-markets/releases/tag/v2.1.0)) — built from individually verified frames (including the on-chain trade tape and the simulator's create action); an automated per-second check confirms no shot is blank (`artifacts/deadline-demo-v3-qc.json`)
 - **Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 10.89 mUSDC pm-AMM volume and 0.218 mUSDC in swap fees across all six markets. Full audit: [`artifacts/traction.json`](artifacts/traction.json).
 - **The shipped Buy YES path, verified live:** a real browser, the deployed app, one click on the external market produced a confirmed swap — `5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN` (`err: null`, 5,000-lamport fee, 537,365 CU, touching the external market PDA and the mUSDC/YES/NO mints). Artifact: [`artifacts/trade-path-live.json`](artifacts/trade-path-live.json); regenerate with `node scripts/trade-path-proof.cjs`.
 - **Network:** Solana devnet only — test assets have no value.
@@ -226,7 +226,7 @@ The self-owned resolution demo (a scripted create → close → resolve run on a
 - **Why the pm-AMM:** [Why the pm-AMM](#why-the-pm-amm-not-a-side-feature) above, and the same comparison is in-app at `#why-pmamm`.
 - **Narrative:** [Why now](#why-now) plus the real-user section above.
 - **Depth of pm-AMM integration:** every market, quote, swap, resolution, and claim goes through PREDICT’s SDK and program; the market rule itself lives in the on-chain market name.
-- **Product today:** the five-minute judge path, the 95-second walkthrough, and `npm run test:devnet` (real create → trade → resolve → claim).
+- **Product today:** the five-minute judge path, the 99-second walkthrough, and `npm run test:devnet` (real create → trade → resolve → claim).
 - **Standalone potential:** [Standalone potential](#standalone-potential) above.
 
 ## Project status and limits

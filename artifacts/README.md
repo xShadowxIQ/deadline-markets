@@ -1,7 +1,7 @@
 # Artifacts — what each file proves
 
 Everything here is regenerated from Solana, GitHub or a live browser run. The current demo video is
-`deadline-demo-v3.mp4` (99 seconds, also published as release **v2.0.0**).
+`deadline-demo-v3.mp4` (99 seconds, also published as release **v2.1.0**).
 
 ## The demo video
 
@@ -9,7 +9,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 | File | What it is |
 |---|---|
-| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 95-second walkthrough.** Cards plus twelve captured app frames: board, live traction panel, external market with a pm-AMM quote, the live price-impact table, the same market **with Solana unreachable** (the rule and the evidence still read), chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
+| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 99-second walkthrough.** Cards plus twelve captured app frames: board, live traction panel, external market with a pm-AMM quote, the live price-impact table, the same market **with Solana unreachable** (the rule and the evidence still read), chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
 | [`deadline-demo-v3.json`](deadline-demo-v3.json) | Manifest: duration, segment list, and the source numbers the cards were built from. |
 | [`deadline-demo-v3-qc.json`](deadline-demo-v3-qc.json) | Automated QC: one frame sampled per second, pixel-variance check, `blankSeconds: []`. |
 

@@ -13,7 +13,7 @@ describe("Home judge path and pm-AMM reasoning", () => {
     render(<Home markets={[]} summaries={[]} stale={false} loading={false} onCreate={vi.fn()} client={null} />);
     const link = screen.getByRole("link", { name: /external demo market/i });
     expect(link.getAttribute("href")).toBe("#/market/202847948557821");
-    expect(screen.getByRole("link", { name: /watch the 95s demo/i }).getAttribute("href"))
+    expect(screen.getByRole("link", { name: /watch the 99s demo/i }).getAttribute("href"))
       .toContain("deadline-demo-v3.mp4");
   });
 

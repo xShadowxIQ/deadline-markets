@@ -50,7 +50,7 @@ Every quote, swap and settlement runs through PREDICT's pm-AMM (uniform LVR, dyn
 Two of the six live markets are external (a PREDICT issue and a Solana SIMD discussion). A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds without a wallet. Devnet only; test funds have no value.
 
 Live: https://xshadowxiq.github.io/deadline-markets/
-Video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4
+Video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4
 ```
 
 ## Full description (use if the field is generous)
@@ -66,7 +66,7 @@ Why the pm-AMM, and not something else: outcome tokens pay $1 or $0, and a Unisw
 
 Why Solana: market state, liquidity, settlement and the resolution rule are public on-chain, there is no private market registry, small markets stay cheap, and anyone can discover and price them.
 
-Built during the hackathon: everything above — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (134 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the live UI trade and market-creation proofs, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 95-second walkthrough and the deployment. **The pm-AMM program, its IDL and the SDK are unchanged** — no Rust, no program deploy, no upstream code was modified to build this; the two open pull requests to the sponsor are separate documentation contributions, not dependencies.
+Built during the hackathon: everything above — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (134 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the live UI trade and market-creation proofs, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 99-second walkthrough and the deployment. **The pm-AMM program, its IDL and the SDK are unchanged** — no Rust, no program deploy, no upstream code was modified to build this; the two open pull requests to the sponsor are separate documentation contributions, not dependencies.
 
 The judge's first click is proven: a real browser on the deployed app clicked Buy YES on the external market and got a confirmed swap (artifacts/trade-path-live.json, regenerate with node scripts/trade-path-proof.cjs). Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own wallet's 5 swaps / 10.89 mUSDC volume / 0.218 mUSDC in fees are excluded and labelled as such in artifacts/traction.json. We publish the raw numbers rather than projections; a monitor we run every 30 minutes reports real on-chain changes in artifacts/traction-live.json.
 
@@ -77,7 +77,7 @@ Known limits, stated up front: resolution is creator-submitted rather than dispu
 
 ```
 Live app:      https://xshadowxiq.github.io/deadline-markets/
-Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4
+Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4
 Source:        https://github.com/xShadowxIQ/deadline-markets
 External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
