@@ -55,6 +55,8 @@ The wedge is on the sponsor’s own list: PREDICT’s builder brief names, under
 
 PREDICT’s pm-AMM prices binary outcome tokens with **uniform loss-versus-rebalancing**: an LP’s expected loss to arbitrage stays a constant fraction of pool value at any price. The dynamic schedule `Lₜ = L₀√(T−t)` withdraws liquidity as expiry nears, so expected pool value decays linearly instead of collapsing, and the withdrawn liquidity is released to LPs continuously.
 
+**Our quote is pinned to the program's own source.** `src/lib/pm-amm-contract.test.ts` asserts each rule against the upstream Rust — the 2% fee on the USDC leg (`swap.rs`), `l_eff = l₀·√(T−t)` and the six swap directions (`pm_math.rs`), the ±5.9 z-clamp, and the curve's `base(u) = uΦ(u) + φ(u)` — and cross-checks our client quote against an independent implementation at the same net amount. It matches to the raw unit, and it matches the chain: the app quoted 1.95 YES and the chain moved 1,950,100 raw YES to the buyer.
+
 **And the shape is shown in numbers, not adjectives:** every market page carries a live price-impact table — 1 / 5 / 25 / 100 mUSDC, the realised average price, where the pool lands, and the fee — computed with the program's own curve and fee from that market's reserves. The impact grows smoothly with size and the price stays inside 0–100%, which is exactly the property a deadline market needs: a trader's forecast can move, but it cannot run away from the pool.
 
 - **vs. order books:** each market is one GitHub issue; an order book needs someone to quote the other side, while the pm-AMM fills both sides instantly from pooled liquidity.
