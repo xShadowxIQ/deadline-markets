@@ -11,8 +11,11 @@ const markets = JSON.parse(fs.readFileSync(path.join(root, "artifacts/markets.js
 const vitest = execSync("npx vitest run --reporter=dot 2>&1 | tail -8", { cwd: root, encoding: "utf8", timeout: 300000 });
 const testCount = Number(/Tests\s+(\d+) passed/.exec(vitest)?.[1] ?? -1);
 
+const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-demo-v3-qc.json"), "utf8"));
+
 const truth = {
   tests: testCount,
+  videoSeconds: videoQc.durationSeconds,
   markets: markets.count,
   thirdPartyWallets: traction.uniqueThirdPartyWallets,
   thirdPartySwaps: traction.thirdPartySwapCount,
@@ -34,6 +37,7 @@ for (const doc of docs) {
       [/(\d+) swaps, (\d+\.\d+) mUSDC/, "projectSwaps"],
       [/own (\d+) swaps \(/, "projectSwaps"],
       [/(\d+) swaps \/ (\d+\.\d+) mUSDC volume \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
+      [/(\d+)-second (?:walkthrough|MP4)/, "videoSeconds"],
     ];
     for (const [pattern, key] of patterns) {
       const match = pattern.exec(line);

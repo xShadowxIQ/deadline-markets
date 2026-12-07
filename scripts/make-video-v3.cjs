@@ -69,6 +69,7 @@ const frameShots = [
   { file: "01b-traction.png", duration: 5, caption: "Live traction, decoded from chain — our own trades excluded" },
   { file: "02-market.png", duration: 5, caption: "sparkfun-labs/pm-amm#12 — a market we don't control" },
   { file: "02b-impact.png", duration: 5, caption: "What a trade costs here — the pm-AMM's curve, in numbers" },
+  { file: "02c-offline.png", duration: 4, optional: true, caption: "With Solana unreachable, the rule and the evidence still read" },
   { file: "03-activity.png", duration: 3, caption: "Live pm-AMM activity read from chain" },
   { file: "04-liquidity.png", duration: 5, caption: "Provide liquidity: pool value, daily LVR, dC_t accrual" },
   { file: "05-simulator.png", duration: 6, caption: "Test the rule on any issue — verdict and the events it counted" },
@@ -102,7 +103,16 @@ function ass(events) {
     segmentFiles.push(output);
   }
 
-  for (const shot of frameShots) {
+  const availableShots = frameShots.filter((shot) => {
+    const frame = path.join("artifacts/video-v3-frames", shot.file);
+    if (fs.existsSync(frame)) return true;
+    if (shot.optional) {
+      console.warn(`skipping optional frame ${shot.file} (not captured)`);
+      return false;
+    }
+    throw new Error(`missing frame ${shot.file} — re-run scripts/record-frames.cjs`);
+  });
+  for (const shot of availableShots) {
     const assFile = path.join(segmentsDir, shot.file.replace(".png", ".ass"));
     fs.writeFileSync(assFile, ass([["0:00:00.00", `0:00:${shot.duration.toFixed(2)}`, shot.caption]]));
     const output = path.join(segmentsDir, shot.file.replace(".png", ".mp4"));
@@ -114,7 +124,7 @@ function ass(events) {
   // Order: cards that frame the story, then the verified app shots, then the proof/caveat/CTA cards.
   const ordered = [
     segmentFiles[0], segmentFiles[1], segmentFiles[2], segmentFiles[3], segmentFiles[4],
-    ...frameShots.map((shot) => path.join(segmentsDir, shot.file.replace(".png", ".mp4"))),
+    ...availableShots.map((shot) => path.join(segmentsDir, shot.file.replace(".png", ".mp4"))),
     segmentFiles[5], segmentFiles[6], segmentFiles[7],
   ];
   const listFile = path.join(segmentsDir, "concat.txt");
