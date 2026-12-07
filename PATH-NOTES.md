@@ -454,3 +454,34 @@ loads the market set in chunks.
 
 WORKAROUND When a claim about someone else's product is flaky to observe, find the data path they use and
 read it at that level: a programmatic check beats a screenshot that happens to have worked.
+
+---
+
+## Entry 16 — Our quote, checked against the program's own Rust
+
+FINDING   The QA wave's code-review lane died mid-way, while it was comparing our client maths with the
+upstream Rust (`pm_math.rs`). That comparison is the one thing that protects our most important claim — "the
+quote you see is what the program charges" — so we did it ourselves instead of waiting.
+
+TURN      Read the upstream source next to our TypeScript. All six swap directions match line for line
+(`pm_math.rs:543-585` vs our `curveOut`), the z-clamp is ±5.9 on both sides, `l_eff = l_zero·sqrt(t)` is
+identical, the fee is `amount * 200 / 10_000` with integer division (floor) on both sides, and the fee
+placement matches: skimmed off the input on a buy, off the curve output on a sell, nothing on YES<->NO.
+The program computes the curve through a LUT with ~1e-11 error; our client solves the exact curve, so the
+two differ by ~1e-11 relative — far inside the 1% `minOutput` tolerance.
+
+PATH      upstream source -> line-by-line comparison -> `src/lib/pm-amm-contract.test.ts`: seven tests, each
+citing the upstream file and lines, including a cross-check against an independent implementation at the
+same net amount (the property that caught the SDK's pre-fee helper). 115 -> 122 tests.
+
+RULED OUT A numeric pm-AMM-vs-constant-product table (a calibration argument, not a fact), and re-running
+the dead QA lane for work we could finish faster and more precisely ourselves.
+
+SPAWNED   `src/lib/pm-amm-contract.test.ts`.
+
+SURPRISE  Two fixture bugs hid the real numbers: our synthetic market first lacked the program's 1e6 raw
+scale, then its reserves were off the curve (for a 50/50 pool, `x = y = L·phi(0)`, not `L/2`). The helper
+was right both times; the test was wrong — a reminder to check the fixture before touching the code.
+
+WORKAROUND When a review lane dies mid-comparison, do the comparison directly and turn it into a cited
+test: the artefact then outlives the reviewer.
