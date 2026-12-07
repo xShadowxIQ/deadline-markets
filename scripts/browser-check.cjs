@@ -114,7 +114,9 @@ fs.mkdirSync(artifacts, { recursive: true });
     await page.getByRole("button", { name: "Close" }).click();
 
     await page.goto(`${APP_URL}#/market/161751696497201`, { waitUntil: "domcontentloaded" });
-    await page.locator(".resolution-limitations").waitFor();
+    // The trust copy must be present whether the page is the live market or the
+    // published fallback shown while the public RPC is busy.
+    await page.locator(".resolution-limitations").waitFor({ timeout: 90_000 });
     report.checks.trustBoundaryCopy = await page.getByText(/cannot stop the creator submitting something else on-chain/).isVisible();
     report.checks.noResolutionGapCopy = await page.getByText(/If the creator never resolves, this market stays unsettled/).isVisible();
     report.checks.activityStrip = await page.locator(".activity-strip").isVisible();
