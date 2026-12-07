@@ -65,6 +65,8 @@ A judge opens the app with no wallet and no setup. We check that path every hour
 - the external market opens with its rule, deadline and evidence
 - the trade panel shows an exact pm-AMM quote: *you pay 1 mUSDC → you receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*
 
+A first visit now shows a **number** in the traction panel within ~1.5 s (the audited reading is fetched in parallel with the chain read) on 25 devnet RPC calls instead of ~60 — measured in [`artifacts/cold-load.json`](artifacts/cold-load.json).
+
 Screenshot: [`artifacts/fresh-visitor.png`](artifacts/fresh-visitor.png). If the faucet refuses a wallet, the page shows the copy-address / faucet / retry banner instead of failing silently — and a canary workflow re-runs this exact first-visit path every hour (see `.github/workflows/canary.yml`).
 
 ## Public API
