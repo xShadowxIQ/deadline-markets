@@ -15,10 +15,11 @@ describes the current one.
 2. **Why Solana, why the pm-AMM** — public market state, pooled liquidity, uniform loss-versus-rebalancing,
    `L_t = L₀√(T−t)`, and the honest caveat about one-off surprises.
 3. **The board** — three open markets, two of them on issues we do not control.
-4. **Live traction** — decoded from chain, with our own trades excluded and labelled.
+4. **Live traction** — decoded from chain, with our own swaps excluded and labelled (OUR SWAPS (EXCLUDED)).
 5. **The external market** — `sparkfun-labs/pm-amm#12`, the rule, and an exact pm-AMM quote.
 6. **What a trade costs here** — the live price-impact table: 1 / 5 / 25 / 100 mUSDC with the realised
-   average price, where the pool lands, and the fee, computed with the program's own curve.
+   average price (labelled with the side it is about), where the pool lands, and the fee, computed with the
+   program's own curve.
 7. **With Solana unreachable** — the same market page, still readable: the issue title, the rule, the
    deadline, the issue state and author, the trust boundary.
 8. **Live pm-AMM activity** — the swap tape read from chain.
