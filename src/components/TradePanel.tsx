@@ -43,7 +43,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
         // No token account yet means a real zero balance; anything else is an
         // unknown we must not report as zero.
         const message = String((error as Error)?.message ?? error);
-        if (/could not find account|Account does not exist|Invalid param/i.test(message)) return 0;
+        if (/could not find account|Account does not exist/i.test(message)) return 0;
         return null;
       }
     };

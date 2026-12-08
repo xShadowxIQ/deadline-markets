@@ -154,7 +154,7 @@ async function main() {
   const sum = (rows, key) => Number(rows.reduce((total, row) => total + (row[key] || 0), 0).toFixed(6));
   const report = {
     generatedAt: new Date().toISOString(), network: "devnet",
-    methodology: "Successful PREDICT swap instructions by fee-paying wallet with a non-zero USDC leg; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta, so a market creator's own fee rebate makes the figure a conservative lower bound; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
+    methodology: "Successful PREDICT swap instructions by fee-paying wallet with a non-zero USDC leg; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta, so a market creator's own fee rebate makes the figure a conservative lower bound; the fee shown is 2% of that volume (PREDICT charges 2% on the USDC leg, split 50/50 protocol and creator; for a creator trade the fee rebate makes our volume - and therefore this figure - a lower bound).",
     excludedWallets: [...excluded],
     thirdPartySwapCount: thirdParty.length,
     uniqueThirdPartyWallets: new Set(thirdParty.map((swap) => swap.wallet)).size,

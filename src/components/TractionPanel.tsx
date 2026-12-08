@@ -87,7 +87,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       <div>
         <span>Third-party swap fees</span>
         <strong>{shown ? shown.thirdPartySwapFeesUsdc.toFixed(3) : "—"}</strong>
-        <small>mUSDC total (2% of the mUSDC leg)</small>
+        <small>mUSDC total (2% of the volume shown)</small>
       </div>
       <div>
         <span>Creator fees</span>

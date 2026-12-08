@@ -87,6 +87,18 @@ describe("traction summary", () => {
     expect(summary.projectVolumeUsdc).toBe(1);
   });
 
+  it("counts a transaction once even when it touches two of our markets", () => {
+    const shared = tx({ feePayer: "TraderA", usdcDeltaRaw: 1_000_000, signature: "sig-shared" });
+    const summary = summarizeTraction([
+      { creatorWallet: creator, transactions: [shared] },
+      { creatorWallet: creator, transactions: [shared] },
+    ]);
+    expect(summary.thirdPartySwaps).toBe(1);
+    expect(summary.thirdPartyWallets).toBe(1);
+    expect(summary.thirdPartyVolumeUsdc).toBe(1);
+    expect(summary.totalSwaps).toBe(1);
+  });
+
   it("never counts failed transactions or swaps without a USDC leg", () => {
     const summary = summarizeTraction([
       {

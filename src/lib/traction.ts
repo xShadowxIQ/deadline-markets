@@ -98,10 +98,16 @@ export function summarizeTraction(markets: MarketTractionInput[]): TractionSumma
   let projectSwaps = 0;
   let projectVolumeRaw = 0;
 
+  const seen = new Set<string>();
   for (const market of markets) {
     for (const transaction of market.transactions) {
       // A swap with no USDC leg moved no money: it is not traction.
       if (transaction.failed || transaction.swaps <= 0 || transaction.usdcDeltaRaw === 0) continue;
+      // One transaction can touch two of our markets; count it once.
+      if (transaction.signature) {
+        if (seen.has(transaction.signature)) continue;
+        seen.add(transaction.signature);
+      }
       // Ours means the market creator OR a wallet we caused to exist.
       const isProject = transaction.feePayer === market.creatorWallet
         || OUR_WALLETS.has(transaction.feePayer);

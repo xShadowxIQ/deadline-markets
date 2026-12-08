@@ -88,7 +88,7 @@ export async function getBalances(connection: Connection, owner: PublicKey): Pro
         // account yet: that is a real ZERO, not a failed read. Anything else
         // (a throttled or unreachable RPC) must not be reported as zero.
         const message = String((error as Error)?.message ?? error);
-        if (/could not find account|Account does not exist|Invalid param/i.test(message)) return 0;
+        if (/could not find account|Account does not exist/i.test(message)) return 0;
         throw error;
       }),
   ]);

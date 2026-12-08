@@ -4,6 +4,8 @@ import { mapWithConcurrency } from "./async";
 
 /** Minimal, SDK-free view of one transaction for the activity summarizer. */
 export interface ActivityTransaction {
+  /** The transaction signature: the key that dedupes a tx seen on two markets. */
+  signature?: string;
   feePayer: string;
   failed: boolean;
   swaps: number;
@@ -99,7 +101,10 @@ export function summarizeActivity(
 }
 
 /** Builds the trade tape: one row per successful swap, newest first. */
-export function summarizeTrades(transactions: ActivityTransaction[]): Trade[] {
+export function summarizeTrades(
+  transactions: ActivityTransaction[],
+  options: { creatorWallet?: string } = {},
+): Trade[] {
   const trades: Trade[] = [];
   for (const transaction of transactions) {
     if (transaction.failed) continue;
@@ -109,7 +114,8 @@ export function summarizeTrades(transactions: ActivityTransaction[]): Trade[] {
         label: directionLabel(leg.direction),
         size: Number((leg.amountInRaw / 10 ** USDC_DECIMALS).toFixed(6)),
         wallet: transaction.feePayer,
-        ours: OUR_WALLETS.has(transaction.feePayer),
+        // Ours means the market creator OR a wallet we caused to exist.
+        ours: OUR_WALLETS.has(transaction.feePayer) || transaction.feePayer === options.creatorWallet,
       });
     }
   }
@@ -177,6 +183,7 @@ export function extractSwapActivity(
   }
 
   return {
+    signature: transaction.transaction?.signatures?.[0],
     feePayer,
     failed: Boolean(transaction.meta?.err),
     swaps,

@@ -65,7 +65,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
         .then((result) => {
           if (!active) return;
           setActivity(summarizeActivity(result, { creatorWallet: market.authority }));
-          setTrades(summarizeTrades(result));
+          setTrades(summarizeTrades(result, { creatorWallet: market.authority }));
           setActivityStalled(false);
         })
         .catch(() => {
@@ -114,7 +114,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             <div><span>Traders</span><strong>{activity.traders}</strong><small>our wallets excluded</small></div>
             <div><span>Swaps</span><strong>{activity.swaps}</strong><small>successful</small></div>
             <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
-            <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% mUSDC leg</small></div>
+            <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% of the volume shown</small></div>
           </div> : activityStalled
             ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. No activity numbers are shown because none could be read; trades may fail until the endpoint recovers.</p>
             : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
