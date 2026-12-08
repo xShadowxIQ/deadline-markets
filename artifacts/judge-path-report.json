@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T00:48:46.999Z",
+  "generatedAt": "2026-12-08T01:54:11.752Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -31,7 +31,7 @@
     {
       "name": "market page shows the live price-impact table",
       "ok": true,
-      "detail": "What a trade costs you here · pool 49.1 mUSDC · mid 51.2%"
+      "detail": "What a trade costs you here · pool 48.8 mUSDC · mid 51.2%"
     },
     {
       "name": "live pm-AMM quote shown",
@@ -51,7 +51,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 49.09 · mUSDC · EXPECTED DAILY LVR · 5.268 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 48.85 · mUSDC · EXPECTED DAILY LVR · 5.294 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -86,12 +86,17 @@
     {
       "name": "live traction panel populated (or honestly reports it cannot read)",
       "ok": true,
-      "detail": "TRACTION · LAST AUDITED READING · THIRD-PARTY WALLETS · 1 · 2 swaps · 2.00 mUSDC volume · last audited reading 2026-12-0"
+      "detail": "TRACTION · LAST AUDITED READING · THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-0"
     },
     {
       "name": "project trades shown as excluded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "the published traction API matches the audited artifact",
+      "ok": true,
+      "detail": "published 0 wallets / 0 swaps"
     },
     {
       "name": "settled market shows its outcome",
@@ -106,7 +111,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · GVeH…qPrm · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · 2tdQ…aUHr · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
@@ -143,8 +148,8 @@
   "checks": {
     "allStepsPassed": true,
     "noPageErrors": true,
-    "passed": 25,
-    "total": 25,
+    "passed": 26,
+    "total": 26,
     "liveChainReads": true
   }
 }

@@ -52,7 +52,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 
 ## The whole judge path, verified in one run
 
-[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API (now 25 checks) — with 25 checks live (27 when the chain read has to fall back), screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
+[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API (now 26 checks) — with 26 checks live (27 when the chain read has to fall back), screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
 
 When the public devnet RPC is busy, the report records the *honest* fallback the page shows rather than a fabricated number.
 
@@ -179,7 +179,7 @@ npm run test:browser # live public UI, real GitHub preview, desktop + mobile
 TEST_CREATE_RACE=1 SKIP_SCREENSHOTS=1 npm run test:local # bounded local regression harness
 npm run test:devnet  # live create → trade → resolve → claim (uses devnet faucet)
 
-node scripts/judge-path-check.cjs      # every judge-facing surface, live chain reads (25 checks)
+node scripts/judge-path-check.cjs      # every judge-facing surface, live chain reads (26 checks)
 node scripts/docs-number-audit.cjs     # every number in the docs against the artifacts
 node scripts/upstream-count-audit.cjs  # the instruction/test counts we quote from PREDICT
 node scripts/outreach-link-check.cjs   # every link in the public outreach kit

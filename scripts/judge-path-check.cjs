@@ -168,6 +168,23 @@ function step(name, ok, detail) {
       tractionUnavailable ? "chain read incomplete: readable fallback shown" : tractionText.slice(0, 120),
     );
     step("project trades shown as excluded", /excluded/i.test(tractionText));
+    // The published API and the audited artifact must agree: a publisher that
+    // drifts is how a wrong traction number reaches the site.
+    const [publishedTraction, auditedTraction] = await Promise.all([
+      fetch("https://xshadowxiq.github.io/deadline-markets/traction.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
+      fetch("https://raw.githubusercontent.com/xShadowxIQ/deadline-markets/main/artifacts/traction.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
+    ]);
+    const tractionAgrees = Boolean(publishedTraction && auditedTraction)
+      && publishedTraction.uniqueThirdPartyWallets === auditedTraction.uniqueThirdPartyWallets
+      && publishedTraction.thirdPartySwapCount === auditedTraction.thirdPartySwapCount
+      && publishedTraction.projectWalletSwapCount === auditedTraction.projectWalletSwapCount;
+    step(
+      "the published traction API matches the audited artifact",
+      tractionAgrees,
+      tractionAgrees
+        ? `published ${publishedTraction.uniqueThirdPartyWallets} wallets / ${publishedTraction.thirdPartySwapCount} swaps`
+        : "published API and audited artifact disagree",
+    );
     await page.locator(".traction-panel").scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);
     const tractionShot = await shoot("07-traction");
