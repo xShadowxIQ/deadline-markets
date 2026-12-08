@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:27:34.788Z",
+  "generatedAt": "2026-12-08T20:15:36.696Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -31,7 +31,7 @@
     {
       "name": "market page shows the live price-impact table",
       "ok": true,
-      "detail": "What a trade costs you here · pool 45.0 mUSDC · mid 51.2%"
+      "detail": "What a trade costs you here · pool 44.6 mUSDC · mid 51.8%"
     },
     {
       "name": "the impact table labels the side it quotes in every direction",
@@ -46,7 +46,7 @@
     {
       "name": "live pm-AMM quote shown",
       "ok": true,
-      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.903 YES · pm-AMM"
+      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 52¢ · NO · 48¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.878 YES · pm-AMM"
     },
     {
       "name": "slippage bound shown",
@@ -61,7 +61,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 45.05 · mUSDC · EXPECTED DAILY LVR · 5.741 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 44.59 · mUSDC · EXPECTED DAILY LVR · 5.793 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -120,8 +120,8 @@
     },
     {
       "name": "the excluded swap count matches the audited artifact",
-      "ok": true,
-      "detail": "panel 8 vs audit 8"
+      "ok": false,
+      "detail": "panel 9 vs audit 8"
     },
     {
       "name": "the live traction panel agrees with the audited artifact",
@@ -130,8 +130,8 @@
     },
     {
       "name": "the published traction API matches the audited artifact",
-      "ok": true,
-      "detail": "published 0 wallets / 0 swaps"
+      "ok": false,
+      "detail": "published API and audited artifact disagree"
     },
     {
       "name": "settled market shows its outcome",
@@ -146,7 +146,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · CvdU…Qmro · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · C6FX…bavV · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
@@ -171,7 +171,7 @@
     {
       "name": "the published API counts no outside trader on any of our markets",
       "ok": true,
-      "detail": "trader counts: 0, 0, 0, 0"
+      "detail": "trader counts: 0, 0, 0, 0, 0, 0"
     }
   ],
   "pageErrors": [],
@@ -186,9 +186,9 @@
     "artifacts/judge-path/08-settled.png"
   ],
   "checks": {
-    "allStepsPassed": true,
+    "allStepsPassed": false,
     "noPageErrors": true,
-    "passed": 34,
+    "passed": 32,
     "total": 34,
     "liveChainReads": true
   }
