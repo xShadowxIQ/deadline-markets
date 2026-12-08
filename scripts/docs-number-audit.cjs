@@ -13,10 +13,12 @@ const testCount = Number(/Tests\s+(\d+) passed/.exec(vitest)?.[1] ?? -1);
 
 const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-demo-v3-qc.json"), "utf8"));
 const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-check.json"), "utf8"));
+const judgePath = JSON.parse(fs.readFileSync(path.join(root, "artifacts/judge-path-report.json"), "utf8"));
 
 const truth = {
   tests: testCount,
   links: linkCheck.checked,
+  judgeChecks: judgePath.steps.length,
   videoSeconds: videoQc.durationSeconds,
   markets: markets.count,
   thirdPartyWallets: traction.uniqueThirdPartyWallets,
@@ -44,6 +46,8 @@ for (const doc of docs) {
       [/\*\*Published cut:\*\* (\d+) seconds/, "videoSeconds"],
       [/(\d+)s walkthrough/, "videoSeconds"],
       [/checked: (\d+) links, 0 broken/, "links"],
+      [/(\d+) checks live/, "judgeChecks"],
+      [/with (\d+) checks/, "judgeChecks"],
     ];
     for (const [pattern, key] of patterns) {
       const match = pattern.exec(line);
