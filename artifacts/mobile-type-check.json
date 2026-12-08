@@ -1,0 +1,28 @@
+{
+  "miniTabs": [
+    10,
+    10
+  ],
+  "presets": [
+    10,
+    10,
+    10
+  ],
+  "sidePicker": [
+    16,
+    16
+  ],
+  "tractionLabels": [],
+  "tiny": [],
+  "tabsHeight": [
+    25,
+    25
+  ],
+  "presetsHeight": [
+    25,
+    25,
+    25
+  ],
+  "scrollWidth": 390,
+  "innerWidth": 390
+}

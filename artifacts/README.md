@@ -39,7 +39,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 | File | What it shows |
 |---|---|
-| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 31 checks (27 when the chain read has to fall back), per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. Includes the check that the published traction API matches the audited artifact. |
+| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 32 checks (27 when the chain read has to fall back), per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. Includes the check that the published traction API matches the audited artifact. |
 | [`create-flow-live.json`](create-flow-live.json) | The shipped **New market** flow in a real browser against the deployed app: the GitHub issue preview, the on-chain market it created (`deadline:solana-foundation/solana-improvement-documents#747`, market `66488752408300`) and the confirmation toast. |
 | [`trade-path-live.json`](trade-path-live.json) | The shipped trade path in a real browser against the deployed app: the funded burner, the exact pm-AMM quote, the confirmation toast and the on-chain receipt — verified on chain (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction). It also records the honest failure when the public RPC refuses. |
 | `demo-preview.gif` | A 10-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. |
@@ -60,6 +60,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`traction-panel-live.png`](traction-panel-live.png) | The in-product traction panel: third-party numbers and the project's own trades shown as excluded. |
 | [`browser-check.json`](browser-check.json) | The standing browser suite: overflow at 1440/390/320, trust-boundary copy, judge path, pm-AMM section, activity, share controls, LP panel, simulator, trade tape, traction panel. |
 | `browser-faucet-check.json`, `browser-race-check.json` | Simulated faucet-cap and create-race regressions. |
+| [`mobile-type-check.json`](mobile-type-check.json) | Type sizes and tap targets on a 390px phone, measured on the deployed build: no label under 10px, the Buy/Sell tabs and the amount presets 25px tall, zero horizontal overflow. |
 | [`mobile-keyboard-qa.json`](mobile-keyboard-qa.json) | Phone-sized layout (390px: no overflow, tappable Buy button) and keyboard reachability of every primary action on the live site. |
 | [`board-load-check.json`](board-load-check.json) | Cold-load timing of the board on the live site. |
 | `deadline-desktop.png`, `deadline-mobile.png`, `deadline-create-modal.png` | Screenshots of the current UI. |

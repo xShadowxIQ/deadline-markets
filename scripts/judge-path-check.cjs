@@ -105,6 +105,26 @@ function step(name, ok, detail) {
         await page.locator(".side-picker button").first().click().catch(() => undefined);
         await page.waitForTimeout(600);
       }
+      // On a phone, no label may be smaller than 10px and the trade controls
+      // must be tappable: a judge on a 390px screen has to read and hit them.
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(700);
+      const phoneType = await page.evaluate(() => {
+        const tiny = [...document.querySelectorAll(".trade-panel span, .trade-panel button")]
+          .map((el) => Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10)
+          .filter((size) => size < 10);
+        const tabs = [...document.querySelectorAll(".mini-tabs button")].map((el) => Math.round(el.getBoundingClientRect().height));
+        const presets = [...document.querySelectorAll(".amount-presets button")].map((el) => Math.round(el.getBoundingClientRect().height));
+        return { tiny, tabs, presets, overflow: document.documentElement.scrollWidth - window.innerWidth };
+      });
+      step(
+        "on a 390px phone no label is under 10px and the trade controls are tappable",
+        phoneType.tiny.length === 0 && phoneType.tabs.length > 0 && phoneType.tabs.every((height) => height >= 24)
+          && phoneType.presets.every((height) => height >= 24) && phoneType.overflow <= 0,
+        `tiny ${JSON.stringify(phoneType.tiny)}, tabs ${phoneType.tabs.join("/")}, presets ${phoneType.presets.join("/")}, overflow ${phoneType.overflow}px`,
+      );
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.waitForTimeout(500);
       const quoteText = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
       step("live pm-AMM quote shown", /You receive/.test(quoteText), quoteText.slice(0, 120));
       step("slippage bound shown", /slippage/i.test(quoteText));
@@ -299,9 +319,9 @@ function step(name, ok, detail) {
     const apiTraders = (api.markets || [])
       .map((market) => (market.activity || {}).traders)
       .filter((value) => typeof value === "number");
-    step(
-      "the published API counts no outside trader on any of our markets",
-      apiTraders.every((value) => value === 0),
+      step(
+        "the published API counts no outside trader on any of our markets",
+        apiTraders.every((value) => value === 0),
       `trader counts: ${apiTraders.join(", ") || "none published"}`,
     );
 
