@@ -56,7 +56,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
       </div>
       <div className="intro-copy">
         <p>Turn public bounties and cross-team GitHub issues into markets. Price whether the work closes on time, with the issue&rsquo;s close/reopen history as evidence.</p>
-        <a href="#how-it-works">See how resolution works <ArrowRight size={16} /></a>
+        <a href="#how-it-works" onClick={(event) => { event.preventDefault(); document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>See how resolution works <ArrowRight size={16} /></a>
       </div>
     </section>
 
@@ -75,7 +75,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
       <div className="judge-links">
         <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4">Watch the 99s demo</a>
         <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
-        <a href="#why-pmamm">Why the pm-AMM</a>
+        <a href="#why-pmamm" onClick={(event) => { event.preventDefault(); document.getElementById("why-pmamm")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>Why the pm-AMM</a>
         <a href="#/simulate?issue=sparkfun-labs%2Fpm-amm%2312">Test the resolution rule</a>
         <a href="https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md">Criterion → evidence</a>
       </div>

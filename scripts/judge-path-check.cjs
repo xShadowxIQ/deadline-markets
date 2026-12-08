@@ -168,6 +168,11 @@ function step(name, ok, detail) {
       tractionUnavailable ? "chain read incomplete: readable fallback shown" : tractionText.slice(0, 120),
     );
     step("project trades shown as excluded", /excluded/i.test(tractionText));
+    step(
+      "the excluded traction bucket is labelled as swaps, not wallets",
+      /OUR SWAPS \(EXCLUDED\)/i.test(tractionText),
+      (tractionText.match(/OUR SWAPS \(EXCLUDED\)/i) || ["missing"])[0],
+    );
     // The published API and the audited artifact must agree: a publisher that
     // drifts is how a wrong traction number reaches the site.
     const [publishedTraction, publishedTractionAudit] = await Promise.all([
