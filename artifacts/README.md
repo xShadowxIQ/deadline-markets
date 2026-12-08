@@ -39,7 +39,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 | File | What it shows |
 |---|---|
-| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 29 checks (27 when the chain read has to fall back), per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. Includes the check that the published traction API matches the audited artifact. |
+| [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 30 checks (27 when the chain read has to fall back), per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. Includes the check that the published traction API matches the audited artifact. |
 | [`create-flow-live.json`](create-flow-live.json) | The shipped **New market** flow in a real browser against the deployed app: the GitHub issue preview, the on-chain market it created (`deadline:solana-foundation/solana-improvement-documents#747`, market `66488752408300`) and the confirmation toast. |
 | [`trade-path-live.json`](trade-path-live.json) | The shipped trade path in a real browser against the deployed app: the funded burner, the exact pm-AMM quote, the confirmation toast and the on-chain receipt — verified on chain (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction). It also records the honest failure when the public RPC refuses. |
 | `demo-preview.gif` | A 10-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. |

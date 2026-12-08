@@ -52,7 +52,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 
 ## The whole judge path, verified in one run
 
-[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API (now 26 checks) — with 29 checks live (30 when the chain read has to fall back), screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
+[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API (now 26 checks) — with 30 checks live (31 when the chain read has to fall back), screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
 
 When the public devnet RPC is busy, the report records the *honest* fallback the page shows rather than a fabricated number.
 

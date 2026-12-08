@@ -245,7 +245,9 @@ function step(name, ok, detail) {
       await page.locator(".not-found-summary").waitFor({ timeout: 60_000 });
       const fallbackText = (await page.locator(".not-found-summary").innerText()).replace(/\n+/g, " · ");
       step("settled market shows its outcome", /Settled/i.test(fallbackText), fallbackText.slice(0, 100));
-      step("settlement links the on-chain receipt", await page.locator(".not-found-links a").count() >= 2, "fallback links the issue and the market");
+      const fallbackLinks = await page.locator(".proof-links a").count();
+      const fallbackHasExplorer = await page.locator('.proof-links a[href*="solscan.io"]').count() >= 1;
+      step("settlement links the on-chain receipt", fallbackLinks >= 2 && fallbackHasExplorer, `${fallbackLinks} fallback links, explorer link: ${fallbackHasExplorer}`);
       await shoot("08-settled-fallback");
     }
     if (settledLive) {
