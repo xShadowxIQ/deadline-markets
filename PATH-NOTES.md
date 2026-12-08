@@ -568,3 +568,31 @@ stale status and kept resetting it, so the first two attempts silently failed th
 
 WORKAROUND When a state must survive an effect that also writes it, keep a ref next to it — the effect's
 closure is a snapshot, not a live value.
+
+---
+
+## Entry 19 — The traction counter caught us counting ourselves
+
+FINDING   The 30-minute traction monitor suddenly reported **1 third-party wallet and 2 swaps** - our first
+non-zero traction ever. Before celebrating, I asked the chain who that wallet was. Its whole history:
+23:40:31 created the outcome-token account, 23:41:48 received devnet SOL, 23:43:56 bought 1 mUSDC YES,
+23:44:20 bought 1 mUSDC NO. That is the app's own burner wallet, alive for four minutes. The counter was
+counting our own QA as traction, and the live site had already published those numbers.
+
+PATH      The monitor's number looked good, which is exactly why it needed checking. Ask the chain who the
+wallet is before believing any counter: one `getSignaturesForAddress` read and the logs answered it.
+
+RULED OUT A real outsider. The wallet was funded three minutes before its first trade and traded both sides
+of both demo markets - nobody browses, funds, and trades both sides that fast.
+
+SPAWNED   `artifacts/our-wallets.json`: every wallet we caused to exist, each with the reason, committed so
+the exclusion is auditable. The traction report now excludes every wallet in it, not just the project wallet,
+and the methodology string says so. Republished the audited fallback with the honest numbers (0 third-party,
+8 project swaps) and updated the docs the audit checks.
+
+SURPRISE  The published `public/traction.json` had already carried the inflated numbers to the live site.
+The monitor publishes automatically - a wrong number travels faster than a correction.
+
+WORKAROUND For any traction, sign, or usage metric, the subject's wallet identity is part of the metric.
+Exclude by wallet, with a committed list and a written reason per wallet, and republish the artifact rather
+than only editing the prose.

@@ -112,6 +112,7 @@ try:
         current.update(fetch_repo_stats())
     except Exception:
         pass
+    current["excludedWallets"] = sorted(report.get("excludedWallets", []))
 except Exception as error:  # noqa: BLE001
     # A busy public RPC must not break the monitor: keep the last known report,
     # say plainly that it is stale, and let the next tick pick it up.
