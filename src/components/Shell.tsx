@@ -66,7 +66,7 @@ export function FundingBanner({ message, address, retrying, onRetry, cause = "fu
       {cause === "funds" && <>
         <button onClick={copy} disabled={!address}>{copied ? "Address copied" : "Copy wallet address"}</button>
         <a href="https://faucet.solana.com/" target="_blank" rel="noreferrer">Get devnet SOL</a>
-        <a href="https://pm-amm-devnet.vercel.app/markets" target="_blank" rel="noreferrer" title="Connect a wallet in the PREDICT devnet app, then choose $FAUCET_mUSDC">Get test mUSDC</a>
+        <a href="https://predict-pm-amm.dev" target="_blank" rel="noreferrer" title="Open PREDICT, connect a wallet, then choose $FAUCET_mUSDC for test mUSDC">Get test mUSDC</a>
       </>}
       {cause === "wallet"
         ? <button onClick={() => void onRetry()} disabled={retrying}>{retrying ? "Checking…" : "Reconnect my wallet"}</button>
