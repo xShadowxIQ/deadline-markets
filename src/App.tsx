@@ -173,7 +173,8 @@ export default function App() {
         message={wallet.error ?? ""}
         address={wallet.publicKey?.toBase58() ?? null}
         retrying={wallet.status === "funding"}
-        onRetry={wallet.retryFunding}
+        cause={wallet.status === "wallet-changed" ? "wallet" : "funds"}
+        onRetry={wallet.status === "wallet-changed" ? async () => { await wallet.connectExternalWallet(); } : wallet.retryFunding}
       />
     ) : null}
     {loadError && markets.length === 0 && !loading && (

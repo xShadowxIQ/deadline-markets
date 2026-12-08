@@ -41,11 +41,13 @@ export function Header({ onCreate, wallet, balance, status, canConnectWallet, on
   </header>;
 }
 
-export function FundingBanner({ message, address, retrying, onRetry }: {
+export function FundingBanner({ message, address, retrying, onRetry, cause = "funds" }: {
   message: string | null;
   address: string | null;
   retrying: boolean;
   onRetry: () => Promise<void>;
+  /** "funds" (default) or "wallet" — the headline has to name the real cause. */
+  cause?: "funds" | "wallet";
 }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -55,14 +57,20 @@ export function FundingBanner({ message, address, retrying, onRetry }: {
   };
   return <div className="network-banner funding-banner">
     <div className="funding-copy">
-      <div><strong>Devnet wallet needs test funds.</strong> {message}</div>
-      <small>If the PREDICT faucet is down or rate-limited, you can still browse. A trade needs a little devnet SOL for the network fee (about 0.002 SOL) as well as test mUSDC: copy the address, get SOL, then Retry. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC.</small>
+      <div><strong>{cause === "wallet" ? "Your wallet changed account." : "Devnet wallet needs test funds."}</strong> {message}</div>
+      {cause === "wallet"
+        ? <small>Trading is paused until you reconnect or switch back to the temporary burner wallet. We will not sign with a wallet you did not choose.</small>
+        : <small>If the PREDICT faucet is down or rate-limited, you can still browse. A trade needs a little devnet SOL for the network fee (about 0.002 SOL) as well as test mUSDC: copy the address, get SOL, then Retry. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC.</small>}
     </div>
     <div className="funding-actions">
-      <button onClick={copy} disabled={!address}>{copied ? "Address copied" : "Copy wallet address"}</button>
-      <a href="https://faucet.solana.com/" target="_blank" rel="noreferrer">Get devnet SOL</a>
-      <a href="https://pm-amm-devnet.vercel.app/markets" target="_blank" rel="noreferrer" title="Connect a wallet in the PREDICT devnet app, then choose $FAUCET_mUSDC">Get test mUSDC</a>
-      <button onClick={() => void onRetry()} disabled={retrying || !address}>{retrying ? "Checking…" : "Retry funding"}</button>
+      {cause === "funds" && <>
+        <button onClick={copy} disabled={!address}>{copied ? "Address copied" : "Copy wallet address"}</button>
+        <a href="https://faucet.solana.com/" target="_blank" rel="noreferrer">Get devnet SOL</a>
+        <a href="https://pm-amm-devnet.vercel.app/markets" target="_blank" rel="noreferrer" title="Connect a wallet in the PREDICT devnet app, then choose $FAUCET_mUSDC">Get test mUSDC</a>
+      </>}
+      {cause === "wallet"
+        ? <button onClick={() => void onRetry()} disabled={retrying}>{retrying ? "Checking…" : "Reconnect my wallet"}</button>
+        : <button onClick={() => void onRetry()} disabled={retrying || !address}>{retrying ? "Checking…" : "Retry funding"}</button>}
     </div>
   </div>;
 }
