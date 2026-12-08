@@ -224,6 +224,16 @@ function step(name, ok, detail) {
     );
     step("project trades shown as excluded", /excluded/i.test(tractionText));
     step(
+      "the traction panel always shows when its reading was taken",
+      /read from chain at \d\d:\d\d UTC|last audited reading/i.test(tractionText),
+      (tractionText.match(/(read from chain at|last audited reading)[^·]*/i) || ["no timestamp"])[0].slice(0, 60),
+    );
+    step(
+      "the creator-fees tile says it is the third-party share",
+      /THIRD-PARTY CREATOR FEES/i.test(tractionText),
+      (tractionText.match(/THIRD-PARTY CREATOR FEES/i) || ["missing"])[0],
+    );
+    step(
       "the excluded traction bucket is labelled as swaps, not wallets",
       /OUR SWAPS \(EXCLUDED\)/i.test(tractionText),
       (tractionText.match(/OUR SWAPS \(EXCLUDED\)/i) || ["missing"])[0],
