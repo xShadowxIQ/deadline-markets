@@ -170,10 +170,26 @@ function step(name, ok, detail) {
     step("project trades shown as excluded", /excluded/i.test(tractionText));
     // The published API and the audited artifact must agree: a publisher that
     // drifts is how a wrong traction number reaches the site.
-    const [publishedTraction, auditedTraction] = await Promise.all([
+    const [publishedTraction, publishedTractionAudit] = await Promise.all([
       fetch("https://xshadowxiq.github.io/deadline-markets/traction.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
       fetch("https://raw.githubusercontent.com/xShadowxIQ/deadline-markets/main/artifacts/traction.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
     ]);
+    const auditedTraction = publishedTractionAudit;
+    // The live panel and the published audit must report the SAME third-party
+    // numbers: a live panel that counts our own burner would contradict the
+    // artifact a judge can download.
+    const liveWallets = (tractionText.match(/THIRD-PARTY WALLETS\s*·\s*(\d+)/) || [])[1];
+    const liveSwaps = (tractionText.match(/(\d+) swaps ·/) || [])[1];
+    const liveAgreesWithAudit = Boolean(auditedTraction) && liveWallets !== undefined
+      && Number(liveWallets) === auditedTraction.uniqueThirdPartyWallets
+      && Number(liveSwaps) === auditedTraction.thirdPartySwapCount;
+    step(
+      "the live traction panel agrees with the audited artifact",
+      liveAgreesWithAudit,
+      liveAgreesWithAudit
+        ? `live ${liveWallets} wallets / ${liveSwaps} swaps = audit ${auditedTraction.uniqueThirdPartyWallets} / ${auditedTraction.thirdPartySwapCount}`
+        : `live ${liveWallets} wallets / ${liveSwaps} swaps vs audit ${auditedTraction && auditedTraction.uniqueThirdPartyWallets} / ${auditedTraction && auditedTraction.thirdPartySwapCount}`,
+    );
     const tractionAgrees = Boolean(publishedTraction && auditedTraction)
       && publishedTraction.uniqueThirdPartyWallets === auditedTraction.uniqueThirdPartyWallets
       && publishedTraction.thirdPartySwapCount === auditedTraction.thirdPartySwapCount

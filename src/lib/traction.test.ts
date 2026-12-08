@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fetchPublishedTraction, publishedTractionToSummary } from "./traction";
-import { summarizeTraction } from "./traction";
+import { OUR_WALLETS, summarizeTraction } from "./traction";
 import type { ActivityTransaction } from "./activity";
 
 const creator = "ProjectWallet11111111111111111111111111111";
@@ -64,6 +64,27 @@ describe("traction summary", () => {
     expect(summary.projectVolumeUsdc).toBe(5);
     expect(summary.projectSwapFeesUsdc).toBeCloseTo(0.1, 6);
     expect(summary.totalSwaps).toBe(3);
+  });
+
+  it("never counts a wallet we caused to exist as third-party traction", () => {
+    // The wallet in our committed list is ours, even on a market somebody
+    // else created: the live panel and the published audit must agree.
+    const ours = [...OUR_WALLETS][0];
+    expect(ours).toBeTruthy();
+    const summary = summarizeTraction([
+      {
+        creatorWallet: creator,
+        transactions: [
+          tx({ feePayer: ours, usdcDeltaRaw: 1_000_000 }),
+          tx({ feePayer: "TraderA", usdcDeltaRaw: 2_000_000 }),
+        ],
+      },
+    ]);
+    expect(summary.thirdPartyWallets).toBe(1);
+    expect(summary.thirdPartySwaps).toBe(1);
+    expect(summary.thirdPartyVolumeUsdc).toBe(2);
+    expect(summary.projectSwaps).toBe(1);
+    expect(summary.projectVolumeUsdc).toBe(1);
   });
 
   it("never counts failed transactions or swaps without a USDC leg", () => {

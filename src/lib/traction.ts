@@ -1,5 +1,15 @@
 import type { ActivityTransaction } from "./activity";
 import { SWAP_FEE_RATE } from "./activity";
+import ourWalletFile from "../../artifacts/our-wallets.json";
+
+/**
+ * Wallets WE caused to exist. They are ours, so their trades never count as
+ * third-party traction - the same rule the repo report applies, from the same
+ * committed list, so the live panel and the published audit cannot disagree.
+ */
+export const OUR_WALLETS: ReadonlySet<string> = new Set(
+  (ourWalletFile.wallets || []).map((entry: { address: string }) => entry.address),
+);
 
 export interface MarketTractionInput {
   /** The market creator's wallet — its own trades are excluded from third-party counts. */
@@ -83,7 +93,9 @@ export function summarizeTraction(markets: MarketTractionInput[]): TractionSumma
   for (const market of markets) {
     for (const transaction of market.transactions) {
       if (transaction.failed || transaction.swaps <= 0) continue;
-      const isProject = transaction.feePayer === market.creatorWallet;
+      // Ours means the market creator OR a wallet we caused to exist.
+      const isProject = transaction.feePayer === market.creatorWallet
+        || OUR_WALLETS.has(transaction.feePayer);
       if (isProject) {
         projectSwaps += transaction.swaps;
         projectVolumeRaw += transaction.usdcDeltaRaw;

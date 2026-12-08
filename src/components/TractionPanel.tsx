@@ -83,7 +83,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
         <small>mUSDC to market creators</small>
       </div>
       <div className="traction-excluded">
-        <span>Project wallet (excluded)</span>
+        <span>Our wallets (excluded)</span>
         <strong>{shown ? shown.projectSwaps : "—"}</strong>
         <small>{shown ? `${shown.projectVolumeUsdc.toFixed(2)} mUSDC volume · ${shown.projectSwapFeesUsdc.toFixed(3)} mUSDC fees` : "our own trades"}</small>
       </div>
