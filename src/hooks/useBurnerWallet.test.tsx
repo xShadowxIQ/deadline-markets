@@ -41,6 +41,27 @@ describe("connecting a wallet the visitor already has", () => {
     await waitFor(() => expect(result.current.externalAvailable).toBe(true));
   });
 
+  it("blocks trading when the visitor switches account instead of using the burner", async () => {
+    let accountChanged: (() => void) | undefined;
+    detectInjectedProvider.mockReturnValue({
+      connect: () => undefined,
+      on: (event: string, handler: () => void) => { if (event === "accountChanged") accountChanged = handler; },
+    });
+    connectInjectedWallet.mockResolvedValue("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf");
+    getBalances.mockResolvedValue({ sol: 1, usdc: 500 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.externalAvailable).toBe(true));
+    await result.current.connectExternalWallet();
+    await waitFor(() => expect(result.current.externalAddress).toBe("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf"));
+    // The wallet switches accounts.
+    (accountChanged as (() => void) | undefined)?.();
+    await waitFor(() => expect(result.current.status).toBe("wallet-changed"));
+    // No client at all: nothing can be signed, and the burner is NOT used.
+    expect(result.current.client).toBeNull();
+    expect(result.current.externalAddress).toBeNull();
+    expect(result.current.error).toMatch(/changed account/i);
+  });
+
   it("switches to the connected wallet and can switch back", async () => {
     detectInjectedProvider.mockReturnValue({ connect: () => undefined });
     connectInjectedWallet.mockResolvedValue("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf");

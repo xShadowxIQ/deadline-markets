@@ -116,17 +116,17 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
             <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% mUSDC leg</small></div>
           </div> : activityStalled
-            ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. The numbers below are the last ones we read; trades may fail until the endpoint recovers.</p>
+            ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. No activity numbers are shown because none could be read; trades may fail until the endpoint recovers.</p>
             : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
           {activity && activity.traders === 0 && activity.swaps > 0 && (
             <p className="activity-note">Every swap on this market so far is the market creator&rsquo;s own — no outside wallet has traded it yet.</p>
           )}
-          <p className="activity-note">PREDICT charges 2% on the mUSDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>
+          {activity && <p className="activity-note">PREDICT charges 2% on the mUSDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>}
           {trades && trades.length > 0 ? <div className="trade-tape">
             <div className="trade-tape-head"><span>RECENT TRADES</span><span>{trades.length} latest</span></div>
             <ul>
               {trades.slice(0, 6).map((trade, index) => <li key={`${trade.at}-${index}`}>
-                <span className={`trade-side ${trade.label.startsWith("USDC") ? "is-buy" : "is-sell"}`}>{trade.label}</span>
+                <span className={`trade-side ${trade.label.startsWith("mUSDC") ? "is-buy" : "is-sell"}`}>{trade.label}</span>
                 <span className="trade-size">{trade.size.toFixed(2)}</span>
                 <span className="trade-wallet">{shortKey(trade.wallet)}</span>
                 <span className="trade-time">{formatDate(Math.floor(new Date(trade.at).getTime() / 1000))}</span>

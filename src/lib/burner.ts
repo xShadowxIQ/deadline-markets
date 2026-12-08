@@ -83,7 +83,14 @@ export async function getBalances(connection: Connection, owner: PublicKey): Pro
     connection
       .getTokenAccountBalance(ata)
       .then((b) => Number(b.value.uiAmount ?? 0))
-      .catch(() => 0), // no token account yet
+      .catch((error) => {
+        // "could not find account" means the wallet simply has no token
+        // account yet: that is a real ZERO, not a failed read. Anything else
+        // (a throttled or unreachable RPC) must not be reported as zero.
+        const message = String((error as Error)?.message ?? error);
+        if (/could not find account|Account does not exist|Invalid param/i.test(message)) return 0;
+        throw error;
+      }),
   ]);
   return { sol: lamports / LAMPORTS_PER_SOL, usdc };
 }

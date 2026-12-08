@@ -22,6 +22,8 @@ export type ImpactDirection = "usdcToYes" | "usdcToNo" | "yesToUsdc" | "noToUsdc
 export interface ImpactRow {
   /** Trade size in mUSDC (or outcome tokens for a sell). */
   sizeUsdc: number;
+  /** What the size is denominated in: mUSDC for a buy, YES/NO for a sell. */
+  sizeUnit: string;
   /** What the visitor receives, raw 6-dp units. */
   outRaw: number;
   /** Realised price per outcome token, in mUSDC. */
@@ -78,6 +80,8 @@ export function priceImpactTable(
       : priceAfterSell(state, direction, amountIn);
     rows.push({
       sizeUsdc: size,
+      // A sell sells OUTCOME TOKENS; the size is in tokens, not mUSDC.
+      sizeUnit: isBuy ? "mUSDC" : unit === "mUSDC" ? "mUSDC" : unit,
       outRaw: quote.out,
       // A buy pays mUSDC per token; a sell receives mUSDC per token sold.
       avgPrice: isBuy ? amountIn / quote.out : quote.out / amountIn,

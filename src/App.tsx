@@ -2,8 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PmAmmClient } from "@pm-amm/sdk";
 import { useBurnerWallet } from "./hooks/useBurnerWallet";
 import { DEVNET } from "./lib/burner";
-import { withRetries } from "./lib/async";
-import { friendlyError } from "./lib/view";
+import { withRetries, withTimeout } from "./lib/async";
 import {
   fetchDeadlineMarkets,
   fetchPublishedMarketPdas,
@@ -37,15 +36,24 @@ export default function App() {
   const [route, setRoute] = useState<Route>(() => readRoute());
   const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
   const fetching = useRef(false);
+  /** A refresh that arrived while a read was in flight. */
+  const pending = useRef<{ knownPdas?: string[]; cacheResult?: boolean } | null>(null);
   const readClient = useMemo(() => PmAmmClient.readOnly(wallet.connection, DEVNET.programId, DEVNET.usdcMint), [wallet.connection]);
 
   const refreshMarkets = useCallback(async (options: { knownPdas?: string[]; cacheResult?: boolean } = {}) => {
-    if (fetching.current) return;
+    // If a read is already running, remember that another one is wanted: a
+    // trade's post-trade refresh must not be dropped, or the board keeps the
+    // pre-trade price for another poll cycle.
+    if (fetching.current) {
+      pending.current = { ...options };
+      return;
+    }
     fetching.current = true;
     try {
       // A throttled public RPC is transient: retry before showing an error.
+      // Bound the read: a hung request must not latch the board forever.
       const result = await withRetries(
-        () => fetchDeadlineMarkets(readClient, options.knownPdas),
+        () => withTimeout(fetchDeadlineMarkets(readClient, options.knownPdas), 20_000, "market read"),
         3,
         8_000,
       );
@@ -60,6 +68,9 @@ export default function App() {
     } finally {
       setLoading(false);
       fetching.current = false;
+      const queued = pending.current;
+      pending.current = null;
+      if (queued) void refreshMarkets(queued);
     }
   }, [readClient]);
 
@@ -70,7 +81,9 @@ export default function App() {
     const cached = readCachedMarketPdas();
     void (async () => {
       const published = await fetchPublishedMarketPdas();
-      const known = published ?? cached ?? undefined;
+      // The cached list is fresher than the published index: it includes
+      // markets created since the last publish, so it must win.
+      const known = cached ?? published ?? undefined;
       if (known) await refreshMarkets({ knownPdas: known, cacheResult: false });
       await refreshMarkets({ knownPdas: known });
     })();
@@ -128,7 +141,9 @@ export default function App() {
   // The board is "live" only when the chain was actually read recently; after
   // a failed refresh the rows are the last known state, and must say so.
   const boardIsFresh = lastLiveAt !== null && Date.now() - lastLiveAt < 90_000;
-  const staleBoard = (liveSummaries.length === 0 && publishedSummaries.length > 0) || (!boardIsFresh && loadError !== "");
+  const staleBoard = (liveSummaries.length === 0 && publishedSummaries.length > 0)
+    || (!boardIsFresh && loadError !== "")
+    || (!boardIsFresh && loading);
   const created = async (id: string) => {
     setCreating(false);
     notify("Market created with real devnet liquidity");
@@ -153,7 +168,7 @@ export default function App() {
         <button className="button button-small" onClick={() => void wallet.retryFunding()}>Fund my test wallet now</button>
       </div>
     )}
-    {((wallet.status === "error" || wallet.status === "funding") && wallet.error) ? (
+    {((wallet.status === "error" || wallet.status === "funding" || wallet.status === "wallet-changed") && wallet.error) ? (
       <FundingBanner
         message={wallet.error ?? ""}
         address={wallet.publicKey?.toBase58() ?? null}
@@ -161,7 +176,12 @@ export default function App() {
         onRetry={wallet.retryFunding}
       />
     ) : null}
-    {loadError && markets.length === 0 && !loading && <div className="network-banner">Solana read failed: {friendlyError(loadError)}<button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button></div>}
+    {loadError && markets.length === 0 && !loading && (
+      <div className="network-banner">
+        <span>Could not read the market list from Solana devnet. The board below is the last published state.</span>
+        <button onClick={() => { setLoading(true); void refreshMarkets(); }}>Retry</button>
+      </div>
+    )}
     {route.view === "home" ? <Home
       markets={markets}
       summaries={summaries}

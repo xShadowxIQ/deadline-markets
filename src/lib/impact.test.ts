@@ -70,6 +70,13 @@ describe("price impact table", () => {
     expect(sell.priceAfter).toBeLessThan(state.price);
   });
 
+  it("labels the traded size in the right unit", () => {
+    const market = syntheticMarket(NOW);
+    // A buy trades mUSDC; a sell trades outcome TOKENS.
+    expect(priceImpactTable(market, "usdcToYes", [1], NOW).rows[0].sizeUnit).toBe("mUSDC");
+    expect(priceImpactTable(market, "yesToUsdc", [1], NOW).rows[0].sizeUnit).toBe("mUSDC");
+  });
+
   it("labels the unit for each direction", () => {
     const market = syntheticMarket(NOW);
     expect(priceImpactTable(market, "usdcToYes", [1], NOW).rows[0].unit).toBe("YES");

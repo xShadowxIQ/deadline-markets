@@ -8,7 +8,7 @@
  *
  * See burner.ts for the DEVNET-ONLY caveat.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { friendlyError } from "../lib/view";
 import type { PmAmmClient } from "@pm-amm/sdk";
@@ -30,7 +30,7 @@ import {
   detectInjectedProvider,
 } from "../lib/injected-wallet";
 
-export type BurnerStatus = "loading" | "funding" | "ready" | "unfunded" | "error";
+export type BurnerStatus = "loading" | "funding" | "ready" | "unfunded" | "error" | "wallet-changed";
 
 /** A wallet is usable when it can pay fees and buy at least a small amount. */
 export function isFunded(balances: Balances | null, needUsdc = LOW.usdc): boolean {
@@ -43,6 +43,8 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   const [keypair, setKeypair] = useState<Keypair | null>(null);
   /** A wallet the visitor connected themselves (Phantom, Solflare, Backpack). */
   const [external, setExternal] = useState<{ address: string; client: PmAmmClient } | null>(null);
+  /** True while the visitor's wallet is in a changed state (trading blocked). */
+  const walletChangedRef = useRef(false);
   const [externalAvailable, setExternalAvailable] = useState(false);
   const [balances, setBalances] = useState<Balances | null>(null);
   const [status, setStatus] = useState<BurnerStatus>("loading");
@@ -62,13 +64,18 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     if (!provider) return null;
     try {
       const address = await connectInjectedWallet(provider);
+      walletChangedRef.current = false;
       setExternal({ address, client: createInjectedClient(provider, address, connection) });
       // If the visitor switches accounts in their wallet, drop the stale
-      // connection rather than signing with an address they no longer use.
+      // connection. We must NOT fall back to the burner here: the visitor
+      // believes they are trading with their own wallet, and silently signing
+      // with a different key would be the worst thing this app could do.
       const onAccountChanged = () => {
+        walletChangedRef.current = true;
         setExternal(null);
-        setStatus("loading");
-        setError("Your wallet changed account. Connect again to trade with the new one.");
+        setBalances(null);
+        setStatus("wallet-changed");
+        setError("Your wallet changed account. Connect again to trade — we will not switch you to a different wallet without asking.");
       };
       provider.on?.("accountChanged", onAccountChanged);
       provider.on?.("disconnect", onAccountChanged);
@@ -86,7 +93,9 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
 
   /** Goes back to the burner wallet. */
   const disconnectExternalWallet = useCallback(() => {
+    walletChangedRef.current = false;
     setExternal(null);
+    setBalances(null);
     setError(null);
     setStatus("loading");
     if (keypair) {
@@ -99,9 +108,12 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     }
   }, [connection, keypair]);
 
+  const walletChanged = status === "wallet-changed";
   const client: PmAmmClient | null = useMemo(
-    () => external?.client ?? (keypair ? createBurnerClient(connection, keypair) : null),
-    [connection, external, keypair],
+    // While the visitor's wallet is in a changed state there is no client at
+    // all: no trade can be signed until they reconnect or switch back.
+    () => (walletChanged ? null : external?.client ?? (keypair ? createBurnerClient(connection, keypair) : null)),
+    [connection, external, keypair, walletChanged],
   );
 
   // On load we only *read* the balances. Asking the faucet for a top-up is a
@@ -111,12 +123,16 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   useEffect(() => {
     if (!keypair || external) return;
     let cancelled = false;
-    setStatus("loading");
+    // Do not overwrite the wallet-changed state (the visitor must reconnect).
+    if (!walletChangedRef.current) setStatus("loading");
     getBalances(connection, keypair.publicKey).then((balances) => {
       if (cancelled) return;
       setBalances(balances);
-      setError(null);
+      // Never overwrite the "your wallet changed account" state: the visitor
+      // must reconnect, not be silently moved to the burner.
+      if (walletChangedRef.current) return;
       setStatus(isFunded(balances) ? "ready" : "unfunded");
+      setError(null);
     }).catch((caught) => {
       // The public devnet RPC rate-limits bursts. Never let that become an
       // unhandled rejection: show it and keep the page usable.

@@ -39,7 +39,13 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
         const ata = getAssociatedTokenAddressSync(mint, publicKey);
         const result = await connection.getTokenAccountBalance(ata);
         return Number(result.value.amount);
-      } catch { return null; }
+      } catch (error) {
+        // No token account yet means a real zero balance; anything else is an
+        // unknown we must not report as zero.
+        const message = String((error as Error)?.message ?? error);
+        if (/could not find account|Account does not exist|Invalid param/i.test(message)) return 0;
+        return null;
+      }
     };
     const [yes, no] = await Promise.all([
       balance(market.account.yesMint),
@@ -116,13 +122,15 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
         <Check size={25} /><strong>{market.state.winner?.toUpperCase()}</strong><span>won this market</span>
       </div>
       <div className="position-lines">
-        <div><span>Your YES tokens</span><strong>{tokens(positions.yes)}</strong></div>
-        <div><span>Your NO tokens</span><strong>{tokens(positions.no)}</strong></div>
-        <div className="payout-line"><span>Claimable value</span><strong>{tokens(won)} mUSDC</strong></div>
+        <div><span>Your YES tokens</span><strong>{positionsKnown ? tokens(positions.yes) : "—"}</strong></div>
+        <div><span>Your NO tokens</span><strong>{positionsKnown ? tokens(positions.no) : "—"}</strong></div>
+        <div className="payout-line"><span>Claimable value</span><strong>{positionsKnown ? `${tokens(won)} mUSDC` : "unknown"}</strong></div>
       </div>
-      {positions.yes + positions.no > 0 ? <button className="button button-primary button-full" onClick={claim} disabled={loading || !client}>
-        {loading ? <span className="button-loader" /> : <ArrowDownLeft size={17} />} Claim winnings
-      </button> : <p className="muted-note">This wallet has no outcome tokens in the market.</p>}
+      {!positionsKnown
+        ? <p className="muted-note">We could not read your token balance just now, so the claim button is hidden rather than showing a wrong amount. Retry in a moment.</p>
+        : positions.yes + positions.no > 0 ? <button className="button button-primary button-full" onClick={claim} disabled={loading || !client}>
+          {loading ? <span className="button-loader" /> : <ArrowDownLeft size={17} />} Claim winnings
+        </button> : <p className="muted-note">This wallet has no outcome tokens in the market.</p>}
       {error && <p className="form-error">{error}</p>}
       {lastTx && <a className="tx-link" href={solscanTxUrl(lastTx, "devnet")} target="_blank" rel="noreferrer">View claim on Solscan <ExternalLink size={14} /></a>}
     </aside>;
@@ -147,6 +155,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
       <div className="quote-footnote"><span>Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation.</span></div>
       {mode === "buy" && quote && <div className="potential-payout"><span>If {side.toUpperCase()} wins</span><span>{tokens(quote.out)} mUSDC payout</span></div>}
     {wallet.status === "unfunded" && <p className="muted-note">Your temporary test wallet funds itself from the devnet faucet when you trade — usually a few seconds.</p>}
+    {wallet.status === "wallet-changed" && <p className="form-error" role="alert">Your wallet changed account. Connect again, or switch back to the temporary burner wallet — we will not trade with a different wallet without asking.</p>}
     </div>
     {balanceError && <p className="form-error">You only hold {tokens(positions[side])} {side.toUpperCase()} tokens.</p>}
     {mode === "sell" && !positionsKnown && <p className="muted-note">We could not read your {side.toUpperCase()} balance just now, so the sell amount is unchecked — the transaction itself will refuse it if it is too large.</p>}
