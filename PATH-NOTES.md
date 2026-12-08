@@ -624,3 +624,47 @@ script that reads an artifact must know when that artifact was written.
 
 WORKAROUND For any check that writes a report only on success, write a failure report too (with the error),
 and stamp it with its own timestamp so the reader can tell old from new.
+
+---
+
+## Entry 21 — A two-lane QA wave on the honesty of the whole product
+
+FINDING   Two lanes, one driving the live app as a cold judge, one auditing the traction measurement against
+the chain. The measurement lane's verdict was the important one: **no overstatement on the chain** - 19
+transactions, 8 swaps, only two wallets ever traded (the project wallet and our own burner), third-party
+genuinely 0, and the volume/fees recompute exactly (12.89 mUSDC, 0.2578). But the judge lane found a HIGH
+dead end and six MEDIUM contradictions, most of them of our own making:
+
+1. **HIGH - the judge path dead-ended on a throttled RPC, and Retry did not recover it.** The Retry re-ran
+   the full 12,303-account program scan, which takes minutes; a judge clicking it saw nothing happen. The
+   first paint now uses a short budget and can never trigger a scan, and Retry uses the fast light path.
+2. **MED - the Sell NO impact row said "47.70% YES"** while the quote said "YOU SELL NO". The realised
+   average price now carries the side it is about, and a sell row says how many outcome tokens it sells.
+3. **MED - the market activity panel counted our own burner as a trader** ("TRADERS 1 creator excluded")
+   while the traction panel said 0 - two screens contradicting each other on the same chain. Both now use
+   the same committed exclusion list, and the tape marks our own trades "(ours)".
+4. **MED - the LP panel said the 2% swap fee was where LP yield comes from**, two lines below the page's own
+   disclosure that the fee is split 50/50 protocol and creator. The fee is not LP yield; the dC_t release
+   is. The home page's "LPs earn a fee" went with it.
+5. **MED - the traction panel could sit empty** ("read chain to count") because the audited fallback was
+   fetched inside an effect that is skipped when the chain client is null. It now loads on its own, and the
+   panel renders with no client at all.
+6. **MED - "OUR WALLETS (EXCLUDED) 8"** - 8 is swaps, not wallets - and the fee tile showed the whole 2% as
+   "mUSDC to the protocol" (the protocol's share is 1%). Both relabelled.
+7. **MED - a swap with no USDC leg counted as traction** (the old test only covered swaps: 0). Now excluded
+   in the app, in the report, and in a new test.
+
+PATH     Lane -> triage by trust impact -> fix with tests (137 -> 140) -> deploy -> judge path re-run (29/29).
+
+RULED OUT Nothing. Every finding was real, and two of the MEDIUMs were contradictions between our own
+screens - the kind a judge reads as carelessness.
+
+SPAWNED   Three tests: our burners are never traders; a swap without a USDC leg is not activity; the impact
+table labels its side in every direction (also added to the live judge path).
+
+SURPRISE  One of my own earlier "fixes" had encoded the bug in its test: the impact test asserted that a
+sell's size unit was "mUSDC", which is exactly what the panel was getting wrong. A test written to match the
+current output certifies the current output.
+
+WORKAROUND When a test is added for a bug, write the assertion from the SPEC ("a sell trades outcome
+tokens"), not from what the code currently prints.
