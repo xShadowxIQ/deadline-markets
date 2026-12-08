@@ -4,7 +4,7 @@ const path = require("path");
 const { execSync } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
-const docs = ["README.md", "SUBMISSION.md", "SUBMISSION-FORM.md", "JUDGING-SCORECARD.md", "OUTREACH.md"];
+const docs = ["README.md", "SUBMISSION.md", "SUBMISSION-FORM.md", "SUBMISSION-UPDATE.md", "JUDGING-SCORECARD.md", "OUTREACH.md", "DEMO.md"];
 
 const traction = JSON.parse(fs.readFileSync(path.join(root, "artifacts/traction.json"), "utf8"));
 const markets = JSON.parse(fs.readFileSync(path.join(root, "artifacts/markets.json"), "utf8"));
@@ -38,6 +38,9 @@ for (const doc of docs) {
       [/own (\d+) swaps \(/, "projectSwaps"],
       [/(\d+) swaps \/ (\d+\.\d+) mUSDC volume \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
       [/(\d+)-second (?:walkthrough|MP4)/, "videoSeconds"],
+      [/Video length[^|]*\|\s*[^|]*\|\s*\*\*(\d+) seconds\*\*/, "videoSeconds"],
+      [/\*\*Published cut:\*\* (\d+) seconds/, "videoSeconds"],
+      [/(\d+)s walkthrough/, "videoSeconds"],
     ];
     for (const [pattern, key] of patterns) {
       const match = pattern.exec(line);
