@@ -40,10 +40,11 @@ Live: https://xshadowxiq.github.io/deadline-markets/
 
 | Claim | Old | New |
 |---|---|---|
-| Tests | 63 | **122** unit and component tests |
+| Tests | 63 | **140** unit and component tests |
 | Video length | 89 seconds | **99 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **8 swaps / 12.89 mUSDC / 0.2578 mUSDC fees** (two of them from an in-app burner we identified as ours and excluded) |
-| Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
+| Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number, and now provably so: our own wallets are excluded by a committed list (`artifacts/our-wallets.json`) that the app, the API and the report all read |
+| Judge path | 18 checks | **30 checks** live against the deployed site, 0 page errors |
 
 ## 4. Optional: what is new since you submitted
 
@@ -55,6 +56,18 @@ Live: https://xshadowxiq.github.io/deadline-markets/
   failed balance read rendered as zero.
 - **The mobile market page now puts the trade form near the top** (the Buy button moved from y=3,864 to
   y=1,346 on a 390px phone).
+
+- **Our own traction counter caught us counting ourselves.** The monitor reported our first non-zero traction
+  ever — 1 third-party wallet, 2 swaps — and the chain showed it was our own burner wallet, alive for four
+  minutes. We now exclude every wallet we caused to exist, each listed with its reason in
+  `artifacts/our-wallets.json`, and the app, the public API and the report all read that one list. The
+  honest number is unchanged: 0 third-party wallets, 0 third-party swaps.
+- **A second adversarial wave, whose HIGH finding was ours again:** with the public devnet RPC rate-limited
+  the market page lost the trade form and "Retry" did nothing (it re-ran a 12k-account scan). The first paint
+  is now short-budget and scan-free; Retry is fast. Six MEDIUM contradictions between our own screens went
+  with it — a Sell NO impact row labelled YES, the market page counting our burner as a trader, LP-yield copy
+  that contradicted the page's own fee disclosure, an empty traction panel when the chain client was null, an
+  "8 wallets" label for 8 swaps, and a swap with no USDC leg counting as traction.
 
 - A **rule simulator** (`#/simulate`) that replays any public issue's close/reopen history against a chosen
   date, with a one-click path from a simulated issue to a prefilled market form.
