@@ -58,7 +58,7 @@ function step(name, ok, detail) {
     await page.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
     let liveMarket = true;
     try {
-      await page.locator(".trade-panel").waitFor({ timeout: 60_000 });
+      await page.locator(".trade-panel").waitFor({ timeout: 45_000 });
     } catch {
       liveMarket = false;
       report.mode = "published fallback (the public devnet RPC refused the read)";
