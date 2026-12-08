@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-08T04:25:10.990Z",
+  "checks": {
+    "sellNoSizeIsInTokens": true,
+    "sellNoAvgIsNo": true,
+    "activitySaysOurWalletsExcluded": true,
+    "everyTapeRowIsLabelled": true
+  },
+  "sellNoRows": [
+    "1 NO0.48 mUSDC47.70% NO51.49%0.01",
+    "5 NO2.35 mUSDC47.05% NO52.81%0.05"
+  ],
+  "tapeWallets": [
+    "9V1f…AiBD (ours)",
+    "8EJd…hYtn (ours)",
+    "8EJd…hYtn (ours)",
+    "8EJd…hYtn (ours)",
+    "8EJd…hYtn (ours)"
+  ],
+  "pageErrors": []
+}
