@@ -44,11 +44,12 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
     // in parallel with the chain read) — a blank panel is a dead first screen.
     let tractionValue = "";
     let tractionAt = null;
-    for (let attempt = 0; attempt < 20; attempt += 1) {
-      const text = await page.locator(".traction-primary").innerText().catch(() => "");
-      tractionValue = (text.match(/THIRD-PARTY WALLETS\s*(\S+)/) || [])[1] || "";
-      if (tractionValue && tractionValue !== "\u2014") { tractionAt = Date.now() - coldStart; break; }
-      await page.waitForTimeout(500);
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const text = await page.locator(".traction-panel").innerText().catch(() => "");
+      const match = text.match(/Third-party wallets\s*\n?\s*(\d+)/i);
+      tractionValue = match ? match[1] : "";
+      if (tractionValue) { tractionAt = Date.now() - coldStart; break; }
+      await page.waitForTimeout(400);
     }
     report.tractionValue = tractionValue;
     report.tractionValueAfterMs = tractionAt;

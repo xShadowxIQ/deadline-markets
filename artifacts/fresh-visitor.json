@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-08T02:54:10.475Z",
+  "generatedAt": "2026-12-08T05:22:00.895Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
+    "tractionShowsANumberQuickly": false,
     "walletReady": true,
     "funded": false,
     "quoteShown": true,
@@ -11,13 +12,14 @@
   "notes": [
     "The wallet is created but not funded yet: funding happens on the first trade, so a cold visit shows 0 mUSDC by design."
   ],
-  "walletPill": "9sYy…SqUB 0.0 mUSDC",
+  "degradedToFallback": false,
+  "tractionValue": "",
+  "tractionValueAfterMs": null,
+  "walletPill": "8nth…VyG4 0.0 mUSDC",
   "fundingModel": "The temporary wallet funds itself from the devnet faucet on the first trade, not on page load, so browsing never spends the shared faucet quota.",
   "fundingBannerShown": false,
-  "quoteText": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.927 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.908 · Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation. · If YES wins · 1.927 mUSDC payout · Your temporary test wallet funds itself from the devnet fau",
+  "quoteText": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.904 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.885 · Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation. · If YES wins · 1.904 mUSDC payout · Your temporary test wallet funds itself from the devnet fau",
   "screenshot": "artifacts/fresh-visitor.png",
   "pageErrors": [],
-  "consoleErrorCount": 0,
-  "failed": true,
-  "failure": "page.waitForTimeout: Target page, context or browser has been closed"
+  "consoleErrorCount": 17096
 }
