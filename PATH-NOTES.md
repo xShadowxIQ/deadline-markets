@@ -724,3 +724,33 @@ them. A fix for "the small buttons" is only as good as the list of buttons you e
 WORKAROUND When you fix a legibility class, enumerate the elements it covers by selector and verify with a
 measurement script - not by eye on one screen. `scripts/mobile-type-check.cjs` now prints the computed sizes on
 the deployed build, so the claim is a measurement, not an impression.
+
+---
+
+## Entry 24 — The lane that drove the hook found the one path that mattered
+
+FINDING   The code-review lane reproduced a real path back to **burner signing**: after a visitor connected their
+own wallet and then switched account inside it, the app blocked trading correctly - but if they then dismissed
+the reconnect prompt, the status became "error", the wallet-changed flag cleared, and the burner client came
+back. The next trade would have been signed by a key the visitor did not choose. Everything else the lane
+checked was sound: the impact maths and all four "pool moves to" directions are correct to displayed precision,
+and the live read, `artifacts/traction.json`, `public/traction.json` and the build-embedded copy all agree with
+a fresh full-chain scan.
+
+PATH     The burner client is now gated on a ref that says "the visitor has connected their own wallet", not on
+the current status - a failed reconnect cannot clear it. The visitor has to press "Use burner wallet" to get
+the burner back, which is an explicit choice.
+
+RULED OUT A regression from the fix. The bug was in the *catch* branch of the reconnect, which the previous
+fix never touched.
+
+SPAWNED   Two tests: a failed reconnect must leave `client` null, and one transaction seen on two of our markets
+must count once (the traction read now carries the signature and dedupes).
+
+ALSO      Three smaller fixes from the same lane: the fee tile said "2% mUSDC leg" while our volume measure is
+the signer's net delta - it now says "2% of the volume shown", and the report's methodology says the same; the
+trade tape labelled only OUR_WALLETS as ours, not the market creator; and "Invalid param" is no longer read as
+a real zero balance (only an explicit missing-account answer is).
+
+WORKAROUND Gate a safety property on a fact ("the visitor chose this wallet"), not on a derived state
+("the status happens to be X"). A catch branch can change the status without changing the fact.
