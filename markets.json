@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-08T03:37:43.053Z",
+  "generatedAt": "2026-12-08T04:09:38.991Z",
   "network": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
   "count": 6,
+  "activityField": "`activity` is null for a market whose swap history could not be read when this file was published (the public devnet RPC rate-limits); it is never a false zero. The app reads the same numbers live from chain.",
   "markets": [
     {
       "id": "233482415536131",
@@ -98,12 +99,7 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
       "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201",
       "solscanUrl": "https://solscan.io/account/EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS?cluster=devnet",
-      "activity": {
-        "swaps": 1,
-        "traders": 0,
-        "volumeUsdc": 0.99,
-        "swapFeesUsdc": 0.0198
-      }
+      "activity": null
     },
     {
       "id": "202847948557821",
