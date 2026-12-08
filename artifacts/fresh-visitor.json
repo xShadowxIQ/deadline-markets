@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:03:50.324Z",
+  "generatedAt": "2026-12-08T06:26:17.463Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
     "degradedPageKeepsTheEvidence": true,
@@ -26,5 +26,5 @@
   "pageErrors": [],
   "consoleErrorCount": 23330,
   "failed": true,
-  "failure": "Fresh visitor check failed: {\"degradedPageKeepsTheEvidence\":true,\"tractionShowsANumberQuickly\":false,\"walletReady\":false,\"funded\":false,\"quoteShown\":true,\"unfundedNoteShown\":false,\"noPageErrors\":true}"
+  "failure": "page.waitForTimeout: Target page, context or browser has been closed"
 }

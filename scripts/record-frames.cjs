@@ -72,7 +72,7 @@ const report = { appUrl: APP_URL, frames: [], pageErrors: [], checks: {} };
     report.tractionText = (await page.locator(".traction-grid").innerText()).replace(/\n+/g, " · ");
     await page.locator(".traction-panel").scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
-    await shoot("01b-traction", "Live traction decoded from chain, with project trades excluded");
+    await shoot("01b-traction", "Live traction decoded from chain, with our own swaps excluded");
 
     // 2. The external market page: price, activity, LP panel.
     await page.goto(external.appUrl, { waitUntil: "domcontentloaded" });

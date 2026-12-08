@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:41:45.680Z",
+  "generatedAt": "2026-12-08T06:53:39.634Z",
   "video": "artifacts/deadline-demo-v3.mp4",
   "durationSeconds": 99,
   "method": "One frame sampled per second, downscaled to 64x36 greyscale; stddev measures pixel variation. A blank or single-colour shot scores near zero.",
@@ -160,138 +160,138 @@
     },
     {
       "t": 30,
-      "mean": 235.9,
-      "stddev": 26.1
+      "mean": 237,
+      "stddev": 24.8
     },
     {
       "t": 31,
-      "mean": 235.9,
-      "stddev": 26.1
+      "mean": 237,
+      "stddev": 24.8
     },
     {
       "t": 32,
-      "mean": 235.9,
-      "stddev": 26.1
+      "mean": 237,
+      "stddev": 24.8
     },
     {
       "t": 33,
-      "mean": 235.9,
-      "stddev": 26.1
+      "mean": 237,
+      "stddev": 24.8
     },
     {
       "t": 34,
-      "mean": 235.9,
-      "stddev": 26.1
+      "mean": 237,
+      "stddev": 24.8
     },
     {
       "t": 35,
       "mean": 226.3,
-      "stddev": 38.7
+      "stddev": 38.8
     },
     {
       "t": 36,
       "mean": 226.3,
-      "stddev": 38.7
+      "stddev": 38.8
     },
     {
       "t": 37,
       "mean": 226.3,
-      "stddev": 38.7
+      "stddev": 38.8
     },
     {
       "t": 38,
       "mean": 226.3,
-      "stddev": 38.7
+      "stddev": 38.8
     },
     {
       "t": 39,
       "mean": 226.3,
-      "stddev": 38.7
+      "stddev": 38.8
     },
     {
       "t": 40,
-      "mean": 225.9,
-      "stddev": 36.6
+      "mean": 226.2,
+      "stddev": 36.9
     },
     {
       "t": 41,
-      "mean": 225.9,
-      "stddev": 36.6
+      "mean": 226.2,
+      "stddev": 36.9
     },
     {
       "t": 42,
-      "mean": 225.9,
-      "stddev": 36.6
+      "mean": 226.2,
+      "stddev": 36.9
     },
     {
       "t": 43,
-      "mean": 225.9,
-      "stddev": 36.6
+      "mean": 226.2,
+      "stddev": 36.9
     },
     {
       "t": 44,
-      "mean": 225.9,
-      "stddev": 36.6
+      "mean": 226.2,
+      "stddev": 36.9
     },
     {
       "t": 45,
-      "mean": 230.8,
-      "stddev": 30.8
+      "mean": 230.5,
+      "stddev": 31.5
     },
     {
       "t": 46,
-      "mean": 230.8,
-      "stddev": 30.8
+      "mean": 230.5,
+      "stddev": 31.5
     },
     {
       "t": 47,
-      "mean": 230.8,
-      "stddev": 30.8
+      "mean": 230.5,
+      "stddev": 31.5
     },
     {
       "t": 48,
-      "mean": 230.8,
-      "stddev": 30.8
+      "mean": 230.5,
+      "stddev": 31.5
     },
     {
       "t": 49,
-      "mean": 227.4,
-      "stddev": 34.4
+      "mean": 227.7,
+      "stddev": 34.5
     },
     {
       "t": 50,
-      "mean": 227.4,
-      "stddev": 34.4
+      "mean": 227.7,
+      "stddev": 34.5
     },
     {
       "t": 51,
-      "mean": 227.4,
-      "stddev": 34.4
+      "mean": 227.7,
+      "stddev": 34.5
     },
     {
       "t": 52,
-      "mean": 234.8,
-      "stddev": 32.5
+      "mean": 234.5,
+      "stddev": 32.9
     },
     {
       "t": 53,
-      "mean": 234.8,
-      "stddev": 32.5
+      "mean": 234.5,
+      "stddev": 32.9
     },
     {
       "t": 54,
-      "mean": 234.8,
-      "stddev": 32.5
+      "mean": 234.5,
+      "stddev": 32.9
     },
     {
       "t": 55,
-      "mean": 234.8,
-      "stddev": 32.5
+      "mean": 234.5,
+      "stddev": 32.9
     },
     {
       "t": 56,
-      "mean": 234.8,
-      "stddev": 32.5
+      "mean": 234.5,
+      "stddev": 32.9
     },
     {
       "t": 57,
@@ -325,53 +325,53 @@
     },
     {
       "t": 63,
-      "mean": 238.6,
+      "mean": 238.5,
       "stddev": 21.1
     },
     {
       "t": 64,
-      "mean": 238.6,
+      "mean": 238.5,
       "stddev": 21.1
     },
     {
       "t": 65,
-      "mean": 238.6,
+      "mean": 238.5,
       "stddev": 21.1
     },
     {
       "t": 66,
-      "mean": 238.6,
+      "mean": 238.5,
       "stddev": 21.1
     },
     {
       "t": 67,
-      "mean": 238.6,
+      "mean": 238.5,
       "stddev": 21.1
     },
     {
       "t": 68,
-      "mean": 234.1,
-      "stddev": 32
+      "mean": 234.7,
+      "stddev": 32.3
     },
     {
       "t": 69,
-      "mean": 234.1,
-      "stddev": 32
+      "mean": 234.7,
+      "stddev": 32.3
     },
     {
       "t": 70,
-      "mean": 234.1,
-      "stddev": 32
+      "mean": 234.7,
+      "stddev": 32.3
     },
     {
       "t": 71,
-      "mean": 234.1,
-      "stddev": 32
+      "mean": 234.7,
+      "stddev": 32.3
     },
     {
       "t": 72,
-      "mean": 234.1,
-      "stddev": 32
+      "mean": 234.7,
+      "stddev": 32.3
     },
     {
       "t": 73,
@@ -381,22 +381,22 @@
     {
       "t": 74,
       "mean": 238.3,
-      "stddev": 28.2
+      "stddev": 28.3
     },
     {
       "t": 75,
       "mean": 238.3,
-      "stddev": 28.2
+      "stddev": 28.3
     },
     {
       "t": 76,
       "mean": 238.3,
-      "stddev": 28.2
+      "stddev": 28.3
     },
     {
       "t": 77,
       "mean": 238.3,
-      "stddev": 28.2
+      "stddev": 28.3
     },
     {
       "t": 78,
@@ -475,32 +475,32 @@
     },
     {
       "t": 93,
-      "mean": 40.4,
+      "mean": 40.5,
       "stddev": 26.4
     },
     {
       "t": 94,
-      "mean": 40.4,
+      "mean": 40.5,
       "stddev": 26.4
     },
     {
       "t": 95,
-      "mean": 40.4,
+      "mean": 40.5,
       "stddev": 26.4
     },
     {
       "t": 96,
-      "mean": 40.4,
+      "mean": 40.5,
       "stddev": 26.4
     },
     {
       "t": 97,
-      "mean": 40.4,
+      "mean": 40.5,
       "stddev": 26.4
     },
     {
       "t": 98,
-      "mean": 40.4,
+      "mean": 40.5,
       "stddev": 26.4
     }
   ]
