@@ -6,6 +6,7 @@ import type { DeadlineMarket } from "../lib/markets";
 import { ImpactTable } from "./ImpactTable";
 import { minOutput, quoteSwap } from "../lib/pm-amm-helpers";
 import { friendlyError, tokens } from "../lib/view";
+import { waitForConfirmation } from "../lib/confirmation";
 import type { useBurnerWallet } from "../hooks/useBurnerWallet";
 
 type Wallet = ReturnType<typeof useBurnerWallet>;
@@ -103,7 +104,22 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
       notify(`${mode === "buy" ? "Bought" : "Sold"} ${side.toUpperCase()} · transaction confirmed`);
       await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
     } catch (caught) {
-      setError(friendlyError(caught));
+      // The SDK gives up after 30 seconds; on a throttled public RPC that can
+      // be too early. Look the transaction up ourselves before telling the
+      // visitor it failed - and show the FULL signature so it can be checked.
+      const signature = (caught as { signature?: string })?.signature
+        ?? /([1-9A-HJ-NP-Za-km-z]{80,90})/.exec(String((caught as Error)?.message ?? ""))?.[1]
+        ?? null;
+      const landed = signature ? await waitForConfirmation(client.connection, signature) : false;
+      if (landed && signature) {
+        setLastTx(signature);
+        notify(`${mode === "buy" ? "Bought" : "Sold"} ${side.toUpperCase()} · transaction confirmed`);
+        await Promise.all([onChanged(), refreshPositions(), wallet.refresh()]);
+      } else {
+        setError(signature
+          ? `The transaction was sent but not confirmed yet (the public devnet RPC is slow). Signature: ${signature}. Check it in the explorer before trying again - do not send a second trade.`
+          : friendlyError(caught));
+      }
     } finally { setLoading(false); onTradingChange?.(false); }
   };
 
