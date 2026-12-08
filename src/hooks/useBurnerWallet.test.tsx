@@ -62,6 +62,29 @@ describe("connecting a wallet the visitor already has", () => {
     expect(result.current.error).toMatch(/we will not switch you to a different wallet/i);
   });
 
+  it("never falls back to the burner when a reconnect fails", async () => {
+    let accountChanged: (() => void) | undefined;
+    detectInjectedProvider.mockReturnValue({
+      connect: () => undefined,
+      on: (event: string, handler: () => void) => { if (event === "accountChanged") accountChanged = handler; },
+    });
+    connectInjectedWallet.mockResolvedValueOnce("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf");
+    getBalances.mockResolvedValue({ sol: 1, usdc: 500 });
+    const { result } = renderHook(() => useBurnerWallet());
+    await waitFor(() => expect(result.current.externalAvailable).toBe(true));
+    await result.current.connectExternalWallet();
+    await waitFor(() => expect(result.current.externalAddress).toBe("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf"));
+    // The visitor switches account, then dismisses the reconnect prompt.
+    (accountChanged as (() => void) | undefined)?.();
+    await waitFor(() => expect(result.current.status).toBe("wallet-changed"));
+    connectInjectedWallet.mockRejectedValueOnce(new Error("User rejected the request"));
+    await result.current.connectExternalWallet();
+    await waitFor(() => expect(result.current.status).toBe("error"));
+    // The burner must NOT sign: the visitor chose their own wallet.
+    expect(result.current.client).toBeNull();
+    expect(result.current.externalAddress).toBeNull();
+  });
+
   it("switches to the connected wallet and can switch back", async () => {
     detectInjectedProvider.mockReturnValue({ connect: () => undefined });
     connectInjectedWallet.mockResolvedValue("6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf");

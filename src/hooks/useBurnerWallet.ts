@@ -113,10 +113,16 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
 
   const walletChanged = status === "wallet-changed";
   const client: PmAmmClient | null = useMemo(
-    // While the visitor's wallet is in a changed state there is no client at
-    // all: no trade can be signed until they reconnect or switch back.
-    () => (walletChanged ? null : external?.client ?? (keypair ? createBurnerClient(connection, keypair) : null)),
-    [connection, external, keypair, walletChanged],
+    // Once the visitor has connected their own wallet, we never fall back to
+    // the burner without an explicit action. A failed reconnect (they
+    // dismissed the wallet prompt) used to set the status to "error", which
+    // cleared the wallet-changed flag and handed the signing key back to the
+    // burner - the one thing this app must never do.
+    () => {
+      if (walletChangedRef.current || walletChanged) return null;
+      return external?.client ?? (keypair ? createBurnerClient(connection, keypair) : null);
+    },
+    [connection, external, keypair, walletChanged, status],
   );
 
   // On load we only *read* the balances. Asking the faucet for a top-up is a
