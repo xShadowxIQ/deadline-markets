@@ -526,3 +526,45 @@ area, moved the Buy button to y=1,346 — the "two clicks" promise now holds on 
 
 WORKAROUND When a review lands, fix the trust bugs first and the polish second: "pool value overstated by
 2.5x" costs more credibility than any layout nit.
+
+---
+
+## Entry 18 — A regression wave on our own fixes, and the worst bug was ours again
+
+FINDING   We fixed five bugs, then asked two lanes to check the fixes: one driving the live app as a judge,
+one reading the code against the upstream Rust. Both confirmed the fixes (the impact table now matches the
+quote for all four directions, the pool value matches the LP panel, the UTC deadline is UTC even with the
+browser in New York, the offline page is content-complete, the traction panel shows a number in ~1 s) — and
+both found new problems. Three were HIGH:
+
+1. **An account switch silently moved trading to the burner.** Our own fix nulled the external wallet on
+   `accountChanged`, which made the app fall back to the burner client AND fund it from the shared faucet —
+   so a visitor who switched accounts in Phantom would have their next trade signed by a different key, with
+   no warning. Now the wallet-changed state has NO client at all: nothing can be signed until they reconnect
+   or explicitly switch back.
+2. **The settlement panel printed 0 and hid the Claim button on a failed read.** A winner holding 10 YES
+   would see "Claimable value 0.00 mUSDC" and no button. Unknown now prints as unknown, and the button is
+   hidden with an explanation rather than with a wrong amount.
+3. **The balances were not tied to the active wallet.** After connecting, the header could show the burner's
+   1000 mUSDC under the visitor's own address. Balances are now cleared whenever the active wallet changes.
+
+Also fixed: a missing token account is a real ZERO, not an unknown (the RPC says "could not find account" —
+the app was calling that a failed read); a hung market read could latch the board forever (now bounded at
+20 s with a queued refresh instead of a dropped one); the cached PDA list now wins over the published index
+(so a market created since the last publish does not 404 for 30 s); sell rows are labelled in tokens, not
+mUSDC; the price columns say which side they are; the fallback page no longer overflows at 390 px; and the
+tap targets are at least 24 px.
+
+PATH      Two-lane regression review -> triage by trust impact -> fix with tests (134 -> 136) -> deploy ->
+judge path re-run (27/27 in fallback mode, 0 page errors).
+
+RULED OUT Nothing. Every finding was real; the two lanes were worth more than the time they took.
+
+SPAWNED   Two regression tests: the wallet-change must block trading (client is null), and the traded size
+must carry the right unit.
+
+SURPRISE  Fixing the account-switch bug needed a ref, not the status: the balance effect's closure captured a
+stale status and kept resetting it, so the first two attempts silently failed the new test.
+
+WORKAROUND When a state must survive an effect that also writes it, keep a ref next to it — the effect's
+closure is a snapshot, not a live value.
