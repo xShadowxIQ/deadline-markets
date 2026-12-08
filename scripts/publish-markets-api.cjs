@@ -144,7 +144,7 @@ async function main() {
     programId: PROGRAM_ID.toBase58(),
     collateralMint: USDC_MINT.toBase58(),
     count: markets.length,
-    activityField: "`activity` is null for a market whose swap history could not be read when this file was published (the public devnet RPC rate-limits); it is never a false zero. The app reads the same numbers live from chain.",
+    activityField: "`activity` is null for a market whose swap history could not be read when this file was published (the public devnet RPC rate-limits); it is never a false zero. `activity.traders` counts wallets that are neither the market creator nor a wallet we created ourselves - the same rule the app and artifacts/traction.json use. The app reads the same numbers live from chain.",
     markets: markets.map((market) => ({ ...market, appUrl: `${APP_ORIGIN}/#/market/${market.id}` })),
   };
 

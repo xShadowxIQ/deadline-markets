@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T04:09:38.991Z",
+  "generatedAt": "2026-12-08T04:52:18.439Z",
   "network": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
   "count": 6,
-  "activityField": "`activity` is null for a market whose swap history could not be read when this file was published (the public devnet RPC rate-limits); it is never a false zero. The app reads the same numbers live from chain.",
+  "activityField": "`activity` is null for a market whose swap history could not be read when this file was published (the public devnet RPC rate-limits); it is never a false zero. `activity.traders` counts wallets that are neither the market creator nor a wallet we created ourselves - the same rule the app and artifacts/traction.json use. The app reads the same numbers live from chain.",
   "markets": [
     {
       "id": "233482415536131",
@@ -99,7 +99,12 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
       "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/161751696497201",
       "solscanUrl": "https://solscan.io/account/EUwWTh6xj8CwhRZ643BQaiTvFDxtJDZHdfWzjufTX4jS?cluster=devnet",
-      "activity": null
+      "activity": {
+        "swaps": 1,
+        "traders": 0,
+        "volumeUsdc": 0.99,
+        "swapFeesUsdc": 0.0198
+      }
     },
     {
       "id": "202847948557821",
@@ -144,12 +149,7 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
       "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300",
       "solscanUrl": "https://solscan.io/account/BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ?cluster=devnet",
-      "activity": {
-        "swaps": 1,
-        "traders": 1,
-        "volumeUsdc": 1,
-        "swapFeesUsdc": 0.02
-      }
+      "activity": null
     }
   ]
 }
