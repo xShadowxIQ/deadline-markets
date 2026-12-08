@@ -27,6 +27,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | File | What it measures |
 |---|---|
 | [`traction.json`](traction.json) | Chain-decoded traction across **all** Deadline markets: third-party wallets/swaps/volume/fees, with project-wallet trades excluded and listed separately. Regenerate with `node scripts/traction-report.cjs`. |
+| [`our-wallets.json`](our-wallets.json) | Every wallet **we** caused to exist, with the reason. The traction report excludes all of them, so a wallet we created and funded minutes before its first trade can never be counted as third-party traction. |
 | [`traction-live.json`](traction-live.json) | The monitor's latest run of the same report; only written from a complete chain read. |
 | [`traction.json`](traction.json) | The audited traction report — also served live at `/traction.json`, which is what the in-product traction panel falls back to when the chain read stalls. |
 | [`markets.json`](markets.json) | The public API payload (also served live at `/markets.json`): market id, PDA, on-chain rule, issue URL, deadline, price, resolution state, creator, explorer link, activity. |
