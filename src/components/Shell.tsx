@@ -60,13 +60,13 @@ export function FundingBanner({ message, address, retrying, onRetry, cause = "fu
       <div><strong>{cause === "wallet" ? "Your wallet changed account." : "Devnet wallet needs test funds."}</strong> {message}</div>
       {cause === "wallet"
         ? <small>Trading is paused until you reconnect or switch back to the temporary burner wallet. We will not sign with a wallet you did not choose.</small>
-        : <small>If the PREDICT faucet is down or rate-limited, you can still browse. A trade needs a little devnet SOL for the network fee (about 0.002 SOL) as well as test mUSDC: copy the address, get SOL, then Retry. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC.</small>}
+        : <small>If the PREDICT faucet is down, disabled or rate-limited, you can still browse and quote. A trade needs a little devnet SOL for the network fee (about 0.002 SOL) as well as test mUSDC: copy the address, get SOL from the Solana faucet, then Retry. PREDICT's DEVNET.md documents the $FAUCET_mUSDC button on their devnet front end.</small>}
     </div>
     <div className="funding-actions">
       {cause === "funds" && <>
         <button onClick={copy} disabled={!address}>{copied ? "Address copied" : "Copy wallet address"}</button>
         <a href="https://faucet.solana.com/" target="_blank" rel="noreferrer">Get devnet SOL</a>
-        <a href="https://predict-pm-amm.dev" target="_blank" rel="noreferrer" title="Open PREDICT, connect a wallet, then choose $FAUCET_mUSDC for test mUSDC">Get test mUSDC</a>
+        <a href="https://github.com/sparkfun-labs/pm-amm/blob/main/DEVNET.md" target="_blank" rel="noreferrer" title="PREDICT's documented devnet path: the $FAUCET_mUSDC button on their devnet front end, and devnet SOL from the Solana faucet">How to get test mUSDC</a>
       </>}
       {cause === "wallet"
         ? <button onClick={() => void onRetry()} disabled={retrying}>{retrying ? "Checking…" : "Reconnect my wallet"}</button>

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T17:46:21.410Z",
-  "checked": 42,
+  "generatedAt": "2026-12-08T18:17:07.865Z",
+  "checked": 43,
   "broken": 0,
   "results": [
     {
@@ -53,8 +53,15 @@
       "status": 200,
       "note": "text/html; charset=utf-8",
       "docs": [
-        "README.md",
-        "SUBMISSION.md"
+        "README.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/blob/main/DEVNET.md",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "README.md"
       ]
     },
     {
@@ -151,7 +158,7 @@
     {
       "url": "https://solscan.io/tx/3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]

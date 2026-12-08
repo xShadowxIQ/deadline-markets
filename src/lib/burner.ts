@@ -111,10 +111,16 @@ export async function fundBurner(connection: Connection, owner: PublicKey): Prom
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ wallet: owner.toBase58(), role: "player" }),
     });
-    const body = await res.json();
+    const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       const retry = Number(res.headers.get("Retry-After")) || undefined;
-      return { funded: false, reason: body.error ?? `faucet ${res.status}`, retryAfterSecs: retry };
+      // The sponsor's devnet deployment answers 402 "DEPLOYMENT_DISABLED"
+      // when it is switched off. Say that, not a generic status code.
+      const disabled = res.status === 402 || /DEPLOYMENT_DISABLE/i.test(String(body.error ?? body.message ?? ""));
+      const reason = disabled
+        ? "PREDICT's devnet faucet is switched off right now (their deployment answers 402). Test mUSDC is on the sponsor's devnet front end once it is back; the documented path is in their DEVNET.md."
+        : body.error ?? `faucet ${res.status}`;
+      return { funded: false, reason, retryAfterSecs: retry };
     }
     await connection.confirmTransaction(body.signature, "confirmed");
     return { funded: true, signature: body.signature, usdc: body.amount, sol: body.sol ?? 0 };
