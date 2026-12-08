@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { OUR_WALLETS } from "./traction";
 import { extractSwapActivity, fetchMarketTransactions, summarizeActivity, summarizeTrades } from "./activity";
 import type { ActivityTransaction } from "./activity";
 
@@ -19,6 +20,25 @@ describe("market activity summarizer", () => {
     expect(summary.protocolFeesUsdc).toBeCloseTo(0.08, 6);
     expect(summary.creatorFeesUsdc).toBeCloseTo(0.08, 6);
     expect(summary.lastSwapAt).toBe(new Date(3_000 * 1000).toISOString());
+  });
+
+  it("never counts a wallet we caused to exist as a trader", () => {
+    const ours = [...OUR_WALLETS][0];
+    expect(ours).toBeTruthy();
+    const summary = summarizeActivity([
+      { feePayer: ours, failed: false, swaps: 1, usdcDeltaRaw: 1_000_000, blockTime: 1_000 },
+      { feePayer: "TraderA", failed: false, swaps: 1, usdcDeltaRaw: 2_000_000, blockTime: 2_000 },
+    ], { creatorWallet: creator });
+    expect(summary.traders).toBe(1);
+  });
+
+  it("never counts a swap with no USDC leg as activity", () => {
+    const summary = summarizeActivity([
+      { feePayer: "TraderA", failed: false, swaps: 1, usdcDeltaRaw: 0, blockTime: 1_000 },
+    ], { creatorWallet: creator });
+    expect(summary.swaps).toBe(0);
+    expect(summary.traders).toBe(0);
+    expect(summary.volumeUsdc).toBe(0);
   });
 
   it("ignores failed transactions and transactions without swaps", () => {
