@@ -52,4 +52,17 @@ for (const doc of docs) {
     }
   });
 }
+// The paste-ready description states its own character count: verify it.
+const updateDoc = fs.readFileSync(path.join(root, "SUBMISSION-UPDATE.md"), "utf8");
+const descriptions = [...updateDoc.matchAll(/```\n(Deadline turns[\s\S]*?)\n```/g)].map((match) => match[1]);
+descriptions.forEach((description, index) => {
+  const actual = description.replace(/\n/g, "").length;
+  const claimed = index === 0
+    ? Number((/is (\d+) characters/.exec(updateDoc) || [])[1])
+    : Number((/Tighter \((\d+) characters/.exec(updateDoc) || [])[1]);
+  if (claimed !== null && claimed !== actual) {
+    claims.push({ doc: "SUBMISSION-UPDATE.md", line: 0, key: `description${index}Length`, claimed, actual, text: description.slice(0, 80) });
+  }
+});
+
 console.log(claims.length ? JSON.stringify(claims, null, 2) : "NO STALE NUMERIC CLAIMS");
