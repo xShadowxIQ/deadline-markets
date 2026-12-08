@@ -56,10 +56,10 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
 
     // The burner wallet is created in the browser and funded automatically.
     let wallet = "";
-    for (let attempt = 0; attempt < 24; attempt += 1) {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
       wallet = (await page.locator(".wallet-pill").innerText()).replace(/\n/g, " ").trim();
       if (/mUSDC/.test(wallet) && !/Preparing/.test(wallet)) break;
-      await page.waitForTimeout(5000);
+      await page.waitForTimeout(2500);
     }
     report.walletPill = wallet;
     report.checks.walletReady = /mUSDC/.test(wallet) && !/Preparing/.test(wallet);

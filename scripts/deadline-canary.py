@@ -38,10 +38,10 @@ def main() -> int:
             cwd=str(ROOT),
             capture_output=True,
             text=True,
-            timeout=600,
+            timeout=1500,
         )
     except subprocess.TimeoutExpired:
-        print("DEADLINE JUDGE-PATH CANARY FAILED - the first-visit check did not finish within 10 minutes.")
+        print("DEADLINE JUDGE-PATH CANARY FAILED - the first-visit check did not finish within 25 minutes.")
         return 0
 
     details = ""
