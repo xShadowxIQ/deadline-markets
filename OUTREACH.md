@@ -71,7 +71,7 @@ Posting only needs your account — nothing has to be authorized on our side.
 >
 > App: https://xshadowxiq.github.io/deadline-markets/
 > External market (PREDICT issue #12): https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
-> 99s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.2.0/deadline-demo-v3.mp4
+> 99s walkthrough: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.3.0/deadline-demo-v3.mp4
 >
 > Devnet only — test funds have no value. Traction so far: 0 third-party wallets / 0 third-party swaps; our own trades are excluded and labelled rather than counted. Feedback on the resolution model is especially welcome.
 
@@ -98,7 +98,7 @@ Posting only needs your account — nothing has to be authorized on our side.
 - **Rule simulator** (paste any issue): https://xshadowxiq.github.io/deadline-markets/#/simulate?issue=sparkfun-labs%2Fpm-amm%2312
 - **Public JSON API:** https://xshadowxiq.github.io/deadline-markets/markets.json
 - **Source (MIT):** https://github.com/xShadowxIQ/deadline-markets
-- **99-second walkthrough:** https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.2.0/deadline-demo-v3.mp4
+- **99-second walkthrough:** https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.3.0/deadline-demo-v3.mp4
 - **Judge scorecard** (criterion → evidence → gap): https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-SCORECARD.md
 - **Traction audit (chain-decoded):** https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
 - **Upstream contributions to PREDICT:** https://github.com/sparkfun-labs/pm-amm/pull/13 (GitHub-issue market example) · https://github.com/sparkfun-labs/pm-amm/pull/15 (client-side handling for the compute-unit limit) · https://github.com/sparkfun-labs/pm-amm/issues/16 (the SDK's `estimateSwapOutput` is pre-fee — measured, with the receipt) · **builder report:** https://github.com/sparkfun-labs/pm-amm/issues/14

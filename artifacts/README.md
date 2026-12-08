@@ -1,7 +1,7 @@
 # Artifacts — what each file proves
 
 Everything here is regenerated from Solana, GitHub or a live browser run. The current demo video is
-`deadline-demo-v3.mp4` (99 seconds, also published as release **v2.2.0** — the newest release, with the second QA wave's evidence).
+`deadline-demo-v3.mp4` (99 seconds, also published as release **v2.3.0** — the newest release, with the second QA wave's evidence).
 
 ## The demo video
 
@@ -52,7 +52,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`outreach-link-check.json`](outreach-link-check.json) | Every link in the public outreach kit resolves — 17 links, 0 broken — because that copy is posted publicly and a dead link is a public error. |
 | [`wallet-change-check.json`](wallet-change-check.json) | A real browser on the deployed app with a fake injected wallet: the visitor connects, then switches account inside their wallet — trading is **blocked**, the burner is **not** substituted, and reconnect is offered. No page errors. |
 | [`rules-check.json`](rules-check.json) | The official rules re-read from the hackathon page, with each stated requirement and how our entry satisfies it (and the current counts: 289 submissions, 1,708 registered, closing Dec 8 4pm ET). |
-| [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 42 links, 0 broken. The count moves as the docs change, so this file is the source of truth. Explorer links that block scripts are verified on devnet instead. |
+| [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 43 links, 0 broken. The count moves as the docs change, so this file is the source of truth. Explorer links that block scripts are verified on devnet instead. |
 | [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
 | [`simulator-live.json`](simulator-live.json) | The rule simulator against the real GitHub API: open issue → NO, closed issue after its close → YES, the same issue at a deadline before its close → NO marked *after the deadline — not counted*. |
 | [`simulator-funnel-live.json`](simulator-funnel-live.json) / [`simulator-to-market.png`](simulator-to-market.png) | One click from a simulated issue to a market form prefilled with it. |
