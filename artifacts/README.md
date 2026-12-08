@@ -27,6 +27,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | File | What it measures |
 |---|---|
 | [`traction.json`](traction.json) | Chain-decoded traction across **all** Deadline markets: third-party wallets/swaps/volume/fees, with project-wallet trades excluded and listed separately. Regenerate with `node scripts/traction-report.cjs`. |
+| [`canary-state.json`](canary-state.json) | The local judge's-canary state: whether the first-visit path is currently broken. The canary prints here only when it breaks, and once when it recovers. |
 | [`traction-panel-check.json`](traction-panel-check.json) | A real browser on the deployed app: the live traction panel's numbers match the published artifact, the excluded bucket is labelled **OUR WALLETS**, and the exclusion rule is stated on screen. No page errors. |
 | [`our-wallets.json`](our-wallets.json) | Every wallet **we** caused to exist, with the reason. The traction report excludes all of them, so a wallet we created and funded minutes before its first trade can never be counted as third-party traction. |
 | [`traction-live.json`](traction-live.json) | The monitor's latest run of the same report; only written from a complete chain read. |
