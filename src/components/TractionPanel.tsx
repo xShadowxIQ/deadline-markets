@@ -64,7 +64,10 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
   }, [client, marketKey, attempt]);
 
   const shown = summary ?? published?.summary ?? null;
-  const shownAt = published && !summary ? `last audited reading ${new Date(published.generatedAt).toISOString().slice(0, 16).replace("T", " ")} UTC` : null;
+  const auditedAt = published
+    ? `last audited reading ${new Date(published.generatedAt).toISOString().slice(0, 16).replace("T", " ")} UTC`
+    : null;
+  const shownAt = summary ? null : auditedAt;
 
   return <section className="traction-panel">
     <div className="section-label"><Activity size={15} /> {summary ? "LIVE TRACTION · DECODED FROM CHAIN" : published ? "TRACTION · LAST AUDITED READING" : reading ? "TRACTION · READING THE CHAIN" : "LIVE TRACTION · DECODED FROM CHAIN"}</div>
@@ -76,6 +79,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
           ? "could not complete the chain read — the public devnet RPC is busy"
           : reading ? "reading on-chain swaps…" : "read chain to count"}</small>
         {shownAt && <small className="traction-stamp">{shownAt}</small>}
+        {summary && auditedAt && <small className="traction-stamp">fallback reading: {auditedAt}</small>}
         {stalled && <button className="traction-retry" onClick={() => setAttempt((value) => value + 1)} disabled={reading}>
           {reading ? "Retrying the chain read…" : "Retry the chain read"}
         </button>}
