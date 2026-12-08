@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T06:58:06.847Z",
-  "checked": 43,
+  "generatedAt": "2026-12-08T07:32:04.649Z",
+  "checked": 42,
   "broken": 0,
   "results": [
     {
@@ -366,14 +366,6 @@
     },
     {
       "url": "https://xshadowxiq.github.io/deadline-markets/#how-it-works",
-      "status": 200,
-      "note": "from the live app",
-      "docs": [
-        "live app"
-      ]
-    },
-    {
-      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.2.0/deadline-demo-v3.mp4",
       "status": 200,
       "note": "from the live app",
       "docs": [
