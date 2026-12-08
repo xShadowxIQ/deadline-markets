@@ -78,7 +78,7 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
         setExternal(null);
         setBalances(null);
         setStatus("wallet-changed");
-        setError("Your wallet changed account. Connect again to trade — we will not switch you to a different wallet without asking.");
+        setError("Connect again to trade — we will not switch you to a different wallet without asking.");
       };
       provider.on?.("accountChanged", onAccountChanged);
       provider.on?.("disconnect", onAccountChanged);
