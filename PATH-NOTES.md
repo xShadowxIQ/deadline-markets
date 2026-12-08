@@ -754,3 +754,45 @@ a real zero balance (only an explicit missing-account answer is).
 
 WORKAROUND Gate a safety property on a fact ("the visitor chose this wallet"), not on a derived state
 ("the status happens to be X"). A catch branch can change the status without changing the fact.
+
+---
+
+## Entry 25 — A trade that landed was reported as failed
+
+FINDING   Re-proving the trade path in the last hour surfaced a defect no lane had found: the SDK abandons
+confirmation after 30 seconds, and on a throttled public RPC a swap that **does** land is reported as
+"Transaction was not confirmed in 30.00 seconds. It is unknown if it succeeded or failed" - with a
+**truncated signature** (55 characters, not 88), so the visitor cannot even look it up. Our own test trade was
+exactly this case: the app gave up at 18:56 UTC and the swap landed minutes later. It is the ninth excluded
+swap in `artifacts/traction.json`, which is how the judge path caught it: the live panel said 9 and the audited
+artifact said 8, and the check failed rather than the page.
+
+PATH     New `src/lib/confirmation.ts`: when the SDK times out, the app looks the transaction up itself for up
+to 90 seconds, surviving throttles, and reports either "confirmed" (with the explorer link) or "sent but not
+confirmed yet - signature `<full>`, check it before trying again". The full signature is taken from the error
+object, not from the SDK's message, which truncates it. Four tests cover confirmed, throttled, on-chain-failure
+and timeout. 147/147 pass.
+
+RULED OUT A failed transaction. The wallet's signature history shows the swap landed; the wallet had 0.03 SOL
+and the fee was paid. The blockhash had simply expired before inclusion - the signature was valid, the window
+was not.
+
+SPAWNED   `artifacts/trade-path-live.json` had been **overwritten** by that failed run, and the judge-facing
+copy points straight at it. Restored to the last confirmed swap (`5Mc5TWvT9SFxcSy8d5KDjM5f2gYxMWqzF5tsSK5CYLvKDV2LgodNFJHfWEhNnej61XtVcREyXTpEjFrRNSMpQXmN`, no error) with an honest note recording the timeout run and the fix.
+
+ALSO      The sponsor's devnet deployment was switched off mid-session - `pm-amm-devnet.vercel.app` answers
+**402 `DEPLOYMENT_DISABLED`** for every path, including their faucet, so no judge can obtain test mUSDC. The
+app now names that outage exactly ("PREDICT's devnet faucet is switched off right now") instead of guessing
+from a status code, the button points at the documented `DEVNET.md` path, and a read-only watcher probes every
+15 minutes and reports only on a change. A POST probe was deliberately avoided: it would mint mUSDC and burn the
+IP's daily faucet quota.
+
+SURPRISE  The proof that the trade path still works was the thing that broke the judge path. A failed re-run
+writing over a good artifact is worse than no artifact: the number moved because the chain moved, and every
+published figure had to follow it within the hour (8 swaps / 12.89 mUSDC -> 9 / 13.88, 0.2578 -> 0.2776 fees,
+143 -> 147 tests) or the app and the audit would have contradicted each other again.
+
+WORKAROUND A client-side timeout is not a transaction failure. Before telling a visitor that a swap failed,
+check the signature yourself, and show the signature in full - a truncated one cannot be verified by anyone.
+And keep the last good proof artifact separate from the newest run: a proof script that overwrites its artifact
+on failure will eventually publish a failure as the proof.
