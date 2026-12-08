@@ -177,6 +177,10 @@ function step(name, ok, detail) {
     await page.getByRole("button", { name: "Close" }).click();
 
     // 7. Live traction panel
+    // The audited artifact is the yardstick for the panel's numbers: fetch it
+    // before the checks that compare against it.
+    const auditedTraction = await fetch("https://raw.githubusercontent.com/xShadowxIQ/deadline-markets/main/artifacts/traction.json")
+      .then((response) => (response.ok ? response.json() : null)).catch(() => null);
     await page.goto(APP, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".traction-panel", { timeout: 60_000 });
     for (let attempt = 0; attempt < 12; attempt += 1) {
@@ -198,13 +202,20 @@ function step(name, ok, detail) {
       /OUR SWAPS \(EXCLUDED\)/i.test(tractionText),
       (tractionText.match(/OUR SWAPS \(EXCLUDED\)/i) || ["missing"])[0],
     );
+    // The excluded count must equal the audited artifact's project-swap count:
+    // two numbers a judge can put side by side.
+    const excludedShown = (tractionText.match(/OUR SWAPS \(EXCLUDED\)\s*·\s*(\d+)/i) || [])[1];
+    const auditedProjectSwaps = auditedTraction && auditedTraction.projectWalletSwapCount;
+    step(
+      "the excluded swap count matches the audited artifact",
+      excludedShown !== undefined && Number(excludedShown) === auditedProjectSwaps,
+      `panel ${excludedShown} vs audit ${auditedProjectSwaps}`,
+    );
     // The published API and the audited artifact must agree: a publisher that
     // drifts is how a wrong traction number reaches the site.
-    const [publishedTraction, publishedTractionAudit] = await Promise.all([
+    const [publishedTraction] = await Promise.all([
       fetch("https://xshadowxiq.github.io/deadline-markets/traction.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
-      fetch("https://raw.githubusercontent.com/xShadowxIQ/deadline-markets/main/artifacts/traction.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
     ]);
-    const auditedTraction = publishedTractionAudit;
     // The live panel and the published audit must report the SAME third-party
     // numbers: a live panel that counts our own burner would contradict the
     // artifact a judge can download.
