@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:17:07.865Z",
+  "generatedAt": "2026-12-08T18:29:01.746Z",
   "checked": 43,
   "broken": 0,
   "results": [
@@ -158,7 +158,7 @@
     {
       "url": "https://solscan.io/tx/3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
+      "note": "explorer blocks scripts; transaction verified on devnet",
       "docs": [
         "README.md"
       ]
