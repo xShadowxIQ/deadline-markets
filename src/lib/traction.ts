@@ -1,6 +1,7 @@
 import type { ActivityTransaction } from "./activity";
 import { SWAP_FEE_RATE } from "./activity";
 import ourWalletFile from "../../artifacts/our-wallets.json";
+import auditedTractionFile from "../../artifacts/traction.json";
 
 /**
  * Wallets WE caused to exist. They are ours, so their trades never count as
@@ -45,6 +46,13 @@ export interface PublishedTraction {
     projectSwapFeesUsdc?: number;
   };
 }
+
+/**
+ * The audited reading, embedded at build time. It is our own published
+ * artifact, so the panel can show a number instantly - even while the
+ * browser's connections are busy with the chain.
+ */
+export const AUDITED_TRACTION = auditedTractionFile as unknown as PublishedTraction;
 
 /** Reads the published audit. Returns null when it is unavailable. */
 export async function fetchPublishedTraction(

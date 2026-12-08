@@ -3,7 +3,7 @@ import { Activity, ExternalLink, ShieldCheck } from "lucide-react";
 import type { PmAmmClient } from "@pm-amm/sdk";
 import { fetchMarketTransactions } from "../lib/activity";
 import { withRetries, withTimeout } from "../lib/async";
-import { fetchPublishedTraction, publishedTractionToSummary, summarizeTraction } from "../lib/traction";
+import { AUDITED_TRACTION, fetchPublishedTraction, publishedTractionToSummary, summarizeTraction } from "../lib/traction";
 import type { TractionSummary } from "../lib/traction";
 import type { DeadlineMarket } from "../lib/markets";
 
@@ -19,7 +19,11 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
   const [stalled, setStalled] = useState(false);
   const [attempt, setAttempt] = useState(0);
   /** The last audited reading, used when the live chain read cannot complete. */
-  const [published, setPublished] = useState<{ summary: TractionSummary; generatedAt: string } | null>(null);
+  const [published, setPublished] = useState<{ summary: TractionSummary; generatedAt: string } | null>(
+    // Start from the audit embedded in the build: a number at zero
+    // milliseconds, whatever the browser's connections are doing.
+    { summary: publishedTractionToSummary(AUDITED_TRACTION), generatedAt: AUDITED_TRACTION.generatedAt },
+  );
   const marketsRef = useRef(markets);
   marketsRef.current = markets;
   // The market list is re-created on every poll, so depend on the market set
