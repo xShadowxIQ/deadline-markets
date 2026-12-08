@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T07:51:58.206Z",
+  "generatedAt": "2026-12-08T10:18:54.175Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -31,7 +31,7 @@
     {
       "name": "market page shows the live price-impact table",
       "ok": true,
-      "detail": "What a trade costs you here · pool 47.5 mUSDC · mid 51.2%"
+      "detail": "What a trade costs you here · pool 47.0 mUSDC · mid 51.2%"
     },
     {
       "name": "the impact table labels the side it quotes in every direction",
@@ -41,7 +41,7 @@
     {
       "name": "live pm-AMM quote shown",
       "ok": true,
-      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.904 YES · pm-AMM"
+      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.903 YES · pm-AMM"
     },
     {
       "name": "slippage bound shown",
@@ -56,7 +56,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 47.51 · mUSDC · EXPECTED DAILY LVR · 5.443 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 46.96 · mUSDC · EXPECTED DAILY LVR · 5.508 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -131,7 +131,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · GmD9…URQv · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · ESZL…Ahw5 · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
@@ -152,6 +152,11 @@
       "name": "API carries the on-chain rule",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "the published API counts no outside trader on any of our markets",
+      "ok": false,
+      "detail": "trader counts: 0, 0, 1, 1"
     }
   ],
   "pageErrors": [],
@@ -166,10 +171,10 @@
     "artifacts/judge-path/08-settled.png"
   ],
   "checks": {
-    "allStepsPassed": true,
+    "allStepsPassed": false,
     "noPageErrors": true,
     "passed": 30,
-    "total": 30,
+    "total": 31,
     "liveChainReads": true
   }
 }

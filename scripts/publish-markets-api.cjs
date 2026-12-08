@@ -15,6 +15,11 @@ const { i80f48ToNumber, priceFromReserves } = require("@pm-amm/sdk/math");
 const ROOT = path.resolve(__dirname, "..");
 const RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
 const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
+// Wallets we caused to exist: excluded from every trader count we publish.
+const ourWallets = new Set(
+  JSON.parse(fs.readFileSync(path.join(__dirname, "..", "artifacts", "our-wallets.json"), "utf8"))
+    .wallets.map((entry) => entry.address),
+);
 const WINNER_SIDE = require("../src/lib/winner-side.json");
 const USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 const APP_ORIGIN = process.env.APP_ORIGIN || "https://xshadowxiq.github.io/deadline-markets";
@@ -100,7 +105,9 @@ async function main() {
           delta += Number(balance.uiTokenAmount.amount) - before;
         }
         volumeRaw += Math.abs(delta);
-        if (feePayer !== account.authority.toBase58()) traders.add(feePayer);
+        // The same rule as the app and the traction report: neither the
+        // market creator nor a wallet we created ourselves counts as a trader.
+        if (feePayer !== account.authority.toBase58() && !ourWallets.has(feePayer)) traders.add(feePayer);
       }
       const volumeUsdc = Number((volumeRaw / 1e6).toFixed(6));
       activity = {

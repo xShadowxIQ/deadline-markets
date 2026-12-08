@@ -294,6 +294,16 @@ function step(name, ok, detail) {
     const api = await apiResponse.json();
     step("public API responds", apiResponse.ok, `${api.count} markets`);
     step("API carries the on-chain rule", (api.markets || []).some((market) => market.name?.startsWith("deadline:")));
+    // The published API must apply the same trader rule as the app: no
+    // wallet we created may appear as a trader.
+    const apiTraders = (api.markets || [])
+      .map((market) => (market.activity || {}).traders)
+      .filter((value) => typeof value === "number");
+    step(
+      "the published API counts no outside trader on any of our markets",
+      apiTraders.every((value) => value === 0),
+      `trader counts: ${apiTraders.join(", ") || "none published"}`,
+    );
 
     report.screenshots = [boardShot, marketShot, tapeShot, lpShot, simulatorShot, funnelShot, tractionShot, settledShot].filter(Boolean);
   } finally {
