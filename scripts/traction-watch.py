@@ -146,12 +146,14 @@ STATE.write_text(json.dumps({**current, "githubReplies": replies}, sort_keys=Tru
 if first_run:
     raise SystemExit(0)
 if traction_changed:
+    direction = "grew" if current["thirdPartySwapCount"] >= (previous or {}).get("thirdPartySwapCount", 0) else "was corrected down"
     print(
-        "Deadline traction changed on-chain: "
+        f"Deadline traction {direction} on-chain: "
         f"{current['uniqueThirdPartyWallets']} third-party wallet(s), "
         f"{current['thirdPartySwapCount']} third-party swap(s), "
         f"{current['thirdPartyVolumeUsdc']} mUSDC third-party pm-AMM volume. "
-        f"Project-wallet swaps excluded: {current['projectWalletSwapCount']}. "
+        f"Excluded as ours: {current['projectWalletSwapCount']} swap(s) from "
+        f"{len(current.get('excludedWallets', []))} wallet(s). "
         "External market: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821"
     )
 previous_adopted = set((previous or {}).get("adoptedMarkets", []))
