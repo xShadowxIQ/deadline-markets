@@ -46,6 +46,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | `upstream-count-audit` | `node scripts/upstream-count-audit.cjs` — checks the instruction and test counts we quote from PREDICT against the upstream source and README, so our README cannot drift out of sync with the program. |
 | `cold-load.json` | What a first visit actually costs: the traction panel shows a NUMBER **1.5 s** after load (the audited reading is fetched in parallel with the chain read), on 25 devnet RPC calls with 5 rate-limited — previously a blank panel for ~25 s on 60 calls with 63 rate-limited. |
 | [`outreach-link-check.json`](outreach-link-check.json) | Every link in the public outreach kit resolves — 17 links, 0 broken — because that copy is posted publicly and a dead link is a public error. |
+| [`wallet-change-check.json`](wallet-change-check.json) | A real browser on the deployed app with a fake injected wallet: the visitor connects, then switches account inside their wallet — trading is **blocked**, the burner is **not** substituted, and reconnect is offered. No page errors. |
 | [`rules-check.json`](rules-check.json) | The official rules re-read from the hackathon page, with each stated requirement and how our entry satisfies it (and the current counts: 289 submissions, 1,708 registered, closing Dec 8 4pm ET). |
 | [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 42 links, 0 broken. Explorer links that block scripts are verified on devnet instead. |
 | [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
@@ -73,6 +74,7 @@ node scripts/docs-number-audit.cjs       # -> checks every number in the docs ag
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
 node scripts/upstream-count-audit.cjs       # -> checks the instruction/test counts we quote from PREDICT
 node scripts/outreach-link-check.cjs          # -> artifacts/outreach-link-check.json (the public copy's links)
+node scripts/wallet-change-check.cjs           # -> artifacts/wallet-change-check.json (wallet switch blocks trading)
 node scripts/rules-check.cjs              # -> artifacts/rules-check.json (requirements vs. our entry)
 node scripts/publish-markets-api.cjs     # -> public/markets.json + artifacts/markets.json
 node scripts/judge-path-check.cjs        # -> artifacts/judge-path-report.json (+ screenshots)

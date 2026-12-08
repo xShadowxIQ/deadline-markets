@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-08T01:11:58.059Z",
+  "scenario": "The visitor connects a browser wallet, then switches account inside the wallet.",
+  "connected": {
+    "button": "Use burner wallet",
+    "pill": "6uBS…h8pf"
+  },
+  "changed": {
+    "button": "Connect wallet",
+    "banner": "Your wallet changed account. Connect again to trade — we will not switch you to a different wallet without asking.Trading is paused until you reconnect or switch back to ",
+    "tradeDisabled": true
+  },
+  "checks": {
+    "tradingIsBlocked": true,
+    "weDoNotSwitchToTheBurner": true,
+    "reconnectIsOffered": true
+  },
+  "pageErrors": []
+}
