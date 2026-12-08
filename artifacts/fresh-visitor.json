@@ -1,30 +1,28 @@
 {
-  "generatedAt": "2026-12-08T06:26:17.463Z",
+  "generatedAt": "2026-12-08T07:24:28.482Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "checks": {
-    "degradedPageKeepsTheEvidence": true,
-    "tractionShowsANumberQuickly": false,
-    "walletReady": false,
+    "tractionShowsANumberQuickly": true,
+    "walletReady": true,
     "funded": false,
     "quoteShown": true,
-    "unfundedNoteShown": false,
+    "unfundedNoteShown": true,
     "noPageErrors": true
   },
   "notes": [
-    "The wallet is created but not funded yet: funding happens on the first trade, so a cold visit shows 0 mUSDC by design.",
-    "The faucet refused this wallet, so the funding fallback banner is showing — this is the degraded path a judge may see."
+    "The wallet is created but not funded yet: funding happens on the first trade, so a cold visit shows 0 mUSDC by design."
   ],
-  "degradedToFallback": true,
-  "tractionValue": "",
-  "tractionValueAfterMs": null,
-  "walletPill": "Ffsg…bUEq",
+  "tractionPollSamples": [
+    "TRACTION · LAST AUDITED READING | THIRD-PARTY WALLETS | 0 | 0 swaps · 0.00 mUSDC volume | last audited reading 2026-12-0"
+  ],
+  "tractionValue": "0",
+  "tractionValueAfterMs": 718,
+  "degradedToFallback": false,
+  "walletPill": "HaE6…rZwx 0.0 mUSDC",
   "fundingModel": "The temporary wallet funds itself from the devnet faucet on the first trade, not on page load, so browsing never spends the shared faucet quota.",
-  "fundingBannerShown": true,
-  "fallbackCopy": "Devnet wallet needs test funds. Devnet RPC is busy. Wait a moment and retry. · If the PREDICT faucet is down or rate-limited, you can still browse. A trade needs a little devnet SOL for the network fee (about 0.002 SOL) as well as test mUSDC: copy the address, get SOL, then Retry. The PREDICT link opens its devnet app: connect a wallet and choose $FAUCET_mUSDC. · Copy wallet address · Get devnet S",
-  "quoteText": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.904 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.885 · Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation. · If YES wins · 1.904 mUSDC payout · Buy YES · What a trade costs you here · pool 48.0 mUSDC · m",
+  "fundingBannerShown": false,
+  "quoteText": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.904 YES · pm-AMM swap fee · 0.02 mUSDC · Minimum received · 1% slippage · 1.885 · Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation. · If YES wins · 1.904 mUSDC payout · Your temporary test wallet funds itself from the devnet fau",
   "screenshot": "artifacts/fresh-visitor.png",
   "pageErrors": [],
-  "consoleErrorCount": 23330,
-  "failed": true,
-  "failure": "page.waitForTimeout: Target page, context or browser has been closed"
+  "consoleErrorCount": 0
 }

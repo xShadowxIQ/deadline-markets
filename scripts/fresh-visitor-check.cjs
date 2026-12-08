@@ -25,6 +25,24 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
   const report = { generatedAt: new Date().toISOString(), target: APP, checks: {}, notes: [] };
   try {
     const coldStart = Date.now();
+    // The traction panel lives on the home page: measure it on the first
+    // screen a judge sees, then walk into the market.
+    await page.goto(APP, { waitUntil: "domcontentloaded" });
+    let tractionValue = "";
+    let tractionAt = null;
+    const pollSamples = [];
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const text = await page.locator(".traction-panel").innerText().catch((error) => `ERR ${String(error).slice(0, 60)}`);
+      const match = text.match(/Third-party wallets\s*\n?\s*(\d+)/i);
+      tractionValue = match ? match[1] : "";
+      if (pollSamples.length < 3) pollSamples.push(String(text).replace(/\n+/g, " | ").slice(0, 120));
+      if (tractionValue) { tractionAt = Date.now() - coldStart; break; }
+      await page.waitForTimeout(400);
+    }
+    report.tractionPollSamples = pollSamples;
+    report.tractionValue = tractionValue;
+    report.tractionValueAfterMs = tractionAt;
+    report.checks.tractionShowsANumberQuickly = Boolean(tractionAt) && tractionAt < 15_000;
     await page.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
     // Either the live trade panel (the RPC answered) or the degraded page
     // that still shows the issue, the rule and the trust boundary. Only a
@@ -39,21 +57,6 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
       if (!degraded) throw new Error("neither the trade panel nor the degraded market page appeared");
     }
     report.degradedToFallback = degraded;
-
-    // The traction panel must show a NUMBER quickly (the audited reading loads
-    // in parallel with the chain read) — a blank panel is a dead first screen.
-    let tractionValue = "";
-    let tractionAt = null;
-    for (let attempt = 0; attempt < 30; attempt += 1) {
-      const text = await page.locator(".traction-panel").innerText().catch(() => "");
-      const match = text.match(/Third-party wallets\s*\n?\s*(\d+)/i);
-      tractionValue = match ? match[1] : "";
-      if (tractionValue) { tractionAt = Date.now() - coldStart; break; }
-      await page.waitForTimeout(400);
-    }
-    report.tractionValue = tractionValue;
-    report.tractionValueAfterMs = tractionAt;
-    report.checks.tractionShowsANumberQuickly = Boolean(tractionAt) && tractionAt < 15_000;
 
     // The burner wallet is created in the browser and funded automatically.
     let wallet = "";
