@@ -77,6 +77,7 @@ change to the traction report, the market count or the test suite.
 node scripts/traction-report.cjs        # -> artifacts/traction.json
 node scripts/traction-panel-check.cjs    # -> artifacts/traction-panel-check.json (live panel vs published audit)
 node scripts/deployed-fix-verify.cjs      # -> artifacts/deployed-fix-verify.json (the QA-wave fixes, on the deployed build)
+node scripts/mobile-type-check.cjs        # -> artifacts/mobile-type-check.json (type sizes and tap targets at 390px)
 node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
 node scripts/upstream-count-audit.cjs       # -> checks the instruction/test counts we quote from PREDICT
