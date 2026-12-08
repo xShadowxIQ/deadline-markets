@@ -12,9 +12,11 @@ const vitest = execSync("npx vitest run --reporter=dot 2>&1 | tail -8", { cwd: r
 const testCount = Number(/Tests\s+(\d+) passed/.exec(vitest)?.[1] ?? -1);
 
 const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-demo-v3-qc.json"), "utf8"));
+const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-check.json"), "utf8"));
 
 const truth = {
   tests: testCount,
+  links: linkCheck.checked,
   videoSeconds: videoQc.durationSeconds,
   markets: markets.count,
   thirdPartyWallets: traction.uniqueThirdPartyWallets,
@@ -41,6 +43,7 @@ for (const doc of docs) {
       [/Video length[^|]*\|\s*[^|]*\|\s*\*\*(\d+) seconds\*\*/, "videoSeconds"],
       [/\*\*Published cut:\*\* (\d+) seconds/, "videoSeconds"],
       [/(\d+)s walkthrough/, "videoSeconds"],
+      [/checked: (\d+) links, 0 broken/, "links"],
     ];
     for (const [pattern, key] of patterns) {
       const match = pattern.exec(line);
