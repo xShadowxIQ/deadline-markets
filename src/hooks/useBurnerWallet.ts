@@ -244,6 +244,10 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   }, [connection, keypair]);
 
   return {
+    // True while the visitor's own wallet is in the changed state - even if a
+    // failed reconnect moved the status to "error". The banner must not blame
+    // the faucet for a rejected wallet prompt.
+    walletChanged: walletChangedRef.current || status === "wallet-changed",
     // While the visitor's own wallet is in the changed state we show no
     // wallet at all: falling back to the burner address would read as
     // "we switched you back" while trading is still blocked.

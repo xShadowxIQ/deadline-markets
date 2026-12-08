@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-08T16:45:38.665Z",
+  "checks": {
+    "tractionShowsAReadingTime": true,
+    "excludedBucketSaysSwaps": true,
+    "creatorFeesSaysThirdParty": true,
+    "feeSaysVolumeShown": true,
+    "apiHasNoOutsideTrader": true,
+    "impact_Buy_YES": true,
+    "impact_Buy_NO": true,
+    "impact_Sell_YES": false,
+    "impact_Sell_NO": false,
+    "phoneTypeAndTargets": true,
+    "walletChangeBlocksTrading": false,
+    "noBurnerAddressAfterChange": true,
+    "failedReconnectKeepsBlocking": false
+  },
+  "traction": "TRACTION · LAST AUDITED READING · THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-08 15:31 UTC · THIRD-PARTY SWAP FEES · 0.000 · mUSDC total (2% of the volume shown) · THIRD-PARTY CREATOR FEES · 0.000 · mUSDC to market creators · OUR SWAPS (EXCLUDED) · 8 · 12.89 mUSDC volume · 0.258 mUSDC fees · Only successful swap instructions from wallets that are neither the market creator nor",
+  "apiTraders": [
+    [
+      "233482415536131",
+      0
+    ],
+    [
+      "154135206939723",
+      0
+    ],
+    [
+      "160259475347661",
+      0
+    ],
+    [
+      "161751696497201",
+      0
+    ],
+    [
+      "202847948557821",
+      0
+    ],
+    [
+      "66488752408300",
+      0
+    ]
+  ],
+  "impactRows": {
+    "Buy YES": [
+      "1 mUSDC1.90 YES52.55% YES51.83%0.02",
+      "5 mUSDC9.28 YES53.86% YES54.40%0.10"
+    ],
+    "Buy NO": [
+      "1 mUSDC1.99 NO50.19% NO50.47%0.02",
+      "5 mUSDC9.70 NO51.57% NO47.77%0.10"
+    ],
+    "Sell YES": [
+      "1 YES0.50 mUSDC49.97% YES50.81%0.01",
+      "5 YES2.46 mUSDC49.28% YES49.41%0.05"
+    ],
+    "Sell NO": [
+      "1 NO0.48 mUSDC47.69% NO51.51%0.01",
+      "5 NO2.35 mUSDC47.00% NO52.91%0.05"
+    ]
+  },
+  "phone": {
+    "tiny": [],
+    "tabs": [
+      25,
+      25
+    ],
+    "presets": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "overflow": 0
+  },
+  "wallet": {
+    "connected": {
+      "button": "Use burner wallet",
+      "pill": "6uBS…h8pf"
+    },
+    "changed": {
+      "button": "Connect wallet",
+      "pill": "Preparing wallet",
+      "tradeDisabled": null,
+      "banner": "Your wallet changed account. Connect again to trade — we will not switch you to a different wallet without asking.Tradin"
+    },
+    "failedReconnect": {
+      "button": "Connect wallet",
+      "pill": "Preparing wallet",
+      "tradeDisabled": null
+    }
+  },
+  "pageErrors": []
+}

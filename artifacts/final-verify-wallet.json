@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-08T16:52:03.478Z",
+  "checks": {
+    "walletChangeBlocksTrading": true,
+    "failedReconnectKeepsBlocking": true,
+    "noBurnerShownAfterChange": true,
+    "noBurnerShownAfterFailedReconnect": true,
+    "impact_Sell_YES": true,
+    "impact_Sell_NO": true
+  },
+  "beforeConnect": {
+    "tradeText": "Buy YES",
+    "tradeDisabled": false,
+    "pill": "5LfB…mvY90.0 mUSDC",
+    "banner": null
+  },
+  "connected": {
+    "tradeText": "Buy YES",
+    "tradeDisabled": false,
+    "pill": "6uBS…h8pf",
+    "banner": null
+  },
+  "afterChange": {
+    "tradeText": "Buy YES",
+    "tradeDisabled": true,
+    "pill": "Preparing wallet",
+    "banner": "Your wallet changed account. Connect again to trade — we will not switch you to a different wallet w"
+  },
+  "afterFailedReconnect": {
+    "tradeText": "Buy YES",
+    "tradeDisabled": true,
+    "pill": "Preparing wallet",
+    "banner": "Devnet wallet needs test funds. The request was rejected in your wallet.If the PREDICT faucet is dow"
+  },
+  "impactRows": {
+    "Sell YES": [
+      "1 YES0.50 mUSDC49.97% YES50.81%0.01",
+      "5 YES2.46 mUSDC49.28% YES49.41%0.05"
+    ],
+    "Sell NO": [
+      "1 NO0.48 mUSDC47.69% NO51.51%0.01",
+      "5 NO2.35 mUSDC47.00% NO52.91%0.05"
+    ]
+  },
+  "pageErrors": []
+}
