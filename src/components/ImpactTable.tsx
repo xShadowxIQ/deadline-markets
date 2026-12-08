@@ -48,7 +48,7 @@ export function ImpactTable({ market, direction = "usdcToYes" }: { market: Deadl
             <tr key={row.sizeUsdc}>
               <td>{row.sizeUsdc} {row.sizeUnit}</td>
               <td>{(row.outRaw / 1e6).toFixed(2)} {row.unit}</td>
-              <td>{(row.avgPrice * 100).toFixed(2)}% {row.unit === "mUSDC" ? "YES" : row.unit}</td>
+              <td>{(row.avgPrice * 100).toFixed(2)}% {row.avgSide}</td>
               <td>{(row.priceAfter * 100).toFixed(2)}%</td>
               <td>{row.feeUsdc.toFixed(2)}</td>
             </tr>

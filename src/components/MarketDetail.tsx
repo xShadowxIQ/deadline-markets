@@ -111,7 +111,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
         <section className="activity-strip">
           <div className="section-label"><Radio size={15} /> PM-AMM ACTIVITY · {activityStalled ? "LAST READ, NOT LIVE" : "READ FROM CHAIN"}</div>
           {activity ? <div className="activity-grid">
-            <div><span>Traders</span><strong>{activity.traders}</strong><small>creator excluded</small></div>
+            <div><span>Traders</span><strong>{activity.traders}</strong><small>our wallets excluded</small></div>
             <div><span>Swaps</span><strong>{activity.swaps}</strong><small>successful</small></div>
             <div><span>Volume</span><strong>{activity.volumeUsdc.toFixed(2)}</strong><small>mUSDC traded</small></div>
             <div><span>Swap fees</span><strong>{activity.swapFeesUsdc.toFixed(3)}</strong><small>2% mUSDC leg</small></div>
@@ -128,7 +128,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
               {trades.slice(0, 6).map((trade, index) => <li key={`${trade.at}-${index}`}>
                 <span className={`trade-side ${trade.label.startsWith("mUSDC") ? "is-buy" : "is-sell"}`}>{trade.label}</span>
                 <span className="trade-size">{trade.size.toFixed(2)}</span>
-                <span className="trade-wallet">{shortKey(trade.wallet)}</span>
+                <span className="trade-wallet">{shortKey(trade.wallet)}{trade.ours ? " (ours)" : ""}</span>
                 <span className="trade-time">{formatDate(Math.floor(new Date(trade.at).getTime() / 1000))}</span>
               </li>)}
             </ul>

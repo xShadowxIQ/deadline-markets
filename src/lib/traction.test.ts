@@ -94,6 +94,8 @@ describe("traction summary", () => {
         transactions: [
           tx({ feePayer: "TraderA", failed: true, usdcDeltaRaw: 9_000_000 }),
           tx({ feePayer: "TraderB", swaps: 0, usdcDeltaRaw: 4_000_000 }),
+          // A decoded swap that moved no USDC (YES<->NO) is not traction.
+          tx({ feePayer: "TraderC", swaps: 1, usdcDeltaRaw: 0 }),
         ],
       },
     ]);

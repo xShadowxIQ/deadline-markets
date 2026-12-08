@@ -208,7 +208,7 @@ export default function App() {
             ? "We could not read this market from Solana just now. The market itself is untouched — retry in a moment."
             : "It may use another application's rule format, or the link is incorrect."}</p>
         {loadError
-          ? <button className="button button-primary" onClick={() => { setLoading(true); void refreshMarkets({ cacheResult: true }); }}>Retry reading from Solana</button>
+          ? <button className="button button-primary" onClick={() => { setLoading(true); void refreshMarkets({ knownPdas: readCachedMarketPdas() ?? undefined, cacheResult: true, fast: true, allowScan: false }); }}>Retry reading from Solana</button>
           : <a className="button button-primary" href="#/">Back to markets</a>}
       </main>}
     <Footer />

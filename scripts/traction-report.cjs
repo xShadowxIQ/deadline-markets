@@ -148,12 +148,13 @@ async function main() {
     }
   }
 
-  const thirdParty = swaps.filter((swap) => !swap.projectWallet);
-  const project = swaps.filter((swap) => swap.projectWallet);
+  // A swap that moved no USDC (a YES<->NO conversion) is not traction.
+  const thirdParty = swaps.filter((swap) => !swap.projectWallet && swap.usdcLegAmount > 0);
+  const project = swaps.filter((swap) => swap.projectWallet && swap.usdcLegAmount > 0);
   const sum = (rows, key) => Number(rows.reduce((total, row) => total + (row[key] || 0), 0).toFixed(6));
   const report = {
     generatedAt: new Date().toISOString(), network: "devnet",
-    methodology: "Successful PREDICT swap instructions by fee-paying wallet; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
+    methodology: "Successful PREDICT swap instructions by fee-paying wallet with a non-zero USDC leg; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta, so a market creator's own fee rebate makes the figure a conservative lower bound; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
     excludedWallets: [...excluded],
     thirdPartySwapCount: thirdParty.length,
     uniqueThirdPartyWallets: new Set(thirdParty.map((swap) => swap.wallet)).size,

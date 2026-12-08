@@ -126,7 +126,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
       <div className="pmamm-grid">
         <div><strong>vs. order books</strong><p>Each market is one GitHub issue. An order book needs someone to quote the other side; the pm-AMM fills both sides instantly from pooled liquidity, so niche markets are tradable on day one.</p></div>
         <div><strong>vs. constant-product AMMs</strong><p>Uniswap-style curves are a poor fit for tokens that pay $1 or $0: LPs bleed value unevenly and are nearly guaranteed to lose everything at expiry.</p></div>
-        <div><strong>vs. LMSR</strong><p>Hanson-style scoring rules price a state from a scalar pool; they don’t give binary outcome tokens continuous two-sided LP liquidity that earns a fee while the market runs.</p></div>
+        <div><strong>vs. LMSR</strong><p>Hanson-style scoring rules price a state from a scalar pool; they don’t give binary outcome tokens continuous two-sided LP liquidity that returns withdrawn liquidity to LPs while the market runs.</p></div>
         <div><strong>vs. parimutuel</strong><p>Parimutuel needs stakes pooled and odds equalized at settlement; pm-AMM markets trade continuously, settle 1 winning token = 1 USDC, and check vault solvency on every swap.</p></div>
       </div>
       <p className="pmamm-foot">What we use from PREDICT: <code>createMarket</code> · exact time-aware quote · swap with a 1% slippage bound · <code>resolve</code> · <code>claim</code> — 34 instructions, 266 tests, same program ID on devnet and mainnet. <a href="https://predict-pm-amm.dev/" target="_blank" rel="noreferrer">Read the pm-AMM docs</a>.</p>

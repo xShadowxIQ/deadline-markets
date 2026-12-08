@@ -98,7 +98,7 @@ export function LpPanel({ market, wallet, onChanged, notify }: {
     </div>
 
     <div className="lp-economics">
-      <p><strong>Where LP yield comes from:</strong> the 2% swap fee on the mUSDC leg (half protocol, half market creator) and the <code>dC_t</code> mechanism—as <code>L_eff</code> decays with <code>√(T−t)</code>, withdrawn liquidity is released to LPs continuously.</p>
+      <p><strong>Where LP return comes from:</strong> the <code>dC_t</code> mechanism—as <code>L_eff</code> decays with <code>√(T−t)</code>, liquidity that traders withdraw is released continuously to the LPs still in the pool. The 2% swap fee on the mUSDC leg is a separate flow: half to the protocol, half to the market creator.</p>
       <p><strong>Why the pm-AMM:</strong> arbitrage loss (LVR) is uniform across price and time, so LP loss is not concentrated at the tails. Under the paper’s random-walk assumption expected terminal wealth is about half the deposit; a single market can do better or worse.</p>
       <p><Info size={13} /> Accrual is permissionless: anyone can trigger the release of withdrawn liquidity as the pool decays.</p>
     </div>

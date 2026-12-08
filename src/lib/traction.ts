@@ -92,7 +92,8 @@ export function summarizeTraction(markets: MarketTractionInput[]): TractionSumma
 
   for (const market of markets) {
     for (const transaction of market.transactions) {
-      if (transaction.failed || transaction.swaps <= 0) continue;
+      // A swap with no USDC leg moved no money: it is not traction.
+      if (transaction.failed || transaction.swaps <= 0 || transaction.usdcDeltaRaw === 0) continue;
       // Ours means the market creator OR a wallet we caused to exist.
       const isProject = transaction.feePayer === market.creatorWallet
         || OUR_WALLETS.has(transaction.feePayer);

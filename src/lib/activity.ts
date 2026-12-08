@@ -21,6 +21,8 @@ export interface SwapLeg {
 }
 
 export interface Trade {
+  /** True when the wallet is ours (the creator or a wallet we caused to exist). */
+  ours?: boolean;
   at: string;
   label: string;
   size: number;
@@ -57,6 +59,8 @@ export function directionLabel(direction: string): string {
   return DIRECTION_LABELS[direction] ?? direction;
 }
 
+import { OUR_WALLETS } from "./traction";
+
 export function summarizeActivity(
   transactions: ActivityTransaction[],
   options: { creatorWallet?: string } = {},
@@ -67,10 +71,15 @@ export function summarizeActivity(
   let lastBlockTime: number | null = null;
 
   for (const transaction of transactions) {
-    if (transaction.failed || transaction.swaps <= 0) continue;
+    // A swap with no USDC leg moved no money: it is not activity.
+    if (transaction.failed || transaction.swaps <= 0 || transaction.usdcDeltaRaw === 0) continue;
     swaps += transaction.swaps;
     volumeRaw += transaction.usdcDeltaRaw / transaction.swaps * transaction.swaps;
-    if (transaction.feePayer !== options.creatorWallet) traders.add(transaction.feePayer);
+    // Ours means the market creator OR a wallet we caused to exist: a burner
+    // we created is not an outside trader.
+    if (transaction.feePayer !== options.creatorWallet && !OUR_WALLETS.has(transaction.feePayer)) {
+      traders.add(transaction.feePayer);
+    }
     if (transaction.blockTime !== null && (lastBlockTime === null || transaction.blockTime > lastBlockTime)) {
       lastBlockTime = transaction.blockTime;
     }
@@ -100,6 +109,7 @@ export function summarizeTrades(transactions: ActivityTransaction[]): Trade[] {
         label: directionLabel(leg.direction),
         size: Number((leg.amountInRaw / 10 ** USDC_DECIMALS).toFixed(6)),
         wallet: transaction.feePayer,
+        ours: OUR_WALLETS.has(transaction.feePayer),
       });
     }
   }

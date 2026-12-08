@@ -34,6 +34,8 @@ export interface ImpactRow {
   feeUsdc: number;
   /** What the visitor receives. */
   unit: "YES" | "NO" | "mUSDC";
+  /** Which side the average price is about: YES or NO. */
+  avgSide: "YES" | "NO";
 }
 
 const Z_CLAMP = 5.9; // the program's clamp (pm_math.rs)
@@ -66,6 +68,9 @@ export function priceImpactTable(
   const rows: ImpactRow[] = [];
   const isBuy = direction === "usdcToYes" || direction === "usdcToNo";
   const unit = direction === "usdcToYes" ? "YES" : direction === "usdcToNo" ? "NO" : "mUSDC";
+  // The realised price is the price of the outcome token being traded: a YES
+  // price for usdcToYes / yesToUsdc, a NO price for the NO side.
+  const avgSide = direction === "usdcToYes" || direction === "yesToUsdc" ? "YES" : "NO";
   for (const size of sizes) {
     const amountIn = size * 1e6;
     let quote;
@@ -88,6 +93,7 @@ export function priceImpactTable(
       priceAfter,
       feeUsdc: quote.fee / 1e6,
       unit,
+      avgSide,
     });
   }
   return {

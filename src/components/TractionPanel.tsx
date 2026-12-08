@@ -26,20 +26,25 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
   // itself: the chain read must not repeat every 20 seconds.
   const marketKey = markets.map((market) => market.pda).join(",");
 
+  // The audited reading does NOT depend on the chain: load it on its own so
+  // a busy RPC still leaves the panel with a number (and a timestamp).
+  useEffect(() => {
+    let active = true;
+    void fetchPublishedTraction().then((audit) => {
+      if (active && audit) setPublished({ summary: publishedTractionToSummary(audit), generatedAt: audit.generatedAt });
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
   useEffect(() => {
     if (!client || !marketKey) return;
     let active = true;
     setReading(true);
     const run = async () => {
-      // Load the audited reading in parallel with the chain read: a judge
-      // should see a number immediately, not an empty panel for 25 seconds.
-      void fetchPublishedTraction().then((audit) => {
-        if (active && audit) setPublished({ summary: publishedTractionToSummary(audit), generatedAt: audit.generatedAt });
-      }).catch(() => undefined);
       try {
         const perMarket = await withRetries(() => withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
-          transactions: await fetchMarketTransactions(client, market.pda, 4),
+          transactions: await fetchMarketTransactions(client, market.pda, 12),
         }))), 18_000, "traction read"), 2, 8_000);
         if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
       } catch {
@@ -54,12 +59,11 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
     return () => { active = false; };
   }, [client, marketKey, attempt]);
 
-  if (!client) return null;
   const shown = summary ?? published?.summary ?? null;
   const shownAt = published && !summary ? `last audited reading ${new Date(published.generatedAt).toISOString().slice(0, 16).replace("T", " ")} UTC` : null;
 
   return <section className="traction-panel">
-    <div className="section-label"><Activity size={15} /> {summary ? "LIVE TRACTION · DECODED FROM CHAIN" : published ? "TRACTION · LAST AUDITED READING" : "LIVE TRACTION · DECODED FROM CHAIN"}</div>
+    <div className="section-label"><Activity size={15} /> {summary ? "LIVE TRACTION · DECODED FROM CHAIN" : published ? "TRACTION · LAST AUDITED READING" : reading ? "TRACTION · READING THE CHAIN" : "LIVE TRACTION · DECODED FROM CHAIN"}</div>
     <div className="traction-grid">
       <div className="traction-primary">
         <span>Third-party wallets</span>
@@ -75,7 +79,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       <div>
         <span>Third-party swap fees</span>
         <strong>{shown ? shown.thirdPartySwapFeesUsdc.toFixed(3) : "—"}</strong>
-        <small>mUSDC to the protocol</small>
+        <small>mUSDC total (2% of the mUSDC leg)</small>
       </div>
       <div>
         <span>Creator fees</span>
@@ -83,7 +87,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
         <small>mUSDC to market creators</small>
       </div>
       <div className="traction-excluded">
-        <span>Our wallets (excluded)</span>
+        <span>Our swaps (excluded)</span>
         <strong>{shown ? shown.projectSwaps : "—"}</strong>
         <small>{shown ? `${shown.projectVolumeUsdc.toFixed(2)} mUSDC volume · ${shown.projectSwapFeesUsdc.toFixed(3)} mUSDC fees` : "our own trades"}</small>
       </div>
