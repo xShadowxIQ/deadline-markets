@@ -28,7 +28,7 @@ export function MarketFallback({ summary, marketId }: { summary: MarketSummary; 
     return () => { active = false; };
   }, [summary.issue.owner, summary.issue.repo, summary.issue.number]);
 
-  return <main className="not-found">
+  return <main className="not-found market-fallback">
     <span className="eyebrow">MARKET #{marketId}</span>
     <h1>{issue?.title ?? "The devnet RPC is busy."}</h1>
     <div className="not-found-summary">

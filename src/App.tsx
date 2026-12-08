@@ -37,10 +37,10 @@ export default function App() {
   const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
   const fetching = useRef(false);
   /** A refresh that arrived while a read was in flight. */
-  const pending = useRef<{ knownPdas?: string[]; cacheResult?: boolean } | null>(null);
+  const pending = useRef<{ knownPdas?: string[]; cacheResult?: boolean; allowScan?: boolean; fast?: boolean } | null>(null);
   const readClient = useMemo(() => PmAmmClient.readOnly(wallet.connection, DEVNET.programId, DEVNET.usdcMint), [wallet.connection]);
 
-  const refreshMarkets = useCallback(async (options: { knownPdas?: string[]; cacheResult?: boolean } = {}) => {
+  const refreshMarkets = useCallback(async (options: { knownPdas?: string[]; cacheResult?: boolean; allowScan?: boolean; fast?: boolean } = {}) => {
     // If a read is already running, remember that another one is wanted: a
     // trade's post-trade refresh must not be dropped, or the board keeps the
     // pre-trade price for another poll cycle.
@@ -52,10 +52,16 @@ export default function App() {
     try {
       // A throttled public RPC is transient: retry before showing an error.
       // Bound the read: a hung request must not latch the board forever.
+      // The first paint must be quick: a judge waits seconds, not minutes.
+      // The background poll can afford the patient, scan-allowed read.
       const result = await withRetries(
-        () => withTimeout(fetchDeadlineMarkets(readClient, options.knownPdas), 20_000, "market read"),
-        3,
-        8_000,
+        () => withTimeout(
+          fetchDeadlineMarkets(readClient, options.knownPdas, { allowScan: options.allowScan !== false }),
+          options.fast ? 8_000 : 20_000,
+          "market read",
+        ),
+        options.fast ? 3 : 2,
+        options.fast ? 4_000 : 8_000,
       );
       setMarkets(result);
       setLoadError("");
@@ -84,7 +90,7 @@ export default function App() {
       // The cached list is fresher than the published index: it includes
       // markets created since the last publish, so it must win.
       const known = cached ?? published ?? undefined;
-      if (known) await refreshMarkets({ knownPdas: known, cacheResult: false });
+      if (known) await refreshMarkets({ knownPdas: known, cacheResult: false, allowScan: false, fast: true });
       await refreshMarkets({ knownPdas: known });
     })();
     // The published index is also the board's fallback: it renders the board

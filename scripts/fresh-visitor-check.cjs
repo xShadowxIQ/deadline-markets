@@ -26,7 +26,19 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
   try {
     const coldStart = Date.now();
     await page.goto(`${APP}#/market/${EXTERNAL_MARKET}`, { waitUntil: "domcontentloaded" });
-    await page.locator(".trade-panel").waitFor({ timeout: 60_000 });
+    // Either the live trade panel (the RPC answered) or the degraded page
+    // that still shows the issue, the rule and the trust boundary. Only a
+    // page that shows neither is broken.
+    let degraded = false;
+    try {
+      await page.locator(".trade-panel").waitFor({ timeout: 45_000 });
+    } catch {
+      await page.locator(".market-fallback, .not-found").first().waitFor({ timeout: 25_000 }).catch(() => undefined);
+      degraded = await page.locator(".market-fallback").count() > 0;
+      report.checks.degradedPageKeepsTheEvidence = !degraded || await page.locator(".market-fallback .fallback-facts").count() > 0;
+      if (!degraded) throw new Error("neither the trade panel nor the degraded market page appeared");
+    }
+    report.degradedToFallback = degraded;
 
     // The traction panel must show a NUMBER quickly (the audited reading loads
     // in parallel with the chain read) — a blank panel is a dead first screen.

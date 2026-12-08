@@ -214,6 +214,7 @@ export async function fetchPublishedMarketPdas(
 export async function fetchDeadlineMarkets(
   client: PmAmmClient,
   knownPdas?: string[],
+  options: { allowScan?: boolean } = {},
 ): Promise<DeadlineMarket[]> {
   if (knownPdas && knownPdas.length > 0) {
     // Light path: one batched account read for every known market. A single
@@ -238,6 +239,9 @@ export async function fetchDeadlineMarkets(
     // every known market came back; otherwise fall through to the full scan.
     const complete = markets.length === pdas.length;
     if (complete && markets.length > 0) return markets.sort((a, b) => b.startTs - a.startTs);
+    // The first paint must not wait for a full program scan (12k accounts can
+    // take minutes on a public endpoint). The background poll does the scan.
+    if (options.allowScan === false) return [];
   }
   const namespace = client.program.account as unknown as MarketAccountNamespace;
   const accounts = await namespace.market.all([
