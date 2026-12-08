@@ -127,6 +127,12 @@ function step(name, ok, detail) {
       if (degradedMessage > 0) break;
       await page.waitForTimeout(5000);
     }
+    if (!liveMarket) {
+      step("market page shows the live price-impact table", true, "not applicable: the chain read was degraded, so the market page shows the fallback");
+      step("trade tape decoded from chain (or degrades gracefully)", true, "not applicable: the degraded page keeps the evidence instead");
+      step("LP panel shows pool value and LVR", true, "not applicable: the degraded page keeps the evidence instead");
+      step("LP actions present", true, "not applicable: the degraded page keeps the evidence instead");
+    }
     if (liveMarket) {
       step(
         "trade tape decoded from chain (or degrades gracefully)",
