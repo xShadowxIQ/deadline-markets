@@ -40,7 +40,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 - After expiry, replay every `closed` / `reopened` transition through the exact on-chain deadline.
 - Let the market creator sign the computed outcome, then claim winning tokens for 1 mUSDC each.
 - Verify every market and transaction through Solscan links.
-- See live traction in the product: the home page decodes every market's swaps from chain and shows **third-party wallets, swaps, volume and fees** — with our own wallet's trades listed separately as excluded, never merged into the headline number. It is the same rule and the same numbers as `artifacts/traction.json`.
+- See live traction in the product: the home page decodes every market's swaps from chain and shows **third-party wallets, swaps, volume and fees** — with every wallet we caused to exist (the project wallet and our own burner wallets, listed in [`artifacts/our-wallets.json`](artifacts/our-wallets.json)) excluded and shown separately, never merged into the headline number. It is the same rule and the same numbers as `artifacts/traction.json`.
 - Read live pm-AMM activity per market—traders, swaps, USDC volume and swap fees—straight from on-chain swap instructions, plus a **recent-trades tape** that decodes each successful swap's direction and size (e.g. `USDC → NO 1.00`) from the instruction itself.
 - Share any market in one click to X or Telegram, or copy its link—built so visitors can pull other traders in.
 - Provide pm-AMM liquidity: deposit, watch L_eff decay, trigger the permissionless dC_t accrual, claim residuals, withdraw. A live 10 mUSDC deposit credited **+10.197 LP shares** with a read-back proof in `artifacts/lp-proof.json`.
