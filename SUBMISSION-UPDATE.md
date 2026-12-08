@@ -19,16 +19,16 @@ only fields that need replacing if you want the entry to match the current build
 
 ## 2b. If you want to replace the short description
 
-The description below folds in the strongest facts proven since you submitted. It is 610 characters,
+The description below folds in the strongest facts proven since you submitted. It is 678 characters,
 which fits the field the current copy uses (896) — and leaves room if the form counts differently.
 
 ```
-Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market on PREDICT's pm-AMM. The rule lives on-chain as deadline:owner/repo#issue; GitHub's close/reopen history proposes the outcome at expiry. A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds. Two of six live markets are external (a PREDICT issue, a Solana SIMD). Our quotes are pinned to the program's source, and market creation, trading and settlement are proven on devnet. Devnet only; test funds have no value.
+Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market on PREDICT's pm-AMM. The rule lives on-chain as deadline:owner/repo#issue; GitHub's close/reopen history proposes the outcome at expiry. A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds. Two of six live markets are external (a PREDICT issue, a Solana SIMD). Our quotes are pinned to the program's source, and market creation, trading and settlement are proven on devnet. Traction counts exclude every wallet we created, listed with reasons. Devnet only; test funds have no value.
 
 Live: https://xshadowxiq.github.io/deadline-markets/
 ```
 
-**Tighter (463 characters), if the field is stricter still:**
+**Tighter (461 characters), if the field is stricter still:**
 
 ```
 Deadline turns a public GitHub issue into a YES/NO "will it close by the deadline?" market on PREDICT's pm-AMM. The rule lives on-chain as deadline:owner/repo#issue; GitHub's close/reopen history proposes the outcome at expiry. A rule simulator replays any issue's history against a date so a judge can check the rule in 15 seconds. Two of six live markets are external. Devnet only; test funds have no value.
