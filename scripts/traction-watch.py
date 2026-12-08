@@ -112,6 +112,8 @@ try:
         current.update(fetch_repo_stats())
     except Exception:
         pass
+    if not report.get("excludedWallets"):
+        print("WARNING: no wallets are excluded from the traction count - our own trades would be counted as traction.")
     current["excludedWallets"] = sorted(report.get("excludedWallets", []))
 except Exception as error:  # noqa: BLE001
     # A busy public RPC must not break the monitor: keep the last known report,
