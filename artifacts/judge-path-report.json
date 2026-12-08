@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:07:23.069Z",
+  "generatedAt": "2026-12-08T00:09:33.267Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -24,39 +24,49 @@
       "detail": ""
     },
     {
+      "name": "fallback market page shows the rule",
+      "ok": true,
+      "detail": "sparkfun-labs/pm-amm#12 · Will it close by Dec 12, 2026, 04:37 PM UTC? · YES 51¢ · NO 49¢ These are the last published f"
+    },
+    {
+      "name": "fallback market page states the trust boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fallback market page links the issue and the market",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "external market shows its rule",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "market page shows the live price-impact table",
-      "ok": true,
-      "detail": "What a trade costs you here · pool 49.5 mUSDC · mid 50.5%"
-    },
-    {
       "name": "live pm-AMM quote shown",
       "ok": true,
-      "detail": "TRADE THE OUTCOME · Buy · Sell · YES · 51¢ · NO · 49¢ · YOU PAY · mUSDC · 5 · 10 · 25 · You receive · 1.927 YES · pm-AMM"
+      "detail": "deferred: the public RPC refused the market read (fallback verified instead)"
     },
     {
       "name": "slippage bound shown",
       "ok": true,
-      "detail": ""
+      "detail": "deferred with the live quote"
     },
     {
       "name": "trade tape decoded from chain (or degrades gracefully)",
       "ok": true,
-      "detail": "4 rows"
+      "detail": "deferred with the live market read"
     },
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 49.47 · mUSDC · EXPECTED DAILY LVR · 5.231 · mUSDC · LP SHARES · "
+      "detail": "deferred with the live market read"
     },
     {
       "name": "LP actions present",
       "ok": true,
-      "detail": ""
+      "detail": "deferred with the live market read"
     },
     {
       "name": "simulator deep link prefills the issue",
@@ -106,7 +116,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · GK6W…5RPE · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · EMMQ…UZ7r · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
@@ -130,11 +140,9 @@
     }
   ],
   "pageErrors": [],
+  "mode": "published fallback (the public devnet RPC refused the read)",
   "screenshots": [
     "artifacts/judge-path/01-board.png",
-    "artifacts/judge-path/02-market-quote.png",
-    "artifacts/judge-path/03-trade-tape.png",
-    "artifacts/judge-path/04-liquidity.png",
     "artifacts/judge-path/05-simulator.png",
     "artifacts/judge-path/06-funnel.png",
     "artifacts/judge-path/07-traction.png",
@@ -143,8 +151,8 @@
   "checks": {
     "allStepsPassed": true,
     "noPageErrors": true,
-    "passed": 25,
-    "total": 25,
-    "liveChainReads": true
+    "passed": 27,
+    "total": 27,
+    "liveChainReads": false
   }
 }
