@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:52:03.478Z",
+  "generatedAt": "2026-12-08T17:05:58.252Z",
   "checks": {
     "walletChangeBlocksTrading": true,
     "failedReconnectKeepsBlocking": true,
@@ -11,7 +11,7 @@
   "beforeConnect": {
     "tradeText": "Buy YES",
     "tradeDisabled": false,
-    "pill": "5LfB…mvY90.0 mUSDC",
+    "pill": "28wV…Y14u0.0 mUSDC",
     "banner": null
   },
   "connected": {
@@ -30,7 +30,7 @@
     "tradeText": "Buy YES",
     "tradeDisabled": true,
     "pill": "Preparing wallet",
-    "banner": "Devnet wallet needs test funds. The request was rejected in your wallet.If the PREDICT faucet is dow"
+    "banner": "Your wallet changed account. The request was rejected in your wallet.Trading is paused until you rec"
   },
   "impactRows": {
     "Sell YES": [
