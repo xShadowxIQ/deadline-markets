@@ -668,3 +668,31 @@ current output certifies the current output.
 
 WORKAROUND When a test is added for a bug, write the assertion from the SPEC ("a sell trades outcome
 tokens"), not from what the code currently prints.
+
+---
+
+## Entry 22 — The walkthrough had to agree with the app
+
+FINDING   After the QA wave the live app said "OUR SWAPS (EXCLUDED) 8 / 12.89 mUSDC" while the published
+walkthrough still showed "PROJECT WALLET (EXCLUDED) 6 / 10.89" - a judge who watched the video and then opened
+the site would see two different numbers from the same chain. Small drift, exactly the kind that reads as
+carelessness when the whole entry is about measurement honesty.
+
+PATH     Re-recorded all twelve frames against the deployed build (the recorder injects the project wallet, so
+no trade is signed), recomposed, and re-ran the per-second QC: 99 seconds, zero blank seconds, minimum pixel
+variation 20.7. Read the traction frame with vision to confirm it says what the app says. Published as
+release v2.3.0 and repointed every release URL in the repo.
+
+RULED OUT A shorter re-cut. The first eight seconds of the video are the problem and the product; the drift
+was in the live-app shots, so only those frames needed re-recording - but a partial re-record would have mixed
+two captures of the same build, which is worse.
+
+SPAWNED   `artifacts/video-v3-frames.json` now lists twelve fresh frames with eleven automated checks green
+and no page errors; the QC artifact carries the new samples.
+
+SURPRISE  The traction panel's number is now embedded in the build (the audited artifact is imported at build
+time), so it shows a number at 742 ms with no network at all. Before that, under a throttled RPC the panel's
+static fetch competed with the browser's chain calls and could lose - the canary caught it.
+
+WORKAROUND For a number a judge will see, embed it in the artifact you publish and let the live read upgrade
+it. Do not make a static file compete with the network for a request slot.
