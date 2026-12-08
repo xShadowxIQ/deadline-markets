@@ -59,7 +59,7 @@ describe("connecting a wallet the visitor already has", () => {
     // No client at all: nothing can be signed, and the burner is NOT used.
     expect(result.current.client).toBeNull();
     expect(result.current.externalAddress).toBeNull();
-    expect(result.current.error).toMatch(/changed account/i);
+    expect(result.current.error).toMatch(/we will not switch you to a different wallet/i);
   });
 
   it("switches to the connected wallet and can switch back", async () => {
