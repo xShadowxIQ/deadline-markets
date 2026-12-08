@@ -72,9 +72,19 @@ describe("price impact table", () => {
 
   it("labels the traded size in the right unit", () => {
     const market = syntheticMarket(NOW);
-    // A buy trades mUSDC; a sell trades outcome TOKENS.
+    // A buy trades mUSDC; a sell trades outcome TOKENS (and receives mUSDC).
     expect(priceImpactTable(market, "usdcToYes", [1], NOW).rows[0].sizeUnit).toBe("mUSDC");
-    expect(priceImpactTable(market, "yesToUsdc", [1], NOW).rows[0].sizeUnit).toBe("mUSDC");
+    expect(priceImpactTable(market, "yesToUsdc", [1], NOW).rows[0].sizeUnit).toBe("YES");
+    expect(priceImpactTable(market, "noToUsdc", [1], NOW).rows[0].sizeUnit).toBe("NO");
+    expect(priceImpactTable(market, "noToUsdc", [1], NOW).rows[0].unit).toBe("mUSDC");
+  });
+
+  it("labels the average price with the side it is about", () => {
+    const market = syntheticMarket(NOW);
+    expect(priceImpactTable(market, "usdcToYes", [1], NOW).rows[0].avgSide).toBe("YES");
+    expect(priceImpactTable(market, "yesToUsdc", [1], NOW).rows[0].avgSide).toBe("YES");
+    expect(priceImpactTable(market, "usdcToNo", [1], NOW).rows[0].avgSide).toBe("NO");
+    expect(priceImpactTable(market, "noToUsdc", [1], NOW).rows[0].avgSide).toBe("NO");
   });
 
   it("labels the unit for each direction", () => {

@@ -86,7 +86,8 @@ export function priceImpactTable(
     rows.push({
       sizeUsdc: size,
       // A sell sells OUTCOME TOKENS; the size is in tokens, not mUSDC.
-      sizeUnit: isBuy ? "mUSDC" : unit === "mUSDC" ? "mUSDC" : unit,
+      // A sell sells OUTCOME TOKENS: the size is in YES/NO, not mUSDC.
+      sizeUnit: isBuy ? "mUSDC" : avgSide,
       outRaw: quote.out,
       // A buy pays mUSDC per token; a sell receives mUSDC per token sold.
       avgPrice: isBuy ? amountIn / quote.out : quote.out / amountIn,

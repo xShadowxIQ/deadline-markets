@@ -66,7 +66,7 @@ Why the pm-AMM, and not something else: outcome tokens pay $1 or $0, and a Unisw
 
 Why Solana: market state, liquidity, settlement and the resolution rule are public on-chain, there is no private market registry, small markets stay cheap, and anyone can discover and price them.
 
-Built during the hackathon: everything above — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (139 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the live UI trade and market-creation proofs, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 99-second walkthrough and the deployment. **The pm-AMM program, its IDL and the SDK are unchanged** — no Rust, no program deploy, no upstream code was modified to build this; the two open pull requests to the sponsor are separate documentation contributions, not dependencies.
+Built during the hackathon: everything above — the issue codec, deterministic close/reopen resolver, paginated GitHub evidence fetcher, on-chain market discovery and filtering, the product UI, burner-wallet integration, the pm-AMM integration layer (create, quote, swap, provide liquidity, permissionless dC_t accrual, claim residuals, resolve, claim), the test suite (140 tests), the devnet create→trade→resolve→claim harness, the live liquidity-deposit proof, the live UI trade and market-creation proofs, the rule simulator, the chain-decoded trade tape, the in-product live traction panel, the public markets API, the 99-second walkthrough and the deployment. **The pm-AMM program, its IDL and the SDK are unchanged** — no Rust, no program deploy, no upstream code was modified to build this; the two open pull requests to the sponsor are separate documentation contributions, not dependencies.
 
 The judge's first click is proven: a real browser on the deployed app clicked Buy YES on the external market and got a confirmed swap (artifacts/trade-path-live.json, regenerate with node scripts/trade-path-proof.cjs). Traction, measured on-chain: 0 third-party wallets and 0 third-party swaps so far (0 pm-AMM volume, 0 fees) — our own 8 swaps / 12.89 mUSDC volume / 0.2578 mUSDC in fees are excluded and labelled in artifacts/traction.json, as is every wallet we created ourselves (artifacts/our-wallets.json lists them with reasons). We publish the raw numbers rather than projections; a monitor we run every 30 minutes reports real on-chain changes in artifacts/traction-live.json.
 
@@ -90,7 +90,7 @@ Scorecard:     https://github.com/xShadowxIQ/deadline-markets/blob/main/JUDGING-
 ```
 React 19 + TypeScript + Vite · @pm-amm/sdk 0.2.0 (PREDICT) · @solana/web3.js · @anchor-lang/core
 Solana devnet (program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y) · GitHub REST API
-Vitest + Testing Library (139 tests) · Playwright browser regressions · GitHub Actions + Pages
+Vitest + Testing Library (140 tests) · Playwright browser regressions · GitHub Actions + Pages
 ```
 
 ## Before you hit submit
