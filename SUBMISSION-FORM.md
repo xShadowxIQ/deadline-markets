@@ -50,7 +50,7 @@ Every quote, swap and settlement runs through PREDICT's pm-AMM (uniform LVR, dyn
 Two of the six live markets are external (a PREDICT issue and a Solana SIMD discussion). A rule simulator replays any issue's history against a date, so a judge can check the rule in 15 seconds without a wallet. Devnet only; test funds have no value.
 
 Live: https://xshadowxiq.github.io/deadline-markets/
-Video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4
+Video: https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.2.0/deadline-demo-v3.mp4
 ```
 
 ## Full description (use if the field is generous)
@@ -77,7 +77,7 @@ Known limits, stated up front: resolution is creator-submitted rather than dispu
 
 ```
 Live app:      https://xshadowxiq.github.io/deadline-markets/
-Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.1.0/deadline-demo-v3.mp4
+Video:         https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.2.0/deadline-demo-v3.mp4
 Source:        https://github.com/xShadowxIQ/deadline-markets
 External demo: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821
 Traction:      https://github.com/xShadowxIQ/deadline-markets/blob/main/artifacts/traction.json
