@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T23:58:13.047Z",
-  "checked": 43,
+  "generatedAt": "2026-12-08T00:07:39.042Z",
+  "checked": 42,
   "broken": 0,
   "results": [
     {
@@ -143,7 +143,7 @@
     {
       "url": "https://solscan.io/tx/5KMV9nHotQvYG64VmSvrxxQmBdnDUmnPhXN91RcmZo6ZNQWabUJN3qikQjay9QNSpwUwANXKectLM9zN8PXrsif8?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]
@@ -151,7 +151,7 @@
     {
       "url": "https://solscan.io/tx/3zPTmmRhLicdvTzVftuKwJpXLYb4Uw9YMLnExeqCYgxqU6FGRFgfskkahZPxkdEyPyryPnyTcqq9F6cq59QGLEDy?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]
@@ -168,7 +168,7 @@
     {
       "url": "https://solscan.io/tx/5aLYvdJgzJ8iZ557yXbzdEEkWTspxvMKHbPRfVfm5XXF1om1dqvztKEmryEURGB1pmCDPT36FSssuHJNpiuXAms1?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]
@@ -176,7 +176,7 @@
     {
       "url": "https://solscan.io/tx/3TmKrtuUnxMKwqoAZh8YPWy61Xj4wRKAhmjKZ8ZanKYdBMzZizTEiMEfWsD4BmGRFiBhd9MbMLoVRaAG9SYVXyYQ?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]
@@ -184,7 +184,7 @@
     {
       "url": "https://solscan.io/tx/3YVv6bA1upCzTf481XDH4F1QLWyAtoJm62NoNVdh2vU9DvLrcBfQq8Byu6GLXTEZKxr9BuC2ao1LjPtypD4TB7xi?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]
@@ -192,7 +192,7 @@
     {
       "url": "https://solscan.io/tx/3T7BNeYsdjeNw4eEQTdwqHKRnG4GDjXwL5zqZNKNfSfe7ko12tAg186ZoPUebGXzYuAdFWtzdSWs6jHvJt8AkqiL?cluster=devnet",
       "status": 200,
-      "note": "explorer blocks scripts; transaction verified on devnet",
+      "note": "explorer blocks scripts; devnet RPC rate-limited, on-chain check defer",
       "docs": [
         "README.md"
       ]
@@ -366,14 +366,6 @@
     },
     {
       "url": "https://xshadowxiq.github.io/deadline-markets/#how-it-works",
-      "status": 200,
-      "note": "from the live app",
-      "docs": [
-        "live app"
-      ]
-    },
-    {
-      "url": "https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.0.0/deadline-demo-v3.mp4",
       "status": 200,
       "note": "from the live app",
       "docs": [
