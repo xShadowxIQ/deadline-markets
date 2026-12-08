@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-# The local judge-path canary: runs the repo's first-visit check against the
-# deployed site, prints only when the judge path breaks, and says so once when
-# it recovers. Run by a cron every 60 minutes on the build host; the GitHub
-# Actions canary (.github/workflows/canary.yml) runs the same check hourly.
 """Deadline judge-path canary.
 
 Runs the first-time-visitor check against the deployed app: a brand-new browser
@@ -68,6 +64,14 @@ def main() -> int:
         details = (result.stderr or result.stdout or "").strip()[-800:]
 
     broken = result.returncode != 0
+    # The report carries its own failure flag: never read a stale artifact.
+    try:
+        report = json.loads(REPORT.read_text())
+        if report.get("failed"):
+            broken = True
+            details = f"{details}\ncheck failed at: {report.get('failure')}"
+    except Exception:
+        pass
     state = {"broken": broken, "checks": checks}
     save_state(state)
 

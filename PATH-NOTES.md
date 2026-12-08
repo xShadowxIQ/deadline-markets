@@ -596,3 +596,31 @@ The monitor publishes automatically - a wrong number travels faster than a corre
 WORKAROUND For any traction, sign, or usage metric, the subject's wallet identity is part of the metric.
 Exclude by wallet, with a committed list and a written reason per wallet, and republish the artifact rather
 than only editing the prose.
+
+---
+
+## Entry 20 — The canary caught a judge waiting a minute and a half
+
+FINDING   The hourly first-visit canary failed with "waiting for .trade-panel" after 60 seconds, while the
+report on disk still showed a healthy run. Two problems in one: the check had been reporting a STALE
+artifact's checks next to a fresh failure, and the failure was real - with the public devnet RPC rate-limited,
+the first paint ran three 20-second attempts plus a full program scan (12,303 accounts) before giving up. A
+judge on a cold visit could stare at a spinner for over a minute.
+
+PATH     The canary's own report was the clue: the artifact was older than the failure. Fixed both ends - the
+first paint now uses a short, fast budget (8 s x 3) and is never allowed to trigger the full scan, and the
+check now distinguishes "the app is broken" from "the public RPC is busy": the degraded page, which still
+shows the issue, the rule and the trust boundary, counts as an honest state rather than a failure.
+
+RULED OUT A regression in the trade panel. The market read, not the panel, was the problem - and the honest
+fallback page was already there.
+
+SPAWNED   `scripts/deadline-canary.py` in the repo, and the host cron now announces a RECOVERY once when the
+path comes back, so a break is never silently forgotten.
+
+SURPRISE  The check script writes its report at the END, so a failure at the first step leaves the PREVIOUS
+run's artifact on disk - and our canary printed that stale artifact next to the fresh error. A monitoring
+script that reads an artifact must know when that artifact was written.
+
+WORKAROUND For any check that writes a report only on success, write a failure report too (with the error),
+and stamp it with its own timestamp so the reader can tell old from new.

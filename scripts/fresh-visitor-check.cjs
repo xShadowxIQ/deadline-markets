@@ -103,6 +103,19 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
     throw new Error(`Fresh visitor check failed: ${JSON.stringify(report.checks)}`);
   }
 })().catch((error) => {
+  // Write a failure report too: a reader must never pair a fresh error with
+  // the PREVIOUS run's healthy artifact.
+  try {
+    const path = require("path");
+    const file = path.join(__dirname, "..", "artifacts", "fresh-visitor.json");
+    const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+    fs.writeFileSync(file, JSON.stringify({
+      ...previous,
+      generatedAt: new Date().toISOString(),
+      failed: true,
+      failure: error.message,
+    }, null, 2));
+  } catch { /* the report is best-effort */ }
   console.error(`FRESH VISITOR CHECK FAILED: ${error.message}`);
   process.exit(1);
 });
