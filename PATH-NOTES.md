@@ -696,3 +696,31 @@ static fetch competed with the browser's chain calls and could lose - the canary
 
 WORKAROUND For a number a judge will see, embed it in the artifact you publish and let the live read upgrade
 it. Do not make a static file compete with the network for a request slot.
+
+---
+
+## Entry 23 — The same number, four screens, one rule
+
+FINDING   The third QA wave found the contradiction we had been eliminating one screen at a time, this time in
+the *published API*: `/markets.json` said `activity.traders: 1` on two of our markets while the app said "our
+wallets excluded" and `/traction.json` said 0. The publisher's own schema note claimed it used the app's rule -
+but the code only excluded the market creator, and our burner was counted as an outside trader.
+
+PATH     Before changing anything, ask the chain who traded: every swap on both markets is from the project
+wallet or our burner. The API was wrong, not the app. The publisher now reads the same committed
+`artifacts/our-wallets.json`, and a judge-path check asserts the published API counts no outside trader on any
+of our markets - it failed against the old deployment (`0, 0, 1, 1`) and passes now (`0, 0, 0, 0, 0, 0`).
+
+RULED OUT A real third-party trader. Seven transactions on that market, all ours.
+
+SPAWNED   Two more checks: the API's trader counts, and a phone check (390px: no label under 10px, the Buy/Sell
+tabs and amount presets at least 24px tall, no horizontal overflow). The judge path is now 32 checks in either
+mode, and the docs audit verifies that quoted count against the artifact.
+
+SURPRISE  The wave's mobile finding named the Buy/Sell tabs as 22px tall. I had already fixed the YES/NO picker
+and the amount presets - but the Buy/Sell tabs are a different class (`.mini-tabs`), so my earlier fix missed
+them. A fix for "the small buttons" is only as good as the list of buttons you enumerated.
+
+WORKAROUND When you fix a legibility class, enumerate the elements it covers by selector and verify with a
+measurement script - not by eye on one screen. `scripts/mobile-type-check.cjs` now prints the computed sizes on
+the deployed build, so the claim is a measurement, not an impression.
