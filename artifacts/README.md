@@ -27,6 +27,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | File | What it measures |
 |---|---|
 | [`traction.json`](traction.json) | Chain-decoded traction across **all** Deadline markets: third-party wallets/swaps/volume/fees, with project-wallet trades excluded and listed separately. Regenerate with `node scripts/traction-report.cjs`. |
+| [`sponsor-deployment-state.json`](sponsor-deployment-state.json) | The sponsor's devnet deployment and the public devnet RPC, probed read-only every 15 minutes. The sponsor's front end (and its faucet) is currently switched off with HTTP 402, so this is what tells us when a judge can obtain test mUSDC again. |
 | [`canary-state.json`](canary-state.json) | The local judge's-canary state: whether the first-visit path is currently broken. The canary prints here only when it breaks, and once when it recovers. |
 | [`final-verify.json`](final-verify.json) | One pass over everything the last two QA waves changed, measured on the deployed build: the traction panel's labels and reading time, the published API's trader counts, the impact table's side in all four directions, and the phone type sizes and tap targets. |
 | [`final-verify-wallet.json`](final-verify-wallet.json) | The wallet path, on the deployed build: after the visitor's wallet changes account, and after a **failed** reconnect, trading stays disabled and no burner address returns. |
@@ -82,6 +83,7 @@ node scripts/deployed-fix-verify.cjs      # -> artifacts/deployed-fix-verify.jso
 node scripts/mobile-type-check.cjs        # -> artifacts/mobile-type-check.json (type sizes and tap targets at 390px)
 node scripts/final-verify.cjs              # -> artifacts/final-verify.json (the last QA wave's fixes, measured live)
 node scripts/final-verify-wallet.cjs       # -> artifacts/final-verify-wallet.json (the wallet-change path, measured live)
+node scripts/sponsor-deployment-watch.py   # -> artifacts/sponsor-deployment-state.json (is the sponsor's devnet faucet up?)
 node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
 node scripts/upstream-count-audit.cjs       # -> checks the instruction/test counts we quote from PREDICT
