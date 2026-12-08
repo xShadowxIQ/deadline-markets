@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T10:18:54.175Z",
+  "generatedAt": "2026-12-08T10:22:20.287Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -31,7 +31,7 @@
     {
       "name": "market page shows the live price-impact table",
       "ok": true,
-      "detail": "What a trade costs you here · pool 47.0 mUSDC · mid 51.2%"
+      "detail": "What a trade costs you here · pool 46.9 mUSDC · mid 51.2%"
     },
     {
       "name": "the impact table labels the side it quotes in every direction",
@@ -56,7 +56,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 46.96 · mUSDC · EXPECTED DAILY LVR · 5.508 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 46.94 · mUSDC · EXPECTED DAILY LVR · 5.509 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -131,7 +131,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · ESZL…Ahw5 · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · 2e1s…dzrK · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
@@ -155,8 +155,8 @@
     },
     {
       "name": "the published API counts no outside trader on any of our markets",
-      "ok": false,
-      "detail": "trader counts: 0, 0, 1, 1"
+      "ok": true,
+      "detail": "trader counts: 0, 0, 0, 0, 0, 0"
     }
   ],
   "pageErrors": [],
@@ -171,9 +171,9 @@
     "artifacts/judge-path/08-settled.png"
   ],
   "checks": {
-    "allStepsPassed": false,
+    "allStepsPassed": true,
     "noPageErrors": true,
-    "passed": 30,
+    "passed": 31,
     "total": 31,
     "liveChainReads": true
   }
