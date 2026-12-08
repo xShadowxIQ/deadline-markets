@@ -119,7 +119,7 @@ export function MarketDetail({ market, wallet, onChanged, notify }: {
             ? <p className="receipt-loading">Live activity is unavailable right now — the public devnet RPC could not complete the read. No activity numbers are shown because none could be read; trades may fail until the endpoint recovers.</p>
             : <p className="receipt-loading">Reading pm-AMM activity from Solana…</p>}
           {activity && activity.traders === 0 && activity.swaps > 0 && (
-            <p className="activity-note">Every swap on this market so far is the market creator&rsquo;s own — no outside wallet has traded it yet.</p>
+            <p className="activity-note">Every swap on this market so far is ours — the market creator&rsquo;s or a wallet we created — so no outside wallet has traded it yet.</p>
           )}
           {activity && <p className="activity-note">PREDICT charges 2% on the mUSDC leg and splits it 50/50 between the protocol and the market creator. Every number above is derived from on-chain swap instructions.</p>}
           {trades && trades.length > 0 ? <div className="trade-tape">
