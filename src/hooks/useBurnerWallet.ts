@@ -65,6 +65,9 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
     try {
       const address = await connectInjectedWallet(provider);
       walletChangedRef.current = false;
+      // Drop the burner's balances immediately: showing them under the
+      // visitor's own address would be wrong.
+      setBalances(null);
       setExternal({ address, client: createInjectedClient(provider, address, connection) });
       // If the visitor switches accounts in their wallet, drop the stale
       // connection. We must NOT fall back to the burner here: the visitor

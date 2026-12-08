@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 import bs58 from "bs58";
 import {
   MARKET_CACHE_KEY,
+  MARKET_CACHE_TTL_MS,
   fetchDeadlineMarkets,
   readCachedMarketPdas,
   toDeadlineMarket,
@@ -153,7 +154,9 @@ describe("market discovery cache", () => {
   it("ignores a stale cache", () => {
     const storage = fakeStorage();
     writeCachedMarketPdas(["pdaA"], storage, 1_000);
-    expect(readCachedMarketPdas(storage, 121_000)).toBeNull();
+    expect(readCachedMarketPdas(storage, 1_000 + MARKET_CACHE_TTL_MS + 1_000)).toBeNull();
+    // ...and keeps it until the TTL passes.
+    expect(readCachedMarketPdas(storage, 1_000 + MARKET_CACHE_TTL_MS - 1_000)).toEqual(["pdaA"]);
   });
 
   it("returns null when nothing is cached or the payload is broken", () => {

@@ -23,7 +23,9 @@ const MARKET_NAME_PREFIX = bs58.encode(new TextEncoder().encode("deadline:"));
  * light per-PDA reads while a full scan refreshes the cache in the background.
  */
 export const MARKET_CACHE_KEY = "deadline-market-pdas-v1";
-export const MARKET_CACHE_TTL_MS = 90_000;
+// The cache is rewritten every 5 minutes by the poll, so a shorter TTL
+// would only trigger extra full program scans against the public RPC.
+export const MARKET_CACHE_TTL_MS = 300_000;
 
 interface CachedPdas {
   discoveredAt: number;

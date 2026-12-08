@@ -24,8 +24,8 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
   const [mode, setMode] = useState<Mode>("buy");
   const [amount, setAmount] = useState("10");
   const [positions, setPositions] = useState({ yes: 0, no: 0 });
-  /** False when a balance read failed: the balances are unknown, not zero. */
-  const [positionsKnown, setPositionsKnown] = useState(false);
+  /** Which sides we could read: a failed read is unknown, not zero. */
+  const [knownSides, setKnownSides] = useState({ yes: false, no: false });
   const [loading, setLoading] = useState(false);
   const [lastTx, setLastTx] = useState("");
   const [error, setError] = useState("");
@@ -52,7 +52,9 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
       balance(market.account.noMint),
     ]);
     setPositions({ yes: yes ?? 0, no: no ?? 0 });
-    setPositionsKnown(yes !== null && no !== null);
+    // Track each side separately: a failed NO read must not erase the YES
+    // balance we do know.
+    setKnownSides({ yes: yes !== null, no: no !== null });
   }, [connection, market.account.yesMint, market.account.noMint, publicKey]);
 
   useEffect(() => { void refreshPositions(); }, [refreshPositions, market.state.resolved]);
@@ -65,7 +67,8 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
     if (!Number.isFinite(rawAmount) || rawAmount <= 0 || market.state.expired || market.state.resolved) return null;
     try { return quoteSwap(market.account, direction, rawAmount); } catch { return null; }
   }, [direction, market.account, market.state.expired, market.state.resolved, rawAmount]);
-  const balanceError = mode === "sell" && positionsKnown && rawAmount > positions[side];
+  const balanceKnown = knownSides[side];
+  const balanceError = mode === "sell" && balanceKnown && rawAmount > positions[side];
 
   const trade = async () => {
     if (!client || !quote || rawAmount <= 0 || balanceError) return;
@@ -122,12 +125,12 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
         <Check size={25} /><strong>{market.state.winner?.toUpperCase()}</strong><span>won this market</span>
       </div>
       <div className="position-lines">
-        <div><span>Your YES tokens</span><strong>{positionsKnown ? tokens(positions.yes) : "—"}</strong></div>
-        <div><span>Your NO tokens</span><strong>{positionsKnown ? tokens(positions.no) : "—"}</strong></div>
-        <div className="payout-line"><span>Claimable value</span><strong>{positionsKnown ? `${tokens(won)} mUSDC` : "unknown"}</strong></div>
+        <div><span>Your YES tokens</span><strong>{knownSides.yes ? tokens(positions.yes) : "—"}</strong></div>
+        <div><span>Your NO tokens</span><strong>{knownSides.no ? tokens(positions.no) : "—"}</strong></div>
+        <div className="payout-line"><span>Claimable value</span><strong>{knownSides[market.state.winner === "yes" ? "yes" : "no"] ? `${tokens(won)} mUSDC` : "unknown"}</strong></div>
       </div>
-      {!positionsKnown
-        ? <p className="muted-note">We could not read your token balance just now, so the claim button is hidden rather than showing a wrong amount. Retry in a moment.</p>
+      {!(knownSides.yes && knownSides.no)
+        ? <p className="muted-note">We could not read every token balance just now, so the claim button is hidden rather than showing a wrong amount. Retry in a moment.</p>
         : positions.yes + positions.no > 0 ? <button className="button button-primary button-full" onClick={claim} disabled={loading || !client}>
           {loading ? <span className="button-loader" /> : <ArrowDownLeft size={17} />} Claim winnings
         </button> : <p className="muted-note">This wallet has no outcome tokens in the market.</p>}
@@ -158,7 +161,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
     {wallet.status === "wallet-changed" && <p className="form-error" role="alert">Your wallet changed account. Connect again, or switch back to the temporary burner wallet — we will not trade with a different wallet without asking.</p>}
     </div>
     {balanceError && <p className="form-error">You only hold {tokens(positions[side])} {side.toUpperCase()} tokens.</p>}
-    {mode === "sell" && !positionsKnown && <p className="muted-note">We could not read your {side.toUpperCase()} balance just now, so the sell amount is unchecked — the transaction itself will refuse it if it is too large.</p>}
+    {mode === "sell" && !balanceKnown && <p className="muted-note">We could not read your {side.toUpperCase()} balance just now, so the sell amount is unchecked — the transaction itself will refuse it if it is too large.</p>}
     {error && <p className="form-error" role="alert">{error}</p>}
     <button className={`button button-full ${side === "yes" ? "button-primary" : "button-no"}`} onClick={trade} disabled={loading || !client || !quote || rawAmount <= 0 || balanceError || market.state.expired}>
       {loading ? <span className="button-loader" /> : <ArrowUpRight size={17} />}{market.state.expired ? "Market ended" : `${mode === "buy" ? "Buy" : "Sell"} ${side.toUpperCase()}`}
