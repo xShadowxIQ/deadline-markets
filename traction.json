@@ -1,20 +1,21 @@
 {
-  "generatedAt": "2026-12-08T00:45:59.092Z",
+  "generatedAt": "2026-12-08T01:41:26.601Z",
   "network": "devnet",
-  "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
+  "methodology": "Successful PREDICT swap instructions by fee-paying wallet; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
   "excludedWallets": [
-    "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
+    "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+    "9V1fq1uq8HEm12oewk19onZTy8D5W1z7W3fV9hEpAiBD"
   ],
-  "thirdPartySwapCount": 2,
-  "uniqueThirdPartyWallets": 1,
-  "projectWalletSwapCount": 6,
+  "thirdPartySwapCount": 0,
+  "uniqueThirdPartyWallets": 0,
+  "projectWalletSwapCount": 8,
   "pmAmmMetrics": {
-    "thirdPartyVolumeUsdc": 2,
-    "thirdPartySwapFeesUsdc": 0.04,
-    "thirdPartyProtocolFeesUsdc": 0.02,
-    "thirdPartyCreatorFeesUsdc": 0.02,
-    "projectVolumeUsdc": 10.89,
-    "projectSwapFeesUsdc": 0.2178
+    "thirdPartyVolumeUsdc": 0,
+    "thirdPartySwapFeesUsdc": 0,
+    "thirdPartyProtocolFeesUsdc": 0,
+    "thirdPartyCreatorFeesUsdc": 0,
+    "projectVolumeUsdc": 12.89,
+    "projectSwapFeesUsdc": 0.2578
   },
   "marketsScanned": [
     {
@@ -54,34 +55,5 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn"
     }
   ],
-  "thirdPartySwaps": [
-    {
-      "marketId": "202847948557821",
-      "issue": "https://github.com/sparkfun-labs/pm-amm/issues/12",
-      "signature": "4FsiCHg1DWQgf3rAvhQEpviueQt8FSj3sRR7ao3NppeuevoNZjwX1uhbiBH6zkYGEgPcsR5MAY8N3uQ6UCYGzXZU",
-      "wallet": "9V1fq1uq8HEm12oewk19onZTy8D5W1z7W3fV9hEpAiBD",
-      "projectWallet": false,
-      "direction": "usdcToYes",
-      "blockTime": "2026-12-07T23:43:56.000Z",
-      "explorer": "https://solscan.io/tx/4FsiCHg1DWQgf3rAvhQEpviueQt8FSj3sRR7ao3NppeuevoNZjwX1uhbiBH6zkYGEgPcsR5MAY8N3uQ6UCYGzXZU?cluster=devnet",
-      "usdcLegAmount": 1,
-      "swapFeeUsdc": 0.02,
-      "protocolFeeUsdc": 0.01,
-      "creatorFeeUsdc": 0.01
-    },
-    {
-      "marketId": "66488752408300",
-      "issue": "https://github.com/solana-foundation/solana-improvement-documents/issues/747",
-      "signature": "5XTpo94xuF1Eu91H9twerw6trfY3iTFcsrPS7XrMngxAtNRdGVhmD8dbagH4JpfDrojFDnW46L3ARB117Ri7EjYP",
-      "wallet": "9V1fq1uq8HEm12oewk19onZTy8D5W1z7W3fV9hEpAiBD",
-      "projectWallet": false,
-      "direction": "usdcToNo",
-      "blockTime": "2026-12-07T23:44:20.000Z",
-      "explorer": "https://solscan.io/tx/5XTpo94xuF1Eu91H9twerw6trfY3iTFcsrPS7XrMngxAtNRdGVhmD8dbagH4JpfDrojFDnW46L3ARB117Ri7EjYP?cluster=devnet",
-      "usdcLegAmount": 1,
-      "swapFeeUsdc": 0.02,
-      "protocolFeeUsdc": 0.01,
-      "creatorFeeUsdc": 0.01
-    }
-  ]
+  "thirdPartySwaps": []
 }
