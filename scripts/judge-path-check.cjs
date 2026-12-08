@@ -80,6 +80,31 @@ function step(name, ok, detail) {
       const impactSummary = page.locator(".impact-table summary").first();
       const hasImpact = (await impactSummary.count()) > 0;
       step("market page shows the live price-impact table", hasImpact, hasImpact ? (await impactSummary.innerText()).replace(/\n+/g, " · ") : "");
+      if (hasImpact) {
+        // The table must name the side it is about, in every direction: a
+        // "47.70% YES" row under a Sell NO quote is a mislabelled panel.
+        const sideLabels = [];
+        for (const [tab, side, expected] of [["Buy", 0, "YES"], ["Buy", 1, "NO"], ["Sell", 0, "YES"], ["Sell", 1, "NO"]]) {
+          await page.getByRole("button", { name: tab, exact: true }).click().catch(() => undefined);
+          await page.waitForTimeout(400);
+          await page.locator(".side-picker button").nth(side).click().catch(() => undefined);
+          await page.waitForTimeout(900);
+          const open = await page.locator(".impact-table[open]").count();
+          if (!open) await impactSummary.click().catch(() => undefined);
+          await page.waitForTimeout(400);
+          const rows = await page.evaluate(() => [...document.querySelectorAll(".impact-table tbody tr")].map((tr) => tr.textContent.replace(/\s+/g, " ").trim()));
+          const labelled = rows.length > 0 && rows.every((row) => row.includes(`% ${expected}`));
+          sideLabels.push(`${tab} ${expected}: ${labelled ? "ok" : rows[0] || "no rows"}`);
+        }
+        step(
+          "the impact table labels the side it quotes in every direction",
+          sideLabels.every((entry) => entry.endsWith(": ok")),
+          sideLabels.join(" | "),
+        );
+        await page.getByRole("button", { name: "Buy", exact: true }).click().catch(() => undefined);
+        await page.locator(".side-picker button").first().click().catch(() => undefined);
+        await page.waitForTimeout(600);
+      }
       const quoteText = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
       step("live pm-AMM quote shown", /You receive/.test(quoteText), quoteText.slice(0, 120));
       step("slippage bound shown", /slippage/i.test(quoteText));
