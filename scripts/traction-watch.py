@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPORT = ROOT / "artifacts" / "traction-live.json"
 STATE = ROOT / "artifacts" / "traction-watch-state.json"
 ISSUE_COMMENTS_URL = "https://api.github.com/repos/sparkfun-labs/pm-amm/issues/12/comments"
+REPO_URL = "https://api.github.com/repos/xShadowxIQ/deadline-markets"
 PROJECT_LOGIN = "xshadowxiq"
 
 
@@ -34,6 +35,17 @@ def fetch_replies():
         for comment in comments
         if comment["user"]["login"].lower() != PROJECT_LOGIN
     ]
+
+
+def fetch_repo_stats():
+    """Stars and forks on our repo — a signal a judge can see for themselves."""
+    request = urllib.request.Request(
+        REPO_URL,
+        headers={"User-Agent": "deadline-traction-watch", "Accept": "application/vnd.github+json"},
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        payload = json.load(response)
+    return {"stars": int(payload.get("stargazers_count", 0)), "forks": int(payload.get("forks_count", 0))}
 
 
 def run_report(attempts=3, delay=45):
@@ -84,7 +96,22 @@ try:
         "projectWalletSwapCount": int(report["projectWalletSwapCount"]),
         "thirdPartyVolumeUsdc": report.get("pmAmmMetrics", {}).get("thirdPartyVolumeUsdc", 0),
     }
+    # Markets carrying OUR rule format that someone else created: the clearest
+    # adoption signal we could ask for.
+    project_wallets = {wallet.lower() for wallet in report.get("excludedWallets", [])}
+    adopted = [
+        market for market in report.get("marketsScanned", [])
+        if market.get("creator", "").lower() not in project_wallets
+    ]
+    current["adoptedMarkets"] = sorted(
+        f"{market.get('issue', 'unknown issue')} (market {market.get('marketId')})"
+        for market in adopted
+    )
     replies = fetch_replies()
+    try:
+        current.update(fetch_repo_stats())
+    except Exception:
+        pass
 except Exception as error:  # noqa: BLE001
     # A busy public RPC must not break the monitor: keep the last known report,
     # say plainly that it is stale, and let the next tick pick it up.
@@ -126,6 +153,21 @@ if traction_changed:
         f"Project-wallet swaps excluded: {current['projectWalletSwapCount']}. "
         "External market: https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821"
     )
+previous_adopted = set((previous or {}).get("adoptedMarkets", []))
+new_adopted = [entry for entry in current.get("adoptedMarkets", []) if entry not in previous_adopted]
+for entry in new_adopted:
+    print(
+        "Someone else created a market with OUR on-chain rule format (deadline:owner/repo#issue): "
+        f"{entry}. That is another builder adopting the convention, not our own trade."
+    )
+if previous is not None:
+    stars = current.get("stars")
+    old_stars = previous.get("stars")
+    if stars is not None and old_stars is not None and stars != old_stars:
+        print(
+            f"The repo moved: {old_stars} -> {stars} stars "
+            f"({current.get('forks', 0)} forks). https://github.com/xShadowxIQ/deadline-markets"
+        )
 for reply in new_replies:
     print(
         f"New reply on PREDICT issue #12 from @{reply['author']} — "

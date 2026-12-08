@@ -1,0 +1,14 @@
+{
+  "note": "Wallets WE caused to exist or trade. They are excluded from the third-party traction count. A wallet is ours if we created it, funded it, or drove it in a script or a QA browser session - even when it is not the project's main wallet.",
+  "updatedAt": "2026-12-08T01:35:00Z",
+  "wallets": [
+    {
+      "address": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
+      "why": "The project wallet (scripts/.devnet-wallet.json). It creates every market and signs every recorded trade."
+    },
+    {
+      "address": "9V1fq1uq8HEm12oewk19onZTy8D5W1z7W3fV9hEpAiBD",
+      "why": "An in-app burner wallet: its outcome-token account was created at 23:40:31 UTC, it received devnet SOL at 23:41:48, and it traded both sides of both demo markets 2-3 minutes later - the app's own burner lifecycle, not an independent trader. Excluded because a judge can see the wallet was created and funded minutes before its first trade."
+    }
+  ]
+}

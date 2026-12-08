@@ -42,7 +42,7 @@ Live: https://xshadowxiq.github.io/deadline-markets/
 |---|---|---|
 | Tests | 63 | **122** unit and component tests |
 | Video length | 89 seconds | **95 seconds** |
-| Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **6 swaps / 10.89 mUSDC / 0.218 mUSDC fees** |
+| Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **8 swaps / 12.89 mUSDC / 0.2578 mUSDC fees** (two of them from an in-app burner we identified as ours and excluded) |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number |
 
 ## 4. Optional: what is new since you submitted

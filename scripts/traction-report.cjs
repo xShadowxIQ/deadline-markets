@@ -41,7 +41,18 @@ async function discoverTargets(client) {
   }
   return targets;
 }
-const excluded = new Set([external.wallet, lifecycle.wallet, ...(process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)]);
+// Wallets we caused to exist are ours: exclude them, even when they are not
+// the project wallet. The list is committed so the exclusion is auditable.
+const ourWalletsFile = path.join(ROOT, "artifacts", "our-wallets.json");
+const ourWallets = fs.existsSync(ourWalletsFile)
+  ? JSON.parse(fs.readFileSync(ourWalletsFile, "utf8")).wallets.map((entry) => entry.address)
+  : [];
+const excluded = new Set([
+  external.wallet,
+  lifecycle.wallet,
+  ...ourWallets,
+  ...(process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean),
+]);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Retry an RPC call while the public devnet endpoint rate-limits us. */
@@ -142,7 +153,7 @@ async function main() {
   const sum = (rows, key) => Number(rows.reduce((total, row) => total + (row[key] || 0), 0).toFixed(6));
   const report = {
     generatedAt: new Date().toISOString(), network: "devnet",
-    methodology: "Successful PREDICT swap instructions by fee-paying wallet; project wallets and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
+    methodology: "Successful PREDICT swap instructions by fee-paying wallet; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta; fees use PREDICT's 2% USDC-leg swap fee split 50/50 protocol/creator.",
     excludedWallets: [...excluded],
     thirdPartySwapCount: thirdParty.length,
     uniqueThirdPartyWallets: new Set(thirdParty.map((swap) => swap.wallet)).size,
