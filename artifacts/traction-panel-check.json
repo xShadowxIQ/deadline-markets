@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-08T02:20:18.844Z",
+  "panel": "TRACTION · LAST AUDITED READING · THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-08 01:54 UTC · THIRD-PARTY SWAP FEES · 0.000 · mUSDC to the protocol · CREATOR FEES · 0.000 · mUSDC to market creators · OUR WALLETS (EXCLUDED) · 8 · 12.89 mUSDC volume · 0.258 mUSDC fees · Only successful swap instructions from wallets that are neither the market creator nor a wa",
+  "liveWallets": 0,
+  "liveSwaps": 0,
+  "published": {
+    "wallets": 0,
+    "swaps": 0,
+    "projectSwaps": 8,
+    "excluded": 2
+  },
+  "checks": {
+    "liveMatchesPublished": true,
+    "excludedBucketIsOurs": true,
+    "ruleIsStated": true
+  },
+  "pageErrors": []
+}
