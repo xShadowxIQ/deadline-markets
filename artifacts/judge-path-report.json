@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:32:50.732Z",
+  "generatedAt": "2026-12-08T23:57:45.943Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -31,7 +31,7 @@
     {
       "name": "market page shows the live price-impact table",
       "ok": true,
-      "detail": "What a trade costs you here · pool 44.5 mUSDC · mid 51.8%"
+      "detail": "What a trade costs you here · pool 43.7 mUSDC · mid 51.8%"
     },
     {
       "name": "the impact table labels the side it quotes in every direction",
@@ -61,7 +61,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 44.52 · mUSDC · EXPECTED DAILY LVR · 5.802 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 43.68 · mUSDC · EXPECTED DAILY LVR · 5.913 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -146,7 +146,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · 7Nfh…JQyx · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · HJxv…mAv7 · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
