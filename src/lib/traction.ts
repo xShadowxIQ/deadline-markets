@@ -63,7 +63,16 @@ export async function fetchPublishedTraction(
     const response = await fetcher(`${basePath.replace(/\/$/, "")}/traction.json`);
     if (!response.ok) return null;
     const payload = await response.json() as PublishedTraction;
+    // Validate every field we render: a partial audit must not turn missing
+    // metrics into zeros that look like real numbers.
     if (typeof payload?.thirdPartySwapCount !== "number") return null;
+    if (typeof payload?.uniqueThirdPartyWallets !== "number") return null;
+    if (typeof payload?.projectWalletSwapCount !== "number") return null;
+    const metrics = payload?.pmAmmMetrics;
+    if (!metrics) return null;
+    for (const key of ["thirdPartyVolumeUsdc", "thirdPartySwapFeesUsdc", "thirdPartyCreatorFeesUsdc", "projectVolumeUsdc", "projectSwapFeesUsdc"] as const) {
+      if (typeof metrics[key] !== "number") return null;
+    }
     return payload;
   } catch {
     return null;

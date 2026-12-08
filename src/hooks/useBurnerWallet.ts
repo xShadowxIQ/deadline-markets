@@ -244,7 +244,12 @@ export function useBurnerWallet(opts: { storageKey?: string; rpc?: string } = {}
   }, [connection, keypair]);
 
   return {
-    publicKey: externalPublicKey ?? keypair?.publicKey ?? null,
+    // While the visitor's own wallet is in the changed state we show no
+    // wallet at all: falling back to the burner address would read as
+    // "we switched you back" while trading is still blocked.
+    publicKey: walletChangedRef.current || status === "wallet-changed"
+      ? null
+      : externalPublicKey ?? keypair?.publicKey ?? null,
     externalAddress: external?.address ?? null,
     externalAvailable,
     connectExternalWallet,

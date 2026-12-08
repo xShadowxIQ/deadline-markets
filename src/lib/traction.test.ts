@@ -21,7 +21,7 @@ describe("published traction fallback", () => {
           thirdPartySwapCount: 3,
           uniqueThirdPartyWallets: 2,
           projectWalletSwapCount: 5,
-          pmAmmMetrics: { thirdPartyVolumeUsdc: 9.9, thirdPartySwapFeesUsdc: 0.198, projectVolumeUsdc: 4.95, projectSwapFeesUsdc: 0.099 },
+          pmAmmMetrics: { thirdPartyVolumeUsdc: 9.9, thirdPartySwapFeesUsdc: 0.198, thirdPartyCreatorFeesUsdc: 0.099, projectVolumeUsdc: 4.95, projectSwapFeesUsdc: 0.099 },
         }),
       } as Response;
     }) as unknown as (input: RequestInfo | URL) => Promise<Response>;
@@ -35,6 +35,20 @@ describe("published traction fallback", () => {
     expect(summary.thirdPartySwaps).toBe(3);
     expect(summary.projectSwaps).toBe(5);
     expect(summary.projectVolumeUsdc).toBe(4.95);
+  });
+
+  it("rejects a partial audit instead of rendering missing metrics as zero", async () => {
+    const fetcher = (async () => ({
+      ok: true,
+      json: async () => ({
+        generatedAt: "2026-12-08T00:00:00.000Z",
+        thirdPartySwapCount: 3,
+        uniqueThirdPartyWallets: 2,
+        projectWalletSwapCount: 5,
+        pmAmmMetrics: { thirdPartyVolumeUsdc: 9.9 },
+      }),
+    }) as Response) as unknown as (input: RequestInfo | URL) => Promise<Response>;
+    expect(await fetchPublishedTraction(fetcher, "/")).toBeNull();
   });
 
   it("returns null when the audit is unavailable", async () => {

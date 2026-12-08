@@ -63,10 +63,14 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
   const direction = mode === "buy"
     ? side === "yes" ? "usdcToYes" as const : "usdcToNo" as const
     : side === "yes" ? "yesToUsdc" as const : "noToUsdc" as const;
+  // The pool decays with time (L_eff shrinks), so a quote memoized on the
+  // account alone would freeze while the chain moves on. Re-quote every 30
+  // seconds; the app's own footnote says the number is re-quoted when you sign.
+  const timeBucket = Math.floor(Date.now() / 30_000);
   const quote = useMemo(() => {
     if (!Number.isFinite(rawAmount) || rawAmount <= 0 || market.state.expired || market.state.resolved) return null;
     try { return quoteSwap(market.account, direction, rawAmount); } catch { return null; }
-  }, [direction, market.account, market.state.expired, market.state.resolved, rawAmount]);
+  }, [direction, market.account, market.state.expired, market.state.resolved, rawAmount, timeBucket]);
   const balanceKnown = knownSides[side];
   const balanceError = mode === "sell" && balanceKnown && rawAmount > positions[side];
 
@@ -130,7 +134,8 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
         <div className="payout-line"><span>Claimable value</span><strong>{knownSides[market.state.winner === "yes" ? "yes" : "no"] ? `${tokens(won)} mUSDC` : "unknown"}</strong></div>
       </div>
       {!(knownSides.yes && knownSides.no)
-        ? <p className="muted-note">We could not read every token balance just now, so the claim button is hidden rather than showing a wrong amount. Retry in a moment.</p>
+        ? <p className="muted-note">We could not read every token balance just now, so the claim button is hidden rather than showing a wrong amount.
+          <button className="button button-quiet" onClick={() => void refreshPositions()} disabled={loading}>Retry reading my balance</button></p>
         : positions.yes + positions.no > 0 ? <button className="button button-primary button-full" onClick={claim} disabled={loading || !client}>
           {loading ? <span className="button-loader" /> : <ArrowDownLeft size={17} />} Claim winnings
         </button> : <p className="muted-note">This wallet has no outcome tokens in the market.</p>}

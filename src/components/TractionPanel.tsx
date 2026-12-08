@@ -15,6 +15,8 @@ const TRACTION_ARTIFACT = "https://github.com/xShadowxIQ/deadline-markets/blob/m
  */
 export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; client: PmAmmClient | null }) {
   const [summary, setSummary] = useState<TractionSummary | null>(null);
+  /** When the live chain read finished - a number without a time goes stale silently. */
+  const [readAt, setReadAt] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
   const [stalled, setStalled] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -48,9 +50,9 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
       try {
         const perMarket = await withRetries(() => withTimeout(Promise.all(marketsRef.current.map(async (market) => ({
           creatorWallet: market.authority,
-          transactions: await fetchMarketTransactions(client, market.pda, 12),
+          transactions: await fetchMarketTransactions(client, market.pda, 50),
         }))), 18_000, "traction read"), 2, 8_000);
-        if (active) { setSummary(summarizeTraction(perMarket)); setStalled(false); }
+        if (active) { setSummary(summarizeTraction(perMarket)); setReadAt(new Date().toISOString()); setStalled(false); }
       } catch {
         if (active) { setSummary(null); setStalled(true); }
         // The audited report (fetched above) stays on screen, labelled with its
@@ -71,6 +73,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
 
   return <section className="traction-panel">
     <div className="section-label"><Activity size={15} /> {summary ? "LIVE TRACTION · DECODED FROM CHAIN" : published ? "TRACTION · LAST AUDITED READING" : reading ? "TRACTION · READING THE CHAIN" : "LIVE TRACTION · DECODED FROM CHAIN"}</div>
+    {readAt && <small className="traction-stamp">read from chain at {readAt.slice(11, 16)} UTC</small>}
     <div className="traction-grid">
       <div className="traction-primary">
         <span>Third-party wallets</span>
@@ -90,7 +93,7 @@ export function TractionPanel({ markets, client }: { markets: DeadlineMarket[]; 
         <small>mUSDC total (2% of the volume shown)</small>
       </div>
       <div>
-        <span>Creator fees</span>
+        <span>Third-party creator fees</span>
         <strong>{shown ? shown.thirdPartyCreatorFeesUsdc.toFixed(3) : "—"}</strong>
         <small>mUSDC to market creators</small>
       </div>
