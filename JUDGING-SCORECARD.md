@@ -50,7 +50,7 @@ The sponsor's brief asks for **a working app anyone can open and use** (deployed
 
 Stated here so a judge does not have to find them:
 
-- **The field grew all week.** The official page showed 289 submissions and 1,708 registered when this
+- **The field grew all week.** The official page showed 857 submissions and 2,023 registered when this
   scorecard was last refreshed (`artifacts/rules-check.json` re-reads it); submissions close Dec 8 at
   4:00pm ET and judging runs through Dec 15.
 

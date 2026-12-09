@@ -1,6 +1,6 @@
 # Solana hackathon submission — submitted December 5, 2026
 
-> **Status:** submitted to the Solana Perps & Prediction Markets hackathon on December 5, 2026 (submissions close Dec 8, 4:00pm ET; edits are allowed until then). Paste-ready form copy lives in [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md).
+> **Status:** submitted to the Solana Perps & Prediction Markets hackathon on December 5, 2026, before the Dec 8, 4:00pm ET deadline (which has now passed). Paste-ready form copy lives in [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md).
 
 ## Project name
 

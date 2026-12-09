@@ -54,6 +54,10 @@ const readJson = (file, fallback) => {
   }
 };
 const sponsorState = readJson("artifacts/sponsor-deployment-state.json", {});
+const rules = readJson("artifacts/rules-check.json", {});
+// The hackathon page states the field size as "Submissions\n857" and
+// "Registered\n2,023".
+const countFrom = (text) => Number(String(text ?? "").replace(/[^0-9]/g, "")) || -1;
 
 const truth = {
   tests: testCount,
@@ -73,6 +77,8 @@ const truth = {
   // That claim goes stale the moment it comes back, so it is checked against
   // the watcher artifact rather than left as prose.
   sponsorDevnetStatus: sponsorState.sponsorDevnetApp ?? null,
+  hackathonSubmissions: countFrom(rules.facts?.submissions),
+  hackathonRegistered: countFrom(rules.facts?.registered),
 };
 console.log("ground truth:", JSON.stringify(truth));
 
@@ -118,6 +124,9 @@ for (const doc of docs) {
       [/\+(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
       [/Baseline \| (\d+\.\d+) LP shares/, "lpBaselineShares", 3],
       [/depositLiquidity\((\d+) mUSDC\)/, "lpDepositUsdc"],
+      [/showed (\d+) submissions/, "hackathonSubmissions"],
+      [/(\d+) submissions and/, "hackathonSubmissions"],
+      [/and ([\d,]+) registered/, "hackathonRegistered"],
     ];
 
     // A quote number quoted in the present tense goes stale the moment the pool
@@ -165,7 +174,7 @@ for (const doc of docs) {
     for (const [pattern, key, decimals] of patterns) {
       const match = pattern.exec(plain);
       if (!match) continue;
-      const claimed = Number(match[1]);
+      const claimed = Number(String(match[1]).replace(/,/g, ""));
       // A claim may quote a value the docs round to (e.g. "+10.197 LP shares").
       const actual = decimals === undefined ? truth[key] : Number(truth[key].toFixed(decimals));
       // If the ground truth is unavailable (-1 or null), the claim cannot be

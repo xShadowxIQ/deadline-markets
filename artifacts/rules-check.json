@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-07T02:22:12.356Z",
+  "generatedAt": "2026-12-09T06:33:11.412Z",
   "source": "https://hackathons.solana.com/hackathons/perps-and-prediction-markets",
   "facts": {
-    "submissions": "Submissions\n289",
-    "registered": "Registered\n1,708",
-    "deadline": "Submissions close\nDec 8, 2026",
+    "submissions": "Submissions\n857",
+    "registered": "Registered\n2,023",
+    "deadline": "Submissions close: Tuesday 8 December, 4:00pm ET",
     "prizes": "$50,000 main track + $1,000 bounties"
   },
   "requirements": [
     {
       "requirement": "Register, then submit a project before the deadline",
-      "how": "submitted on December 5; edits allowed until Dec 8 4:00pm ET",
+      "how": "submitted on December 5, before the Dec 8 4:00pm ET deadline; the entry was re-posted/updated in place after it",
       "ok": true
     },
     {

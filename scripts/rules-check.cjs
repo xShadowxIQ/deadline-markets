@@ -22,7 +22,7 @@ const OUT = path.resolve(__dirname, "..", "artifacts", "rules-check.json");
   };
 
   const requirements = [
-    { requirement: "Register, then submit a project before the deadline", how: "submitted on December 5; edits allowed until Dec 8 4:00pm ET", ok: true },
+    { requirement: "Register, then submit a project before the deadline", how: "submitted on December 5, before the Dec 8 4:00pm ET deadline; the entry was re-posted/updated in place after it", ok: true },
     { requirement: "Include at least one link: GitHub, live demo, or video", how: "five links in the entry (app, source, video, market, scorecard)", ok: true },
     { requirement: "Say what you built during the hackathon", how: "the description names every component and states that the pm-AMM program, IDL and SDK are unchanged", ok: true },
     { requirement: "New projects and new features on existing projects are both welcome", how: "a new client on the sponsor's unchanged program; two separate documentation PRs upstream", ok: true },

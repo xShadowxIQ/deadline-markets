@@ -104,7 +104,7 @@ Vitest + Testing Library (147 tests) · Playwright browser regressions · GitHub
 7. Run `node scripts/rules-check.cjs` — it re-reads the official page and lists every stated requirement against how this entry satisfies it (artifact: `artifacts/rules-check.json`).
 8. Make sure the description states **what was built during the hackathon** — the rules score that explicitly, and our copy says the program/IDL/SDK are unchanged and everything else is ours.
 9. Keep the devnet-only caveat and the creator-submits trust boundary: they are the two most credible sentences in the entry.
-10. Edits are allowed until submissions close (Dec 8, 4:00pm ET), so you can improve the description after posting.
+10. Submissions closed on Dec 8, 4:00pm ET. If the form still accepts edits, the copy in this file is the current version; the repo, the live app and release v2.4.0 are the source of truth.
 
 ## If a judge asks in one sentence
 
