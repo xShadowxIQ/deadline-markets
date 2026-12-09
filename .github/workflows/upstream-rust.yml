@@ -70,11 +70,13 @@ jobs:
         continue-on-error: true
         working-directory: pm-amm/anchor
         run: |
-          set -o pipefail
+          # `set +e` because GitHub runs steps with `bash -e`: without it the
+          # failing pipeline would end the step before the exit code could be
+          # recorded. The verdict is published in the job summary below.
+          set +e
           cargo clippy --package pm_amm --lib --message-format=short -- -D warnings 2>&1 | tee /tmp/clippy.txt
-          # Record the real verdict: `continue-on-error` makes GitHub report the
-          # step as successful, so the summary must state what actually happened.
-          echo "CLIPPY_EXIT=${PIPESTATUS[0]}" >> /tmp/clippy.txt
+          code=${PIPESTATUS[0]}
+          echo "CLIPPY_EXIT=$code" >> /tmp/clippy.txt
           exit 0
 
       # Clippy's output is sometimes missing from the step log, so it is also
@@ -84,10 +86,11 @@ jobs:
         run: |
           {
             echo "### Clippy on the upstream tree"
-            if grep -q "CLIPPY_EXIT=0" /tmp/clippy.txt 2>/dev/null; then
-              echo "**PASS** - cargo clippy reported no findings."
+            code=$(grep -o "CLIPPY_EXIT=[0-9]*" /tmp/clippy.txt 2>/dev/null | tail -1 | cut -d= -f2)
+            if [ "$code" = "0" ]; then
+              echo "**PASS** - cargo clippy exited 0 and reported no findings."
             else
-              echo "**FAIL** - cargo clippy exited non-zero on the **upstream tree**, not on this branch."
+              echo "**FAIL** - cargo clippy exited ${code:-unknown} on the **upstream tree**, not on this branch."
               echo "The cause is a manifest lint in anchor/Cargo.toml (an unused workspace dependency that"
               echo "cargo clippy -- -D warnings treats as an error). This branch touches no Rust file."
               echo "PR #21 fixes it, and with PR #21 plus PR #10 the whole upstream Rust job is green."
