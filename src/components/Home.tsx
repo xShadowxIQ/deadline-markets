@@ -73,7 +73,7 @@ export function Home({ markets, summaries, stale, loading, onCreate, client }: {
         <li><span>3</span><p>Open the Solscan transaction and the GitHub issue it prices</p></li>
       </ol>
       <div className="judge-links">
-        <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.3.0/deadline-demo-v3.mp4">Watch the 99s demo</a>
+        <a href="https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.4.0/deadline-demo-v4.mp4">Watch the 99s demo</a>
         <a href="https://github.com/xShadowxIQ/deadline-markets">Read the source</a>
         <a href="#why-pmamm" onClick={(event) => { event.preventDefault(); document.getElementById("why-pmamm")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>Why the pm-AMM</a>
         <a href="#/simulate?issue=sparkfun-labs%2Fpm-amm%2312">Test the resolution rule</a>

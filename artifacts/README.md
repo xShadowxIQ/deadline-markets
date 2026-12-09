@@ -1,7 +1,7 @@
 # Artifacts — what each file proves
 
 Everything here is regenerated from Solana, GitHub or a live browser run. The current demo video is
-`deadline-demo-v3.mp4` (99 seconds, also published as release **v2.3.0** — the newest release, with the second QA wave's evidence).
+`deadline-demo-v4.mp4` (99 seconds, also published as release **v2.4.0** — the newest release, with the second QA wave's evidence).
 
 ## The demo video
 
@@ -9,9 +9,9 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 | File | What it is |
 |---|---|
-| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | **The current 99-second walkthrough.** Cards plus twelve captured app frames: board, live traction panel, external market with a pm-AMM quote, the live price-impact table, the same market **with Solana unreachable** (the rule and the evidence still read), chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
-| [`deadline-demo-v3.json`](deadline-demo-v3.json) | Manifest: duration, segment list, and the source numbers the cards were built from. |
-| [`deadline-demo-v3-qc.json`](deadline-demo-v3-qc.json) | Automated QC: one frame sampled per second, pixel-variance check, `blankSeconds: []`. |
+| [`deadline-demo-v4.mp4`](deadline-demo-v4.mp4) | **The current 99-second walkthrough.** Cards plus twelve captured app frames: board, live traction panel, external market with a pm-AMM quote, the live price-impact table, the same market **with Solana unreachable** (the rule and the evidence still read), chain-decoded trade tape, LP panel, rule simulator, simulator→market funnel, settled market, proof, caveat, CTA. |
+| [`deadline-demo-v4.json`](deadline-demo-v4.json) | Manifest: duration, segment list, and the source numbers the cards were built from. |
+| [`deadline-demo-v4-qc.json`](deadline-demo-v4-qc.json) | Automated QC: one frame sampled per second, pixel-variance check, `blankSeconds: []`. |
 
 ## On-chain proof
 
@@ -55,7 +55,7 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`outreach-link-check.json`](outreach-link-check.json) | Every link in the public outreach kit resolves — 17 links, 0 broken — because that copy is posted publicly and a dead link is a public error. |
 | [`wallet-change-check.json`](wallet-change-check.json) | A real browser on the deployed app with a fake injected wallet: the visitor connects, then switches account inside their wallet — trading is **blocked**, the burner is **not** substituted, and reconnect is offered. No page errors. |
 | [`rules-check.json`](rules-check.json) | The official rules re-read from the hackathon page, with each stated requirement and how our entry satisfies it (and the current counts: 289 submissions, 1,708 registered, closing Dec 8 4pm ET). |
-| [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 44 links, 0 broken. The count moves as the docs change, so this file is the source of truth. Explorer links that block scripts are verified on devnet instead. |
+| [`link-check.json`](link-check.json) | Every link in the judge-facing docs and the live app, checked: 45 links, 0 broken. The count moves as the docs change, so this file is the source of truth. Explorer links that block scripts are verified on devnet instead. |
 | [`fresh-visitor.json`](fresh-visitor.json) / [`fresh-visitor.png`](fresh-visitor.png) | The first-visit path: a brand-new browser creates its own burner wallet, sees a live pm-AMM quote, and funds itself from the faucet on the first trade. |
 | [`simulator-live.json`](simulator-live.json) | The rule simulator against the real GitHub API: open issue → NO, closed issue after its close → YES, the same issue at a deadline before its close → NO marked *after the deadline — not counted*. |
 | [`simulator-funnel-live.json`](simulator-funnel-live.json) / [`simulator-to-market.png`](simulator-to-market.png) | One click from a simulated issue to a market form prefilled with it. |
@@ -76,7 +76,7 @@ change to the traction report, the market count or the test suite. It **exits no
 gates the build rather than only reporting. What it checks: the test count, the link count, the judge-path check
 count, the video length, the market count, third-party wallets and swaps, our own excluded swaps and fees, and
 the liquidity proof (baseline shares, deposit amount, credited LP shares). Markdown emphasis does not hide a
-claim - `**140** unit and component tests` is checked exactly like `140 unit and component tests` - and the
+claim - a bold test count is checked exactly like a plain one, and the
 historical "Old" column of a `| Claim | Old | New |` table is skipped, because it records the past, not the
 present.
 
@@ -114,6 +114,6 @@ node scripts/trade-path-proof.cjs         # -> artifacts/trade-path-live.json (r
 node scripts/create-flow-proof.cjs         # -> artifacts/create-flow-live.json (real UI market creation)
 node scripts/trade-path-retry.cjs         # retries the UI trade until the public RPC accepts it
 node scripts/record-frames.cjs && node scripts/make-video-v3.cjs && node scripts/video-qc.cjs
-ffmpeg -y -ss 31 -t 10 -i artifacts/deadline-demo-v3.mp4 -vf "fps=10,scale=720:-1" artifacts/demo-preview.gif
+ffmpeg -y -ss 31 -t 10 -i artifacts/deadline-demo-v4.mp4 -vf "fps=10,scale=720:-1" artifacts/demo-preview.gif
 node scripts/make-social-preview.cjs         # -> .github/assets/social-preview.png (+ public/)
 ```

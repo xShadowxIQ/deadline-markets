@@ -4,14 +4,25 @@ const path = require("path");
 const { execSync } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
-const docs = ["README.md", "SUBMISSION.md", "SUBMISSION-FORM.md", "SUBMISSION-UPDATE.md", "JUDGING-SCORECARD.md", "OUTREACH.md", "DEMO.md"];
+const docs = [
+  "README.md",
+  "SUBMISSION.md",
+  "SUBMISSION-FORM.md",
+  "SUBMISSION-UPDATE.md",
+  "JUDGING-SCORECARD.md",
+  "OUTREACH.md",
+  "DEMO.md",
+  // The evidence index is judge-facing too: it quotes the test count, the
+  // link count, the market count and the liquidity-proof numbers.
+  "artifacts/README.md",
+];
 
 const traction = JSON.parse(fs.readFileSync(path.join(root, "artifacts/traction.json"), "utf8"));
 const markets = JSON.parse(fs.readFileSync(path.join(root, "artifacts/markets.json"), "utf8"));
 const vitest = execSync("npx vitest run --reporter=dot 2>&1 | tail -8", { cwd: root, encoding: "utf8", timeout: 300000 });
 const testCount = Number(/Tests\s+(\d+) passed/.exec(vitest)?.[1] ?? -1);
 
-const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-demo-v3-qc.json"), "utf8"));
+const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-demo-v4-qc.json"), "utf8"));
 const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-check.json"), "utf8"));
 const judgePath = JSON.parse(fs.readFileSync(path.join(root, "artifacts/judge-path-report.json"), "utf8"));
 

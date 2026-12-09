@@ -1,4 +1,4 @@
-# Submission update — paste-ready (v2.3.0)
+# Submission update — paste-ready (v2.4.0)
 
 You already submitted the entry. If the form is still editable, these are the only fields that need
 replacing so the entry matches the current build. Everything else in `SUBMISSION-FORM.md` is unchanged.
@@ -10,7 +10,7 @@ from the artifacts or the live test suite.
 
 | Field | Old | New |
 |---|---|---|
-| Video | `.../releases/download/v1.5.0/deadline-demo-v3.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.3.0/deadline-demo-v3.mp4` |
+| Video | `.../releases/download/v1.5.0/deadline-demo-v4.mp4` | `https://github.com/xShadowxIQ/deadline-markets/releases/download/v2.4.0/deadline-demo-v4.mp4` |
 | Source | unchanged | `https://github.com/xShadowxIQ/deadline-markets` |
 | App | unchanged | `https://xshadowxiq.github.io/deadline-markets/` |
 

@@ -14,7 +14,7 @@ describe("Home judge path and pm-AMM reasoning", () => {
     const link = screen.getByRole("link", { name: /external demo market/i });
     expect(link.getAttribute("href")).toBe("#/market/202847948557821");
     expect(screen.getByRole("link", { name: /watch the 99s demo/i }).getAttribute("href"))
-      .toContain("deadline-demo-v3.mp4");
+      .toContain("deadline-demo-v4.mp4");
   });
 
   it("renders the board from published summaries when the chain read is unavailable", () => {
