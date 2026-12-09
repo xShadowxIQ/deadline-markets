@@ -33,8 +33,25 @@ const DOCS = [
 ];
 
 function gh(args) {
-  const out = execFileSync("gh", args, { encoding: "utf8", maxBuffer: 8 << 20 });
-  return out.trim() ? JSON.parse(out) : [];
+  // This audit exists to check our upstream claims against GitHub. If it cannot
+  // reach GitHub it must fail loudly, not degrade to "nothing to check". The
+  // token can come from the environment or from the gh CLI's own login, so the
+  // check is whether gh can authenticate at all.
+  try {
+    execFileSync("gh", ["auth", "status"], { encoding: "utf8", stdio: "ignore" });
+  } catch {
+    console.error("UPSTREAM LINKS AUDIT FAILED: gh cannot authenticate, so the upstream claims cannot be checked.");
+    console.error("Run it with GH_TOKEN set (in CI: env: GH_TOKEN: ${{ github.token }}) or with gh logged in.");
+    process.exit(1);
+  }
+  try {
+    const out = execFileSync("gh", args, { encoding: "utf8", maxBuffer: 8 << 20 });
+    return out.trim() ? JSON.parse(out) : [];
+  } catch (error) {
+    const detail = String(error.stderr || error.message).split("\n")[0].slice(0, 200);
+    console.error(`UPSTREAM LINKS AUDIT FAILED: could not read GitHub (${detail})`);
+    process.exit(1);
+  }
 }
 
 function main() {
