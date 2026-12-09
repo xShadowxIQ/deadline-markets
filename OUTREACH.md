@@ -31,7 +31,8 @@ Posting only needs your account — nothing has to be authorized on our side.
 > Second one, on a Solana SIMD discussion: https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300
 >
 > The resolution rule lives on-chain (`deadline:owner/repo#issue`). No private registry.
-> Both markets show up in PREDICT's own devnet app — we intercepted its chain read to check.
+> Both markets were listed in PREDICT's own devnet app — we intercepted its chain read to check.
+> (Their devnet deployment is switched off at the moment, so that URL answers 402; ours is up.)
 
 ## X — thread (3 posts)
 

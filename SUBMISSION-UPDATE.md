@@ -83,8 +83,11 @@ Live: https://xshadowxiq.github.io/deadline-markets/
   numbers rather than adjectives.
 - **Connect your own wallet**: Phantom / Solflare / Backpack can sign the trades, so a judge whose devnet
   SOL already works can trade even when the shared faucet has no SOL to give.
-- **Our markets are listed in PREDICT's own devnet app** (11,728 markets, 2,692 active) — both external
-  markets are visible to every builder using the sponsor's front end.
+- **Our markets are listed in PREDICT's own devnet app** — their front end has no internal market
+  API, it scans the pm-AMM program on chain, so every Deadline market is in its list by construction.
+  We proved it by intercepting their chain read: all four of our live market PDAs came back in the
+  account sets they fetched (`artifacts/sponsor-app-listing.json`). (Their devnet deployment is
+  switched off at the moment, so their URL answers 402; ours is up.)
 - **Four upstream contributions**: a runnable GitHub-issue market example (PR #13), the client-side
   handling for the compute-unit limit (PR #15) and a measured SDK finding — `estimateSwapOutput` returns
   the pre-fee output, so a client showing it as "you receive" over-promises by the 2% swap fee (issue #16) —

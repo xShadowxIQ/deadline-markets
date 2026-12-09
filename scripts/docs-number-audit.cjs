@@ -192,6 +192,40 @@ for (const doc of docs) {
       });
     }
 
+    // While the sponsor's devnet deployment is down, a line that presents
+    // their app as working must say it is switched off. A judge who follows
+    // the link and gets a 402 must not read that as our mistake.
+    // The qualifier usually sits on a continuation line of the same bullet, so
+    // the rule reads the whole list item the way a reader does: a line that
+    // continues the item (indented, or a further line of the same block quote)
+    // belongs to it.
+    const isContinuation = (lineText, previousText) => {
+      if (/^\s+\S/.test(lineText)) return true;
+      if (/^\s*>/.test(lineText) && /^\s*>/.test(previousText)) return true;
+      return false;
+    };
+    let itemStart = index;
+    while (itemStart > 0 && isContinuation(lines[itemStart], lines[itemStart - 1])) itemStart -= 1;
+    let itemEnd = index;
+    while (itemEnd < lines.length - 1 && isContinuation(lines[itemEnd + 1], lines[itemEnd])) itemEnd += 1;
+    const window = lines
+      .slice(itemStart, itemEnd + 1)
+      .join(" ")
+      .replace(/\*\*/g, "");
+    if (truth.sponsorDevnetStatus === 402
+      && /(their|sponsor('s)?|PREDICT('s)?) (own )?devnet app/i.test(plain)
+      && /\b(show up|appears|listed|visible|live|running|works)\b/i.test(plain)
+      && !/switched off|DEPLOYMENT_DISABLED|402|was listed|were listed/i.test(window)) {
+      claims.push({
+        doc,
+        line: index + 1,
+        key: "sponsorDevnetStatus",
+        claimed: "the sponsor's devnet app is working",
+        actual: "the sponsor's devnet deployment answers 402 - it is switched off",
+        text: line.trim().slice(0, 130),
+      });
+    }
+
     // "the sponsor's devnet deployment is switched off and answers 402" is only
     // true while it is actually down.
     if (truth.sponsorDevnetStatus !== null && truth.sponsorDevnetStatus !== 402 && /answers 402|DEPLOYMENT_DISABLED/.test(plain)) {
