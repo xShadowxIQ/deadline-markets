@@ -1,8 +1,10 @@
-# Submission update — paste-ready (v1.9.0)
+# Submission update — paste-ready (v2.3.0)
 
-You already submitted the entry. The form stays editable until **Dec 8, 4:00 PM ET**, so these are the
-only fields that need replacing if you want the entry to match the current build. Everything else in
-`SUBMISSION-FORM.md` is unchanged.
+You already submitted the entry. If the form is still editable, these are the only fields that need
+replacing so the entry matches the current build. Everything else in `SUBMISSION-FORM.md` is unchanged.
+
+Every number below is checked by `node scripts/docs-number-audit.cjs`, which fails if any of them drifts
+from the artifacts or the live test suite.
 
 ## 1. Links to swap
 
@@ -40,11 +42,11 @@ Live: https://xshadowxiq.github.io/deadline-markets/
 
 | Claim | Old | New |
 |---|---|---|
-| Tests | 63 | **140** unit and component tests |
+| Tests | 63 | **147** unit and component tests |
 | Video length | 89 seconds | **99 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **9 swaps / 13.88 mUSDC / 0.2776 mUSDC fees** (two of them from an in-app burner we identified as ours and excluded, one from a trade that landed after the SDK's 30-second confirmation window - the app now waits and checks itself) |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number, and now provably so: our own wallets are excluded by a committed list (`artifacts/our-wallets.json`) that the app, the API and the report all read |
-| Judge path | 18 checks | **30 checks** live against the deployed site, 0 page errors |
+| Judge path | 18 checks | **34 checks** live against the deployed site, 0 page errors |
 
 ## 4. Optional: what is new since you submitted
 
@@ -85,8 +87,11 @@ Live: https://xshadowxiq.github.io/deadline-markets/
   markets are visible to every builder using the sponsor's front end.
 - **Three upstream contributions**: a runnable GitHub-issue market example (PR #13), the client-side
   handling for the compute-unit limit (PR #15) and a measured SDK finding — `estimateSwapOutput` returns
-  the pre-fee output, so a client showing it as "you receive" over-promises by the 2% swap fee (issue #16).
-  All open, and marked as such.
+  the pre-fee output, so a client showing it as "you receive" over-promises by the 2% swap fee (issue #16) —
+  with the **fix** opened as PR #20: a fee-aware quote verified against the program by simulating the real
+  instruction on devnet and comparing the token deltas it caused (within 1 raw unit in all four USDC-leg
+  directions). It also found that a token→USDC swap is not the buy maths with the side reversed, so the
+  mirrored sell path over-quotes by ~4×. All open, and marked as such.
 
 ## 5. What not to change
 

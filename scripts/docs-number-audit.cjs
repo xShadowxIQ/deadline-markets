@@ -30,7 +30,20 @@ console.log("ground truth:", JSON.stringify(truth));
 const claims = [];
 for (const doc of docs) {
   const lines = fs.readFileSync(path.join(root, doc), "utf8").split("\n");
+  // Some tables are "| Claim | Old | New |": the Old column records the value
+  // before the update, so only the New column is a claim about the present.
+  let oldNewTable = false;
   lines.forEach((line, index) => {
+    if (/^\|\s*Claim\s*\|\s*Old\s*\|\s*New\s*\|/.test(line)) oldNewTable = true;
+    else if (!line.trimStart().startsWith("|")) oldNewTable = false;
+    // Markdown emphasis must not hide a claim: `**140** unit and component
+    // tests` has to match the same patterns as `140 unit and component tests`.
+    let plain = line.replace(/\*\*/g, "");
+    if (oldNewTable) {
+      // Keep only the last cell of the row - the value being claimed now.
+      const cells = plain.split("|").map((cell) => cell.trim()).filter(Boolean);
+      if (cells.length >= 3) plain = cells[cells.length - 1];
+    }
     const patterns = [
       [/(\d+) unit and component tests/, "tests"],
       [/\((\d+) tests\)/, "tests"],
@@ -41,6 +54,7 @@ for (const doc of docs) {
       [/(\d+) swaps, (\d+\.\d+) mUSDC/, "projectSwaps"],
       [/own (\d+) swaps \(/, "projectSwaps"],
       [/(\d+) swaps \/ (\d+\.\d+) mUSDC volume \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
+      [/(\d+) swaps \/ (\d+\.\d+) mUSDC \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
       [/(\d+)-second (?:walkthrough|MP4)/, "videoSeconds"],
       [/Video length[^|]*\|\s*[^|]*\|\s*\*\*(\d+) seconds\*\*/, "videoSeconds"],
       [/\*\*Published cut:\*\* (\d+) seconds/, "videoSeconds"],
@@ -50,7 +64,7 @@ for (const doc of docs) {
       [/with (\d+) checks/, "judgeChecks"],
     ];
     for (const [pattern, key] of patterns) {
-      const match = pattern.exec(line);
+      const match = pattern.exec(plain);
       if (!match) continue;
       const claimed = Number(match[1]);
       if (claimed !== truth[key]) {
@@ -72,4 +86,9 @@ descriptions.forEach((description, index) => {
   }
 });
 
-console.log(claims.length ? JSON.stringify(claims, null, 2) : "NO STALE NUMERIC CLAIMS");
+if (claims.length) {
+  console.error(JSON.stringify(claims, null, 2));
+  console.error(`STALE NUMERIC CLAIMS: ${claims.length} - fix the docs or regenerate the artifact`);
+  process.exit(1);
+}
+console.log("NO STALE NUMERIC CLAIMS");
