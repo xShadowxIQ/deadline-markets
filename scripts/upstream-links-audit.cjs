@@ -101,8 +101,15 @@ function main() {
   //    right number.
   const words = ["two", "three", "four", "five"];
   for (const [doc, text] of docText) {
+    // Skip lines that DESCRIBE this rule ("a doc that says 'two open pull
+    // requests' must say the number that is actually open") - they are not
+    // claims about our own pull requests.
+    const claims = text
+      .split("\n")
+      .filter((line) => !/must say the/.test(line))
+      .join("\n");
     const openClaim = /(two|three|four|five)\s+open\s+(pull requests?|PRs?)/gi;
-    for (const m of text.matchAll(openClaim)) {
+    for (const m of claims.matchAll(openClaim)) {
       const claimed = words.indexOf(m[1].toLowerCase()) + 2;
       if (claimed !== ourOpenPrs.length) {
         problems.push(`${doc} says "${m[0]}" but ${ourOpenPrs.length} pull requests are open`);
