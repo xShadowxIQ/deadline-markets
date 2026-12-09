@@ -43,6 +43,7 @@ const xFromY = (y, lEff) => y - lEff * solveU(base, y / lEff, true);
   const ENDPOINTS = [
     "https://rpc.ankr.com/solana_devnet",
     "https://api.devnet.solana.com",
+    "https://solana-devnet.g.alchemy.com/v2/demo",
   ];
   let market = null;
   let usedEndpoint = null;

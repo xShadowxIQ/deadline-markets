@@ -870,3 +870,40 @@ throttled RPC is a **deferral** (with the reason recorded), not a failure - a mi
 SURPRISE  The public devnet RPC rate-limits so hard that the independent read and the page read fight each other. The
 fix was endpoint fallback with a short per-endpoint window (the SDK's own retries otherwise eat the entire budget before
 the second endpoint is tried) - and `rpc.ankr.com/solana_devnet` answers when `api.devnet.solana.com` is 429.
+
+## Entry 28 - The video, the gate, and the two ways CI failed
+
+FINDING   The published demo video showed the traction panel reading **8 swaps / 12.89 mUSDC** (the audited
+reading of 2026-12-08 05:17 UTC) while the docs and the live site quoted **9 swaps / 13.88 mUSDC / 0.2776 mUSDC
+fees**. One frame contradicted every other artifact - and a video is the artifact a judge is most likely to watch
+without reading anything else.
+
+PATH     Re-recorded the frames against the deployed app (`scripts/record-frames-v4.cjs`), re-rendered the cut
+(`make-video-v4.cjs`) and re-ran the per-second QC: 99 seconds, zero blank seconds, zero low-variation seconds,
+min standard deviation 20.7 - the same structure as the previous cut, with current numbers. Published as release
+**v2.4.0**, repointed the docs, the app's "Watch the 99s demo" button and the outreach kit, and verified the deployed
+bundle really serves `deadline-demo-v4.mp4` from `releases/download/v2.4.0`.
+
+ALSO      Adding `artifacts/README.md` - the evidence index, a judge-facing document - to the docs audit immediately
+found two stale claims in it: the test count (140, from far back) and the link count. It had never been audited, because
+nobody checked whether the list of audited documents was complete.
+
+SPAWNED   `scripts/docs-coverage-report.cjs`, which lists every number in the judge-facing docs that **no** audit pattern
+covers. It is how the stale live quote in the README was found in the first place, and how the "1 mUSDC each" claim was
+pinned down and then verified against the claim transaction's token deltas: 9,511,750 raw USDC paid for 9,511,750 raw
+winning tokens - exactly 1:1, so the docs were right and now the claim is checkable (`scripts/claim-payout-proof.cjs`).
+
+WORKAROUND Two ways CI failed on the same new checks, both worth recording:
+
+1. **The audit read a file that CI does not have.** `artifacts/sponsor-deployment-state.json` is written by a local
+   watcher and is gitignored, so the audit crashed with ENOENT in CI and the deploy stopped for three commits. The fix
+   is not to commit the file (a stale committed copy would keep saying "the sponsor is down" after they come back) but
+   to read it when it exists and skip that one claim when it does not.
+2. **An unknown ground truth is not a stale claim.** The audit scraped the test count from vitest's text output; in CI the
+   summary was not in the last lines, so the count came back as **-1** and every document was reported as stale - a gate
+   that cries wolf gets ignored. The count now comes from vitest's JSON reporter, and when the truth is unavailable the
+   audit reports **UNDETERMINED** and exits 0 instead of inventing a mismatch.
+
+SURPRISE  The docs quote the link count, and the link count includes the docs' own links - so publishing a new video URL
+changed the number the docs have to quote (45 -> 44 once the live app stopped carrying the old one). The audit caught the
+loop on its own, which is the only reason it did not become another silent drift.
