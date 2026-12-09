@@ -74,6 +74,13 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 artifacts and the live test suite, and prints `NO STALE NUMERIC CLAIMS` when they agree. Run it after any
 change to the traction report, the market count or the test suite.
 
+Numbers are not the only thing that can go stale. `node scripts/upstream-links-audit.cjs` asks GitHub what is
+actually true about our upstream contributions and checks the judge-facing docs against it: every pull request
+and issue we cite must exist, must be ours (or must carry a comment of ours, if we only contributed to it), every
+open pull request of ours must be mentioned in the docs, and a doc that says "two open pull requests" must say the
+number that is actually open. It prints `UPSTREAM LINKS AUDIT OK - every claim matches GitHub`, and writes
+[`upstream-links-audit.json`](upstream-links-audit.json).
+
 ## Regenerating
 
 ```bash
@@ -85,6 +92,7 @@ node scripts/final-verify.cjs              # -> artifacts/final-verify.json (the
 node scripts/final-verify-wallet.cjs       # -> artifacts/final-verify-wallet.json (the wallet-change path, measured live)
 node scripts/sponsor-deployment-watch.py   # -> artifacts/sponsor-deployment-state.json (is the sponsor's devnet faucet up?)
 node scripts/docs-number-audit.cjs       # -> checks every number in the docs against the artifacts
+node scripts/upstream-links-audit.cjs   # -> artifacts/upstream-links-audit.json (our upstream claims vs GitHub)
 node scripts/link-check.cjs               # -> artifacts/link-check.json (every doc + app link)
 node scripts/upstream-count-audit.cjs       # -> checks the instruction/test counts we quote from PREDICT
 node scripts/outreach-link-check.cjs          # -> artifacts/outreach-link-check.json (the public copy's links)

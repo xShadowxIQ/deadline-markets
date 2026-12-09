@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-09T01:01:04.752Z",
+  "repo": "sparkfun-labs/pm-amm",
+  "ourOpenPrs": [
+    {
+      "number": 20,
+      "title": "feat(sdk): add a fee-aware swap quote (estimateSwapOutputNet)",
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/20"
+    },
+    {
+      "number": 15,
+      "title": "docs(devnet): note the deposit_liquidity compute-unit limit and how clients should handle it",
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/15"
+    },
+    {
+      "number": 13,
+      "title": "docs(examples): GitHub-issue prediction market (the 'market on every GitHub issue' idea)",
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/13"
+    }
+  ],
+  "citedPrs": [
+    13,
+    15,
+    20
+  ],
+  "citedIssues": [
+    12,
+    14,
+    16
+  ],
+  "problems": [
+    "artifacts/README.md says \"two open pull requests\" but 3 pull requests are open"
+  ],
+  "ok": false
+}

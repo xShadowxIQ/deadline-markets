@@ -24,6 +24,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      # The judge-facing docs must not drift from the artifacts or from what is
+      # actually true upstream. Both audits fail the build on a mismatch.
+      - run: node scripts/docs-number-audit.cjs
+      - run: node scripts/upstream-links-audit.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   deploy:
     needs: test
