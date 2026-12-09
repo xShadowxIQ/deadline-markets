@@ -85,13 +85,13 @@ Live: https://xshadowxiq.github.io/deadline-markets/
   SOL already works can trade even when the shared faucet has no SOL to give.
 - **Our markets are listed in PREDICT's own devnet app** (11,728 markets, 2,692 active) — both external
   markets are visible to every builder using the sponsor's front end.
-- **Three upstream contributions**: a runnable GitHub-issue market example (PR #13), the client-side
+- **Four upstream contributions**: a runnable GitHub-issue market example (PR #13), the client-side
   handling for the compute-unit limit (PR #15) and a measured SDK finding — `estimateSwapOutput` returns
   the pre-fee output, so a client showing it as "you receive" over-promises by the 2% swap fee (issue #16) —
   with the **fix** opened as PR #20: a fee-aware quote verified against the program by simulating the real
   instruction on devnet and comparing the token deltas it caused (within 1 raw unit in all four USDC-leg
   directions). It also found that a token→USDC swap is not the buy maths with the side reversed, so the
-  mirrored sell path over-quotes by ~4×. All open, and marked as such.
+  mirrored sell path over-quotes by ~4×. And **PR #21**: a one-line fix for an upstream CI break we found while verifying our own PR — the `Rust unit tests + Clippy` job fails on `main` because `cargo clippy -- -D warnings` treats an unused workspace dependency in `anchor/Cargo.toml` as an error; verified on a GitHub runner that with it and PR #10 the whole Rust job is green. All open, and marked as such.
 
 ## 5. What not to change
 

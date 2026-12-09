@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T07:39:14.995Z",
-  "checked": 44,
+  "generatedAt": "2026-12-09T09:50:45.403Z",
+  "checked": 45,
   "broken": 0,
   "results": [
     {
@@ -306,6 +306,15 @@
       "note": "text/html; charset=utf-8",
       "docs": [
         "SUBMISSION.md"
+      ]
+    },
+    {
+      "url": "https://github.com/sparkfun-labs/pm-amm/pull/21",
+      "status": 200,
+      "note": "text/html; charset=utf-8",
+      "docs": [
+        "SUBMISSION.md",
+        "JUDGING-SCORECARD.md"
       ]
     },
     {
