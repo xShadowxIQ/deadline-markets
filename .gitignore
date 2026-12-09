@@ -25,3 +25,4 @@ artifacts/traction-live.json
 *.tsbuildinfo
 .hermes-tmp.*
 .DS_Store
+artifacts/vitest-report.json

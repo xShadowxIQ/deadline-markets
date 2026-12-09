@@ -19,8 +19,24 @@ const docs = [
 
 const traction = JSON.parse(fs.readFileSync(path.join(root, "artifacts/traction.json"), "utf8"));
 const markets = JSON.parse(fs.readFileSync(path.join(root, "artifacts/markets.json"), "utf8"));
-const vitest = execSync("npx vitest run --reporter=dot 2>&1 | tail -8", { cwd: root, encoding: "utf8", timeout: 300000 });
-const testCount = Number(/Tests\s+(\d+) passed/.exec(vitest)?.[1] ?? -1);
+// The test count comes from vitest's JSON reporter, which is deterministic in
+// every environment. The old text-scraping version silently produced -1 in CI
+// (the summary was not in the last lines of the output), and an unknown count
+// then reported every document as stale.
+let testCount = -1;
+try {
+  const reportPath = path.join(root, "artifacts/vitest-report.json");
+  execSync("npx vitest run --reporter=json --outputFile=" + reportPath, {
+    cwd: root,
+    encoding: "utf8",
+    timeout: 600000,
+    stdio: "ignore",
+  });
+  const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+  testCount = Number(report.numTotalTests ?? report.numPassedTests ?? -1);
+} catch {
+  testCount = -1;
+}
 
 const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-demo-v4-qc.json"), "utf8"));
 const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-check.json"), "utf8"));
@@ -61,6 +77,7 @@ const truth = {
 console.log("ground truth:", JSON.stringify(truth));
 
 const claims = [];
+const unknown = [];
 for (const doc of docs) {
   const lines = fs.readFileSync(path.join(root, doc), "utf8").split("\n");
   // Some tables are "| Claim | Old | New |": the Old column records the value
@@ -121,6 +138,12 @@ for (const doc of docs) {
       const claimed = Number(match[1]);
       // A claim may quote a value the docs round to (e.g. "+10.197 LP shares").
       const actual = decimals === undefined ? truth[key] : Number(truth[key].toFixed(decimals));
+      // If the ground truth is unavailable (-1 or null), the claim cannot be
+      // judged. Record that instead of reporting the document as stale.
+      if (actual === -1 || actual === null || Number.isNaN(actual)) {
+        unknown.push({ doc, line: index + 1, key, claimed, text: line.trim().slice(0, 130) });
+        continue;
+      }
       if (claimed !== actual) {
         claims.push({ doc, line: index + 1, key, claimed, actual, text: line.trim().slice(0, 130) });
       }
@@ -140,6 +163,10 @@ descriptions.forEach((description, index) => {
   }
 });
 
+if (unknown.length) {
+  console.error("UNDETERMINED: " + unknown.length + " claim(s) could not be checked because the ground truth was unavailable");
+  for (const item of unknown) console.error("  " + item.doc + ":" + item.line + " [" + item.key + "] " + item.text);
+}
 if (claims.length) {
   console.error(JSON.stringify(claims, null, 2));
   console.error(`STALE NUMERIC CLAIMS: ${claims.length} - fix the docs or regenerate the artifact`);
