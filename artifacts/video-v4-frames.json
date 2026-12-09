@@ -1,0 +1,103 @@
+{
+  "appUrl": "https://xshadowxiq.github.io/deadline-markets/",
+  "frames": [
+    {
+      "name": "01-board",
+      "file": "artifacts/video-v4-frames/01-board.png",
+      "description": "Market board with the external issue market",
+      "bytes": 81733
+    },
+    {
+      "name": "01b-traction",
+      "file": "artifacts/video-v4-frames/01b-traction.png",
+      "description": "Live traction decoded from chain, with our own swaps excluded",
+      "bytes": 81733
+    },
+    {
+      "name": "02-market",
+      "file": "artifacts/video-v4-frames/02-market.png",
+      "description": "External issue market with the pm-AMM quote",
+      "bytes": 110312
+    },
+    {
+      "name": "02c-offline",
+      "file": "artifacts/video-v4-frames/02c-offline.png",
+      "description": "The same market with Solana unreachable: the rule, the deadline and the GitHub evidence still read",
+      "bytes": 95824
+    },
+    {
+      "name": "02b-impact",
+      "file": "artifacts/video-v4-frames/02b-impact.png",
+      "description": "Live price-impact table: what a trade costs at each size",
+      "bytes": 118433
+    },
+    {
+      "name": "03-activity",
+      "file": "artifacts/video-v4-frames/03-activity.png",
+      "description": "Live pm-AMM activity read from chain",
+      "bytes": 118433
+    },
+    {
+      "name": "04-liquidity",
+      "file": "artifacts/video-v4-frames/04-liquidity.png",
+      "description": "pm-AMM liquidity panel: pool value, daily LVR, LP position",
+      "bytes": 114356
+    },
+    {
+      "name": "05-simulator",
+      "file": "artifacts/video-v4-frames/05-simulator.png",
+      "description": "Rule simulator: verdict and the GitHub events it counted",
+      "bytes": 71998
+    },
+    {
+      "name": "06-resolution",
+      "file": "artifacts/video-v4-frames/06-resolution.png",
+      "description": "Resolved market with its on-chain outcome",
+      "bytes": 66232
+    },
+    {
+      "name": "07-trade-tape",
+      "file": "artifacts/video-v4-frames/07-trade-tape.png",
+      "description": "Recent trades decoded from on-chain swap instructions",
+      "bytes": 114775
+    },
+    {
+      "name": "08-simulator-action",
+      "file": "artifacts/video-v4-frames/08-simulator-action.png",
+      "description": "Simulated verdict with a one-click market action",
+      "bytes": 55598
+    },
+    {
+      "name": "07-create",
+      "file": "artifacts/video-v4-frames/07-create.png",
+      "description": "Creating a market from any public issue",
+      "bytes": 128786
+    }
+  ],
+  "pageErrors": [],
+  "checks": {
+    "boardVisible": true,
+    "tractionPanelVisible": true,
+    "externalIssueVisible": true,
+    "offlineMarketPageUseful": true,
+    "impactTableVisible": true,
+    "activityVisible": true,
+    "lpVisible": true,
+    "simulatorVerdictShown": true,
+    "tradeTapeVisible": true,
+    "simulatorCreateActionVisible": true,
+    "previewVisible": true
+  },
+  "tractionText": "THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-09 00:39 UTC · THIRD-PARTY SWAP FEES · 0.000 · mUSDC total (2% of the volume shown) · THIRD-PARTY CREATOR FEES · 0.000 · mUSDC to market creators · OUR SWAPS (EXCLUDED) · 9 · 13.88 mUSDC volume · 0.278 mUSDC fees",
+  "impactText": "What a trade costs you here · pool 42.8 mUSDC · mid 51.8% · Buy\tYou get\tAvg price\tPool moves to (YES)\tFee · 1 mUSDC\t1.88 YES\t53.25% YES\t52.53%\t0.02 · 5 mUSDC\t9.15 YES\t54.62% YES\t55.22%\t0.10 · 25 mUSDC\t41.28 YES\t60.56% YES\t66.64%\t0.50 · 100 mUSDC\t133.43 YES\t74.95% YES\t90.10%\t2.00 · Computed with the program’s own curve and fee from this market’s live reserves — the same numbers the quote above uses. Impact grows smoothly with size and the price stays inside 0–100%: that is the pm-AMM’s shape, not a limit we impose.",
+  "simulatorVerdict": "YES",
+  "tradeTapeRows": [
+    "mUSDC → YES\n1.00\n8EJd…hYtn (ours)\nDec 8, 2026, 06:56 PM UTC",
+    "mUSDC → YES\n1.00\n9V1f…AiBD (ours)\nDec 7, 2026, 11:43 PM UTC",
+    "mUSDC → YES\n1.00\n8EJd…hYtn (ours)\nDec 7, 2026, 01:26 AM UTC",
+    "mUSDC → NO\n1.00\n8EJd…hYtn (ours)\nDec 5, 2026, 05:31 PM UTC",
+    "mUSDC → NO\n1.00\n8EJd…hYtn (ours)\nDec 5, 2026, 05:26 PM UTC",
+    "mUSDC → YES\n2.00\n8EJd…hYtn (ours)\nDec 5, 2026, 04:37 PM UTC"
+  ],
+  "generatedAt": "2026-12-09T03:24:44.324Z"
+}
