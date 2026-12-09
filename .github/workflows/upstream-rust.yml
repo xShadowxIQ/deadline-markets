@@ -13,6 +13,15 @@ name: Upstream Rust job (pm-amm)
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch in xShadowxIQ/pm-amm to verify"
+        required: false
+        default: "feat/fee-aware-swap-quote"
+      repository:
+        description: "Repository to check out"
+        required: false
+        default: "xShadowxIQ/pm-amm"
   schedule:
     # Weekly, so a rebase of the upstream branch cannot silently change the
     # answer we published.
@@ -25,8 +34,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: xShadowxIQ/pm-amm
-          ref: feat/fee-aware-swap-quote
+          repository: ${{ inputs.repository || 'xShadowxIQ/pm-amm' }}
+          ref: ${{ inputs.ref || 'feat/fee-aware-swap-quote' }}
           path: pm-amm
 
       - name: Install Rust
@@ -82,8 +91,8 @@ jobs:
         if: always()
         run: |
           {
-            echo "branch: feat/fee-aware-swap-quote"
-            echo "repo: xShadowxIQ/pm-amm"
+            echo "branch: ${{ inputs.ref || 'feat/fee-aware-swap-quote' }}"
+            echo "repo: ${{ inputs.repository || 'xShadowxIQ/pm-amm' }}"
             echo "upstreamJob: sparkfun-labs/pm-amm .github/workflows/test.yml -> Rust unit tests + Clippy"
             echo "ranAt: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           } >> "$GITHUB_STEP_SUMMARY"
