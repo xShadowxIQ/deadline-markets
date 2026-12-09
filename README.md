@@ -167,6 +167,8 @@ npm test
 npm run dev
 ```
 
+That exact sequence is verified from a **fresh clone** on every release: `bash scripts/fresh-clone-check.sh` clones the repo, installs, runs the suite, builds and starts the dev server, and writes [`artifacts/fresh-clone-check.json`](artifacts/fresh-clone-check.json).
+
 Open the printed local URL. The app creates a devnet-only keypair in `localStorage` and asks PREDICT's faucet for test SOL/mUSDC when balances are low. **Right now that faucet is switched off**: PREDICT's whole devnet deployment answers `402 DEPLOYMENT_DISABLED`, so the app says so in a visible banner instead of failing quietly - market reading still works, and the banner names the way forward. Test mUSDC lives on PREDICT's main site (`predict-pm-amm.dev`): connect a devnet wallet and use the `$FAUCET_mUSDC` action. You can also bring your own wallet (the **Connect wallet** button), which never touches the faucet. For Deadline's generated burner, **Retry funding** calls the faucet directly once it is back. The public faucet also has rate limits and a daily cap; when it is exhausted, the banner explains that reading still works and offers copy-address, the official SOL faucet and a retry. New transactions require test funds.
 
 ## Verify

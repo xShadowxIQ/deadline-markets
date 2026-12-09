@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-09T07:36:47Z",
+  "repo": "https://github.com/xShadowxIQ/deadline-markets.git",
+  "cloneDir": "/root/.hermes/cache/scratch/judge-clone3",
+  "node": "v26.13.0",
+  "npm": "11.20.0",
+  "npmCi": { "exitCode": 0 },
+  "npmTest": { "exitCode": 0, "testFilesPassed": 26, "testsPassed": 148 },
+  "npmRunBuild": { "exitCode": 0 },
+  "npmRunDev": { "httpStatus": "200", "title": "Deadline — Will it ship?" },
+  "allGreen": true
+}
