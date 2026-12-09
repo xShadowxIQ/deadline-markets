@@ -193,6 +193,7 @@ node scripts/claim-payout-proof.cjs    # what a winner is actually paid, from th
 node scripts/docs-coverage-report.cjs  # numbers in the docs that no audit pattern covers yet
 node scripts/release-asset-check.cjs # the published release assets against the repo (run it after publishing)
 node scripts/artifacts-index-audit.cjs # every artifact named in the index, every link in it resolves
+node scripts/live-payload-check.cjs  # the deployed /traction.json and /markets.json against the repo
 ```
 
 The latest public UI reports are in `artifacts/browser-check.json`, `artifacts/browser-faucet-check.json`, and `artifacts/browser-race-check.json`. They cover the trust disclosures, exact mobile widths, faucet-cap recovery, and stale-preview race.
