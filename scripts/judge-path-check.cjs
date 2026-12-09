@@ -18,6 +18,12 @@ const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHR
 
 const QUOTE_TOLERANCE = 0.02;
 
+// `--force-fallback` blocks the public devnet RPC for the whole run, so the
+// published-fallback path is exercised on purpose. The docs quote a check
+// count for that mode; this is how that number is measured rather than
+// remembered.
+const FORCE_FALLBACK = process.argv.includes("--force-fallback");
+
 /** True when the quote the app displayed agrees with an independent computation. */
 function quotesAgree(shown, independent) {
   if (shown === null || independent === null || Number.isNaN(shown) || Number.isNaN(independent)) return false;
@@ -67,6 +73,10 @@ function step(name, ok, detail) {
   fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  if (FORCE_FALLBACK) {
+    await context.route("**api.devnet.solana.com/**", (route) => route.abort());
+    console.log("NOTE  --force-fallback: the public devnet RPC is blocked for this run");
+  }
   const page = await context.newPage();
   page.on("pageerror", (error) => report.pageErrors.push(error.message));
 
@@ -424,7 +434,10 @@ function step(name, ok, detail) {
     total: report.steps.length,
     liveChainReads: report.mode !== "published fallback (the public devnet RPC refused the read)",
   };
-  fs.writeFileSync(path.join(ARTIFACTS, "judge-path-report.json"), JSON.stringify(report, null, 2));
+  // The fallback run writes its own report, so the two counts can be compared
+  // instead of remembered.
+  const reportFile = FORCE_FALLBACK ? "judge-path-report-fallback.json" : "judge-path-report.json";
+  fs.writeFileSync(path.join(ARTIFACTS, reportFile), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report.checks, null, 2));
   if (!report.checks.allStepsPassed || !report.checks.noPageErrors) {
     const failed = report.steps.filter((entry) => !entry.ok).map((entry) => entry.name);

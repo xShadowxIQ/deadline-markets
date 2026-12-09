@@ -63,6 +63,8 @@ const truth = {
   tests: testCount,
   links: linkCheck.checked,
   judgeChecks: judgePath.steps.length,
+  // The fallback-mode count is measured by a separate forced run, not remembered.
+  judgeChecksFallback: readJson("artifacts/judge-path-report-fallback.json", {}).checks?.total ?? null,
   videoSeconds: videoQc.durationSeconds,
   markets: markets.count,
   thirdPartyWallets: traction.uniqueThirdPartyWallets,
@@ -129,6 +131,9 @@ for (const doc of docs) {
       [/with (\d+) checks/, "judgeChecks"],
       [/\((\d+) checks\)/, "judgeChecks"],
       [/live chain reads \((\d+) checks\)/, "judgeChecks"],
+      // The fallback-mode count is a separate, measured number.
+      [/(\d+) when the chain read has to fall back/, "judgeChecksFallback"],
+      [/(\d+) checks in that mode/, "judgeChecksFallback"],
       [/credited \+\*?\*?(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
       [/\+(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
       [/Baseline \| (\d+\.\d+) LP shares/, "lpBaselineShares", 3],
@@ -277,6 +282,10 @@ descriptions.forEach((description, index) => {
 if (unknown.length) {
   console.error("UNDETERMINED: " + unknown.length + " claim(s) could not be checked because the ground truth was unavailable");
   for (const item of unknown) console.error("  " + item.doc + ":" + item.line + " [" + item.key + "] " + item.text);
+  // An audit that cannot check a claim must not pass: a missing artifact
+  // would otherwise silently switch the check off.
+  console.error("UNDETERMINED CLAIMS: the audit could not decide these - fix the ground truth, do not ignore them");
+  process.exit(1);
 }
 if (claims.length) {
   console.error(JSON.stringify(claims, null, 2));

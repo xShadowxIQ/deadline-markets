@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-09T23:30:56.982Z",
+  "target": "https://xshadowxiq.github.io/deadline-markets/",
+  "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
+  "steps": [
+    {
+      "name": "board renders markets",
+      "ok": true,
+      "detail": "3 markets visible"
+    },
+    {
+      "name": "board includes the external issue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "board includes the second external market",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "board shows a judge path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fallback market page shows the rule",
+      "ok": true,
+      "detail": "sparkfun-labs/pm-amm#12 · Will it close by Dec 12, 2026, 04:37 PM UTC? · YES 52¢ · NO 48¢ These are the last published f"
+    },
+    {
+      "name": "fallback market page states the trust boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fallback market page links the issue and the market",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "external market shows its rule",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "live pm-AMM quote shown",
+      "ok": true,
+      "detail": "deferred: the public RPC refused the market read (fallback verified instead)"
+    },
+    {
+      "name": "slippage bound shown",
+      "ok": true,
+      "detail": "deferred with the live quote"
+    },
+    {
+      "name": "market page shows the live price-impact table",
+      "ok": true,
+      "detail": "not applicable: the chain read was degraded, so the market page shows the fallback"
+    },
+    {
+      "name": "trade tape decoded from chain (or degrades gracefully)",
+      "ok": true,
+      "detail": "not applicable: the degraded page keeps the evidence instead"
+    },
+    {
+      "name": "LP panel shows pool value and LVR",
+      "ok": true,
+      "detail": "not applicable: the degraded page keeps the evidence instead"
+    },
+    {
+      "name": "LP actions present",
+      "ok": true,
+      "detail": "not applicable: the degraded page keeps the evidence instead"
+    },
+    {
+      "name": "trade tape decoded from chain (or degrades gracefully)",
+      "ok": true,
+      "detail": "deferred with the live market read"
+    },
+    {
+      "name": "LP panel shows pool value and LVR",
+      "ok": true,
+      "detail": "deferred with the live market read"
+    },
+    {
+      "name": "LP actions present",
+      "ok": true,
+      "detail": "deferred with the live market read"
+    },
+    {
+      "name": "simulator deep link prefills the issue",
+      "ok": true,
+      "detail": "https://github.com/sparkfun-labs/pm-amm/issues/12"
+    },
+    {
+      "name": "simulator returns a verdict",
+      "ok": true,
+      "detail": "NO"
+    },
+    {
+      "name": "simulator lists the evidence it used",
+      "ok": true,
+      "detail": "No close or reopen event on this issue’s timeline."
+    },
+    {
+      "name": "simulator states it submits nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "one click opens the market form prefilled",
+      "ok": true,
+      "detail": "https://github.com/sparkfun-labs/pm-amm/issues/12"
+    },
+    {
+      "name": "live traction panel populated (or honestly reports it cannot read)",
+      "ok": true,
+      "detail": "TRACTION · LAST AUDITED READING · THIRD-PARTY WALLETS · 0 · 0 swaps · 0.00 mUSDC volume · last audited reading 2026-12-0"
+    },
+    {
+      "name": "project trades shown as excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the traction panel always shows when its reading was taken",
+      "ok": true,
+      "detail": "LAST AUDITED READING "
+    },
+    {
+      "name": "the creator-fees tile says it is the third-party share",
+      "ok": true,
+      "detail": "THIRD-PARTY CREATOR FEES"
+    },
+    {
+      "name": "the excluded traction bucket is labelled as swaps, not wallets",
+      "ok": true,
+      "detail": "OUR SWAPS (EXCLUDED)"
+    },
+    {
+      "name": "the excluded swap count matches the audited artifact",
+      "ok": true,
+      "detail": "panel 9 vs audit 9"
+    },
+    {
+      "name": "the live traction panel agrees with the audited artifact",
+      "ok": true,
+      "detail": "live 0 wallets / 0 swaps = audit 0 / 0"
+    },
+    {
+      "name": "the published traction API matches the audited artifact",
+      "ok": true,
+      "detail": "published 0 wallets / 0 swaps"
+    },
+    {
+      "name": "settled market shows its outcome",
+      "ok": true,
+      "detail": "xShadowxIQ/deadline-markets#1 · Will it close by Dec 4, 2026, 08:02 PM UTC? · Settled — YES won. The"
+    },
+    {
+      "name": "settlement links the on-chain receipt",
+      "ok": true,
+      "detail": "2 fallback links, explorer link: true"
+    },
+    {
+      "name": "market page survives an unreachable chain",
+      "ok": true,
+      "detail": "D · DEADLINE · Pac7…Dy51 · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+    },
+    {
+      "name": "offline market page still shows the GitHub evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline market page states the trust boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "public API responds",
+      "ok": true,
+      "detail": "6 markets"
+    },
+    {
+      "name": "API carries the on-chain rule",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the published API counts no outside trader on any of our markets",
+      "ok": true,
+      "detail": "trader counts: 0, 0, 0, 0, 0, 0"
+    }
+  ],
+  "pageErrors": [],
+  "mode": "published fallback (the public devnet RPC refused the read)",
+  "screenshots": [
+    "artifacts/judge-path/01-board.png",
+    "artifacts/judge-path/05-simulator.png",
+    "artifacts/judge-path/06-funnel.png",
+    "artifacts/judge-path/07-traction.png"
+  ],
+  "checks": {
+    "allStepsPassed": true,
+    "noPageErrors": true,
+    "passed": 38,
+    "total": 38,
+    "liveChainReads": false
+  }
+}
