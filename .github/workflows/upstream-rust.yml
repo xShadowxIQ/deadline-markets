@@ -88,14 +88,14 @@ jobs:
               echo "**PASS** - cargo clippy reported no findings."
             else
               echo "**FAIL** - cargo clippy exited non-zero on the **upstream tree**, not on this branch."
-              echo "The cause is a manifest lint in \\`anchor/Cargo.toml\` (an unused workspace dependency that
-              \\`cargo clippy -- -D warnings\` treats as an error). This branch touches no Rust file. PR #21 fixes it,"
-              echo "and with PR #21 plus PR #10 the whole upstream \\`Rust unit tests + Clippy\` job is green."
+              echo "The cause is a manifest lint in anchor/Cargo.toml (an unused workspace dependency that"
+              echo "cargo clippy -- -D warnings treats as an error). This branch touches no Rust file."
+              echo "PR #21 fixes it, and with PR #21 plus PR #10 the whole upstream Rust job is green."
             fi
             echo ""
-            echo '```'
+            echo "\`\`\`"
             cat /tmp/clippy.txt 2>/dev/null || echo "(no clippy output captured)"
-            echo '```'
+            echo "\`\`\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check Rustfmt
