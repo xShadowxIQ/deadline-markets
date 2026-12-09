@@ -27,7 +27,17 @@ const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-che
 const judgePath = JSON.parse(fs.readFileSync(path.join(root, "artifacts/judge-path-report.json"), "utf8"));
 
 const lpProof = JSON.parse(fs.readFileSync(path.join(root, "artifacts/lp-proof.json"), "utf8"));
-const sponsorState = JSON.parse(fs.readFileSync(path.join(root, "artifacts/sponsor-deployment-state.json"), "utf8"));
+// The sponsor-deployment state is written by a local watcher and is not
+// committed, so it is absent in CI. Read it when it is there and skip that
+// one claim when it is not - a missing file must never crash the audit.
+const readJson = (file, fallback) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+  } catch {
+    return fallback;
+  }
+};
+const sponsorState = readJson("artifacts/sponsor-deployment-state.json", {});
 
 const truth = {
   tests: testCount,
@@ -46,7 +56,7 @@ const truth = {
   // The sponsor's devnet deployment is down right now, and the docs say so.
   // That claim goes stale the moment it comes back, so it is checked against
   // the watcher artifact rather than left as prose.
-  sponsorDevnetStatus: sponsorState.sponsorDevnetApp,
+  sponsorDevnetStatus: sponsorState.sponsorDevnetApp ?? null,
 };
 console.log("ground truth:", JSON.stringify(truth));
 
@@ -95,7 +105,7 @@ for (const doc of docs) {
 
     // "the sponsor's devnet deployment is switched off and answers 402" is only
     // true while it is actually down.
-    if (truth.sponsorDevnetStatus !== 402 && /answers 402|DEPLOYMENT_DISABLED/.test(plain)) {
+    if (truth.sponsorDevnetStatus !== null && truth.sponsorDevnetStatus !== 402 && /answers 402|DEPLOYMENT_DISABLED/.test(plain)) {
       claims.push({
         doc,
         line: index + 1,
