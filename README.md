@@ -179,11 +179,16 @@ npm run test:browser # live public UI, real GitHub preview, desktop + mobile
 TEST_CREATE_RACE=1 SKIP_SCREENSHOTS=1 npm run test:local # bounded local regression harness
 npm run test:devnet  # live create → trade → resolve → claim (uses devnet faucet)
 
-node scripts/judge-path-check.cjs      # every judge-facing surface, live chain reads (26 checks)
+node scripts/judge-path-check.cjs      # every judge-facing surface, live chain reads (35 checks)
+node scripts/judge-path-check.cjs --self-test  # the quote-agreement gate on its own
 node scripts/docs-number-audit.cjs     # every number in the docs against the artifacts
+node scripts/upstream-links-audit.cjs  # our upstream PR/issue claims against GitHub
 node scripts/upstream-count-audit.cjs  # the instruction/test counts we quote from PREDICT
 node scripts/outreach-link-check.cjs   # every link in the public outreach kit
 node scripts/link-check.cjs            # every link in the docs and the live app
+node scripts/current-quote.cjs         # the live pm-AMM quote, recomputed from chain state
+node scripts/claim-payout-proof.cjs    # what a winner is actually paid, from the claim tx
+node scripts/docs-coverage-report.cjs  # numbers in the docs that no audit pattern covers yet
 ```
 
 The latest public UI reports are in `artifacts/browser-check.json`, `artifacts/browser-faucet-check.json`, and `artifacts/browser-race-check.json`. They cover the trust disclosures, exact mobile widths, faucet-cap recovery, and stale-preview race.

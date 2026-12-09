@@ -74,6 +74,8 @@ for (const doc of docs) {
       [/checked: (\d+) links, 0 broken/, "links"],
       [/(\d+) checks live/, "judgeChecks"],
       [/with (\d+) checks/, "judgeChecks"],
+      [/\((\d+) checks\)/, "judgeChecks"],
+      [/live chain reads \((\d+) checks\)/, "judgeChecks"],
       [/credited \+\*?\*?(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
       [/\+(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
       [/Baseline \| (\d+\.\d+) LP shares/, "lpBaselineShares", 3],
