@@ -72,7 +72,13 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 
 `node scripts/docs-number-audit.cjs` compares every numeric claim in the judge-facing docs against the
 artifacts and the live test suite, and prints `NO STALE NUMERIC CLAIMS` when they agree. Run it after any
-change to the traction report, the market count or the test suite.
+change to the traction report, the market count or the test suite. It **exits non-zero** on a mismatch, so it
+gates the build rather than only reporting. What it checks: the test count, the link count, the judge-path check
+count, the video length, the market count, third-party wallets and swaps, our own excluded swaps and fees, and
+the liquidity proof (baseline shares, deposit amount, credited LP shares). Markdown emphasis does not hide a
+claim - `**140** unit and component tests` is checked exactly like `140 unit and component tests` - and the
+historical "Old" column of a `| Claim | Old | New |` table is skipped, because it records the past, not the
+present.
 
 Numbers are not the only thing that can go stale. `node scripts/upstream-links-audit.cjs` asks GitHub what is
 actually true about our upstream contributions and checks the judge-facing docs against it: every pull request

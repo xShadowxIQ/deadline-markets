@@ -15,6 +15,8 @@ const videoQc = JSON.parse(fs.readFileSync(path.join(root, "artifacts/deadline-d
 const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-check.json"), "utf8"));
 const judgePath = JSON.parse(fs.readFileSync(path.join(root, "artifacts/judge-path-report.json"), "utf8"));
 
+const lpProof = JSON.parse(fs.readFileSync(path.join(root, "artifacts/lp-proof.json"), "utf8"));
+
 const truth = {
   tests: testCount,
   links: linkCheck.checked,
@@ -24,6 +26,11 @@ const truth = {
   thirdPartyWallets: traction.uniqueThirdPartyWallets,
   thirdPartySwaps: traction.thirdPartySwapCount,
   projectSwaps: traction.projectWalletSwapCount,
+  // The liquidity proof is quoted in several judge-facing files (the baseline,
+  // the deposit and the credited LP shares) and must track the artifact.
+  lpBaselineShares: Number(lpProof.baseline.lpSharesRaw) / 1e6,
+  lpDepositUsdc: lpProof.mutation.amountUsdc,
+  lpSharesDelta: lpProof.read_back.diff.lpSharesDeltaHuman,
 };
 console.log("ground truth:", JSON.stringify(truth));
 
@@ -62,13 +69,19 @@ for (const doc of docs) {
       [/checked: (\d+) links, 0 broken/, "links"],
       [/(\d+) checks live/, "judgeChecks"],
       [/with (\d+) checks/, "judgeChecks"],
+      [/credited \+\*?\*?(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
+      [/\+(\d+\.\d+) LP shares/, "lpSharesDelta", 3],
+      [/Baseline \| (\d+\.\d+) LP shares/, "lpBaselineShares", 3],
+      [/depositLiquidity\((\d+) mUSDC\)/, "lpDepositUsdc"],
     ];
-    for (const [pattern, key] of patterns) {
+    for (const [pattern, key, decimals] of patterns) {
       const match = pattern.exec(plain);
       if (!match) continue;
       const claimed = Number(match[1]);
-      if (claimed !== truth[key]) {
-        claims.push({ doc, line: index + 1, key, claimed, actual: truth[key], text: line.trim().slice(0, 130) });
+      // A claim may quote a value the docs round to (e.g. "+10.197 LP shares").
+      const actual = decimals === undefined ? truth[key] : Number(truth[key].toFixed(decimals));
+      if (claimed !== actual) {
+        claims.push({ doc, line: index + 1, key, claimed, actual, text: line.trim().slice(0, 130) });
       }
     }
   });
