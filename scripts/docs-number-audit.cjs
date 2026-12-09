@@ -134,6 +134,22 @@ for (const doc of docs) {
       });
     }
 
+    // While the sponsor's devnet deployment is down, a line that says the burner
+    // funds itself from the faucet must also say the faucet is off - otherwise it
+    // tells a judge something the app will not do.
+    if (truth.sponsorDevnetStatus === 402
+      && /funds itself from the (devnet )?faucet/.test(plain)
+      && !/switched off|DEPLOYMENT_DISABLED|402|when the faucet was up/.test(plain)) {
+      claims.push({
+        doc,
+        line: index + 1,
+        key: "faucetStatus",
+        claimed: "the burner funds itself from the faucet",
+        actual: "the sponsor's devnet deployment answers 402 - the faucet is off",
+        text: line.trim().slice(0, 130),
+      });
+    }
+
     // "the sponsor's devnet deployment is switched off and answers 402" is only
     // true while it is actually down.
     if (truth.sponsorDevnetStatus !== null && truth.sponsorDevnetStatus !== 402 && /answers 402|DEPLOYMENT_DISABLED/.test(plain)) {
