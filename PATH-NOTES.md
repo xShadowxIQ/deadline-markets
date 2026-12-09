@@ -796,3 +796,37 @@ WORKAROUND A client-side timeout is not a transaction failure. Before telling a 
 check the signature yourself, and show the signature in full - a truncated one cannot be verified by anyone.
 And keep the last good proof artifact separate from the newest run: a proof script that overwrites its artifact
 on failure will eventually publish a failure as the proof.
+
+---
+
+## Entry 26 — We filed a bug, then we fixed it upstream
+
+FINDING   Our own issue #16 said the SDK's `estimateSwapOutput` is pre-fee. Reporting it was the easy half. Turning it into a
+**fix** exposed a second, larger defect nobody had filed: a token->USDC swap is **not** the buy maths with the side reversed.
+The program moves the price instead (`new_z IS Phi_inv(P_new), use LUT directly`, `anchor/programs/pm_amm/src/pm_math.rs`),
+but the SDK's documented mirror trick predicts **207,461** where the program moves **51,818** out of the vault - a ~4x
+over-quote on a sell. Anyone using the SDK's sell path for a user-facing "you receive" number is wrong by 4x.
+
+PATH     Wrote `estimateSwapOutputNet` in the SDK: fee off the input for USDC-in, fee off the output for USDC-out, and the
+program's own price-identity mechanism (with its `z` clamp of `[-5.9, 5.9]`) for the sell directions. Verified it by
+**simulating the real `swap` instruction on devnet** and reading the token-balance deltas the program caused: within 1 raw
+unit in all four USDC-leg directions. Cross-checked against the Python oracle over 96 price/`L_eff`/amount combinations.
+Opened as PR #20 (2 commits, mergeable) and commented the evidence on issue #16.
+
+RULED OUT A docs-only fix. The SDK's `llms.txt` already warned that `estimateSwapOutput` is fee-unaware - the maintainers
+knew, and a client following the docs still has to hand-apply the fee in two places, once per direction. A helper removes
+the chance of getting it wrong.
+
+SPAWNED   `packages/sdk/test/math.cjs` - 12 pure-math checks with no chain and no validator. `smoke.cjs` needs a local
+validator and cannot run in CI, so these can, and the workflow now runs them (`pnpm --filter @pm-amm/sdk test:math`).
+
+ALSO      **The oracle and the program disagree by a few units, and the program is right.** The oracle round-trips through the
+price (`Phi(z) -> Phi_inv(Phi(z))`); the program deliberately does not ("avoids expensive Phi(z) -> Phi_inv(Phi(z))
+round-trip that blows CU budget"). Since `capitalPhi` here is Abramowitz & Stegun (~1.5e-7), the oracle drifts. We follow the
+program, so we match it to ~1 unit rather than the oracle's ~5. And **my first inverse-CDF attempt made things worse** -
+refining Acklam's approximation with the low-precision `capitalPhi` degraded an already-good result. I removed the refinement
+and the unused function rather than ship a plausible-looking inverse.
+
+WORKAROUND Let the chain referee: simulate the instruction and compare the balances it moved. A quote that agrees with the
+oracle is not proof; a quote that agrees with the *program* is. And when two implementations disagree, read the program's
+source comment - it said exactly which path it took and why.
