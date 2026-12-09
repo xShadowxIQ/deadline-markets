@@ -54,7 +54,21 @@ jobs:
 
       - name: Run Clippy
         working-directory: pm-amm/anchor
-        run: cargo clippy --package pm_amm --lib -- -D warnings
+        run: |
+          set -o pipefail
+          cargo clippy --package pm_amm --lib --message-format=short -- -D warnings 2>&1 | tee /tmp/clippy.txt
+
+      # Clippy's output is sometimes missing from the step log, so it is also
+      # written to the job summary where it cannot be lost.
+      - name: Publish the Clippy output
+        if: always()
+        run: |
+          {
+            echo "### Clippy output"
+            echo '```'
+            cat /tmp/clippy.txt 2>/dev/null || echo "(no clippy output captured)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check Rustfmt
         working-directory: pm-amm/anchor
