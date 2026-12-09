@@ -72,7 +72,7 @@ so the evidence trail is complete: every file in this directory is listed in thi
 | [`judge-path-report.json`](judge-path-report.json) | One walkthrough of every judge-facing surface with 35 checks (27 when the chain read has to fall back), per-step screenshots in [`judge-path/`](judge-path/) and zero page errors. Includes the check that the published traction API matches the audited artifact. |
 | [`create-flow-live.json`](create-flow-live.json) | The shipped **New market** flow in a real browser against the deployed app: the GitHub issue preview, the on-chain market it created (`deadline:solana-foundation/solana-improvement-documents#747`, market `66488752408300`) and the confirmation toast. |
 | [`trade-path-live.json`](trade-path-live.json) | The shipped trade path in a real browser against the deployed app: the funded burner, the exact pm-AMM quote, the confirmation toast and the on-chain receipt — verified on chain (`err: null`, 537,365 CU, the external market PDA and the mUSDC/YES/NO mints in the same transaction). It also records the honest failure when the public RPC refuses. |
-| `demo-preview.gif` | A 10-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. |
+| `demo-preview.gif` | An 11-second silent preview of the live app (board → traction → market), used at the top of the README so the product is visible before a line of text is read. It is cut from the current video, so the traction frame shows the same audited reading as the docs. |
 | `.github/assets/social-preview.png` | The 1200×630 card GitHub shows when the repo link is shared — it states the two external markets, the browser proofs and the honest third-party number. |
 | [`sponsor-app-listing.json`](sponsor-app-listing.json) | Proof that our markets are reachable from PREDICT's own devnet front end: we intercept the sponsor app's own `getProgramAccounts` call for the pm-AMM program and find all four of our live market PDAs in the account set it fetched (12,316 accounts). Their app has no internal market API, so our markets are in its list by construction. |
 | [`connect-wallet-check.json`](connect-wallet-check.json) | A real browser on the deployed app with a fake injected wallet: the **Connect wallet** button appears, the pill switches to the connected address, and **Use burner wallet** switches the burner back — no page errors. |
@@ -142,6 +142,6 @@ node scripts/trade-path-proof.cjs         # -> artifacts/trade-path-live.json (r
 node scripts/create-flow-proof.cjs         # -> artifacts/create-flow-live.json (real UI market creation)
 node scripts/trade-path-retry.cjs         # retries the UI trade until the public RPC accepts it
 node scripts/record-frames.cjs && node scripts/make-video-v3.cjs && node scripts/video-qc.cjs
-ffmpeg -y -ss 31 -t 10 -i artifacts/deadline-demo-v4.mp4 -vf "fps=10,scale=720:-1" artifacts/demo-preview.gif
+ffmpeg -y -ss 27 -t 11 -i artifacts/deadline-demo-v4.mp4 -vf "fps=10,scale=720:-1" artifacts/demo-preview.gif
 node scripts/make-social-preview.cjs         # -> .github/assets/social-preview.png (+ public/)
 ```
