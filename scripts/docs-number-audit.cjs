@@ -68,6 +68,14 @@ const truth = {
   thirdPartyWallets: traction.uniqueThirdPartyWallets,
   thirdPartySwaps: traction.thirdPartySwapCount,
   projectSwaps: traction.projectWalletSwapCount,
+  projectVolumeUsdc: traction.pmAmmMetrics?.projectVolumeUsdc,
+  projectSwapFeesUsdc: traction.pmAmmMetrics?.projectSwapFeesUsdc,
+  // The published reading's date. A doc may quote that date, but not a
+  // date that has fallen more than a day behind it.
+  tractionReadingDate: (() => {
+    const raw = readJson("public/traction.json", {}).generatedAt;
+    return typeof raw === "string" ? raw.slice(0, 10) : null;
+  })(),
   // The liquidity proof is quoted in several judge-facing files (the baseline,
   // the deposit and the credited LP shares) and must track the artifact.
   lpBaselineShares: Number(lpProof.baseline.lpSharesRaw) / 1e6,
@@ -109,8 +117,9 @@ for (const doc of docs) {
       [/(\d+) third-party swaps/, "thirdPartySwaps"],
       [/(\d+) swaps, (\d+\.\d+) mUSDC/, "projectSwaps"],
       [/own (\d+) swaps \(/, "projectSwaps"],
-      [/(\d+) swaps \/ (\d+\.\d+) mUSDC volume \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
-      [/(\d+) swaps \/ (\d+\.\d+) mUSDC \/ (\d+\.\d+) mUSDC fees/, "projectSwaps"],
+      [/(\d+) swaps \/ (\d+\.\d+) mUSDC volume \/ (\d+\.\d+) mUSDC fees/, ["projectSwaps", "projectVolumeUsdc", "projectSwapFeesUsdc"]],
+      [/(\d+) swaps \/ (\d+\.\d+) mUSDC \/ (\d+\.\d+) mUSDC fees/, ["projectSwaps", "projectVolumeUsdc", "projectSwapFeesUsdc"]],
+      [/(\d+\.\d+) mUSDC pm-AMM volume and (\d+\.\d+) mUSDC in swap fees/, ["projectVolumeUsdc", "projectSwapFeesUsdc"]],
       [/(\d+)-second (?:walkthrough|MP4)/, "videoSeconds"],
       [/Video length[^|]*\|\s*[^|]*\|\s*\*\*(\d+) seconds\*\*/, "videoSeconds"],
       [/\*\*Published cut:\*\* (\d+) seconds/, "videoSeconds"],
@@ -141,6 +150,30 @@ for (const doc of docs) {
         actual: "state the quote as a dated measurement (the pool moves)",
         text: line.trim().slice(0, 130),
       });
+    }
+
+    // "as of December 6" is a date claim. If it has fallen more than a day
+    // behind the published audited reading, it is a stale observation that no
+    // number check would catch.
+    {
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const dateMatch = /as of (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})/.exec(plain);
+      if (dateMatch && truth.tractionReadingDate) {
+        const month = MONTHS.indexOf(dateMatch[1]);
+        const claimedDate = new Date(Date.UTC(Number(dateMatch[3]), month, Number(dateMatch[2])));
+        const readDate = new Date(`${truth.tractionReadingDate}T00:00:00Z`);
+        const driftDays = Math.abs((readDate - claimedDate) / 86_400_000);
+        if (driftDays > 1) {
+          claims.push({
+            doc,
+            line: index + 1,
+            key: "tractionReadingDate",
+            claimed: dateMatch[0].replace("as of ", ""),
+            actual: `the published audited reading is from ${truth.tractionReadingDate}`,
+            text: line.trim().slice(0, 130),
+          });
+        }
+      }
     }
 
     // While the sponsor's devnet deployment is down, a line that says the burner
@@ -174,18 +207,23 @@ for (const doc of docs) {
     for (const [pattern, key, decimals] of patterns) {
       const match = pattern.exec(plain);
       if (!match) continue;
-      const claimed = Number(String(match[1]).replace(/,/g, ""));
-      // A claim may quote a value the docs round to (e.g. "+10.197 LP shares").
-      const actual = decimals === undefined ? truth[key] : Number(truth[key].toFixed(decimals));
-      // If the ground truth is unavailable (-1 or null), the claim cannot be
-      // judged. Record that instead of reporting the document as stale.
-      if (actual === -1 || actual === null || Number.isNaN(actual)) {
-        unknown.push({ doc, line: index + 1, key, claimed, text: line.trim().slice(0, 130) });
-        continue;
-      }
-      if (claimed !== actual) {
-        claims.push({ doc, line: index + 1, key, claimed, actual, text: line.trim().slice(0, 130) });
-      }
+      // A pattern may claim several values: the key is then a list and every
+      // capture group is checked, not only the first one.
+      const keys = Array.isArray(key) ? key : [key];
+      keys.forEach((oneKey, index) => {
+        const claimed = Number(String(match[index + 1]).replace(/,/g, ""));
+        // A claim may quote a value the docs round to (e.g. "+10.197 LP shares").
+        const actual = decimals === undefined ? truth[oneKey] : Number(truth[oneKey].toFixed(decimals));
+        // If the ground truth is unavailable (-1 or null), the claim cannot be
+        // judged. Record that instead of reporting the document as stale.
+        if (actual === -1 || actual === null || Number.isNaN(actual)) {
+          unknown.push({ doc, line: index + 1, key: oneKey, claimed, text: line.trim().slice(0, 130) });
+          return;
+        }
+        if (claimed !== actual) {
+          claims.push({ doc, line: index + 1, key: oneKey, claimed, actual, text: line.trim().slice(0, 130) });
+        }
+      });
     }
   });
 }

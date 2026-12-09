@@ -29,7 +29,7 @@ Will it ship? PREDICT markets for public bounties and cross-team deadlines, with
 
 **Two of the six markets are external** — one on `sparkfun-labs/pm-amm#12`, one on a live SIMD discussion in `solana-foundation/solana-improvement-documents` — and the second was created through the app's own **New market** flow in a real browser (`artifacts/create-flow-live.json`: the issue preview, the on-chain market `66488752408300`, and the toast "Market created with real devnet liquidity").
 
-**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 6 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 10.89 mUSDC pm-AMM volume and 0.218 mUSDC in swap fees across all six markets. The auditable report is `artifacts/traction.json`.
+**Measured traction:** 0 third-party wallets and 0 third-party swaps as of December 9, 2026 (0 pm-AMM volume, 0 fees). Project-wallet activity is excluded: 13.88 mUSDC pm-AMM volume and 0.2776 mUSDC in swap fees across all six markets. The auditable report is `artifacts/traction.json`.
 
 ## Short description
 
