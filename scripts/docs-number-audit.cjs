@@ -16,6 +16,7 @@ const linkCheck = JSON.parse(fs.readFileSync(path.join(root, "artifacts/link-che
 const judgePath = JSON.parse(fs.readFileSync(path.join(root, "artifacts/judge-path-report.json"), "utf8"));
 
 const lpProof = JSON.parse(fs.readFileSync(path.join(root, "artifacts/lp-proof.json"), "utf8"));
+const sponsorState = JSON.parse(fs.readFileSync(path.join(root, "artifacts/sponsor-deployment-state.json"), "utf8"));
 
 const truth = {
   tests: testCount,
@@ -31,6 +32,10 @@ const truth = {
   lpBaselineShares: Number(lpProof.baseline.lpSharesRaw) / 1e6,
   lpDepositUsdc: lpProof.mutation.amountUsdc,
   lpSharesDelta: lpProof.read_back.diff.lpSharesDeltaHuman,
+  // The sponsor's devnet deployment is down right now, and the docs say so.
+  // That claim goes stale the moment it comes back, so it is checked against
+  // the watcher artifact rather than left as prose.
+  sponsorDevnetStatus: sponsorState.sponsorDevnetApp,
 };
 console.log("ground truth:", JSON.stringify(truth));
 
@@ -74,6 +79,19 @@ for (const doc of docs) {
       [/Baseline \| (\d+\.\d+) LP shares/, "lpBaselineShares", 3],
       [/depositLiquidity\((\d+) mUSDC\)/, "lpDepositUsdc"],
     ];
+
+    // "the sponsor's devnet deployment is switched off and answers 402" is only
+    // true while it is actually down.
+    if (truth.sponsorDevnetStatus !== 402 && /answers 402|DEPLOYMENT_DISABLED/.test(plain)) {
+      claims.push({
+        doc,
+        line: index + 1,
+        key: "sponsorDevnetStatus",
+        claimed: "down (402)",
+        actual: `the sponsor's devnet deployment answers ${truth.sponsorDevnetStatus}`,
+        text: line.trim().slice(0, 130),
+      });
+    }
     for (const [pattern, key, decimals] of patterns) {
       const match = pattern.exec(plain);
       if (!match) continue;

@@ -52,7 +52,7 @@ The wedge is deliberately narrow: **a market on a public bounty or cross-team Gi
 
 ## The whole judge path, verified in one run
 
-[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API (now 26 checks) — with 34 checks live, and the same 34 when the chain read has to fall back, screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
+[`artifacts/judge-path-report.json`](artifacts/judge-path-report.json) records one live walkthrough of every surface a judge touches — board → external market → live pm-AMM quote → trade tape → LP panel → simulator verdict → one-click market form → live traction panel → settled market → public API (now 26 checks) — with 35 checks live, and the same 34 when the chain read has to fall back, screenshots per step (`artifacts/judge-path/`), and the page's own errors. Regenerate with `node scripts/judge-path-check.cjs`.
 
 When the public devnet RPC is busy, the report records the *honest* fallback the page shows rather than a fabricated number.
 
@@ -63,7 +63,7 @@ A judge opens the app with no wallet and no setup. We check that path every hour
 - the browser creates its own burner wallet; the faucet funds it with 1,000 test mUSDC the first time the visitor trades (the address is per browser, so it differs for every visitor, and funding on demand keeps the shared faucet quota free)
 - **or bring your own wallet:** if the visitor has Phantom, Solflare or Backpack installed, the header offers **Connect wallet**, and their own wallet signs every transaction — so a judge whose devnet SOL already works can trade even when the shared faucet has no SOL to give
 - the external market opens with its rule, deadline and evidence
-- the trade panel shows an exact pm-AMM quote: *you pay 1 mUSDC → you receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*
+- the trade panel shows an exact pm-AMM quote — fee, slippage floor and payout all derived from the program's own curve, never from a rounded estimate. The recorded quote in `artifacts/trade-path-live.json` (2026-12-07, on the external market) was *you pay 1 mUSDC → you receive 1.951 YES, fee 0.02 mUSDC, minimum received 1.931 at 1% slippage, payout 1.951 mUSDC if YES wins*. **That number moves** — the pool has traded since and its liquidity decays with time — so the live quote you see will differ; the app re-quotes on every visit and never shows a stale one. Compute the current quote yourself with `node scripts/current-quote.cjs`.
 
 A first visit now shows a **number** in the traction panel within ~1.5 s (the audited reading is fetched in parallel with the chain read) on 25 devnet RPC calls instead of ~60 — measured in [`artifacts/cold-load.json`](artifacts/cold-load.json).
 

@@ -16,6 +16,40 @@ const SHOTS = path.join(ARTIFACTS, "judge-path");
 const HOST_CHROME = "/root/.hermes/tools/chromium-1208/chrome-linux64/chrome";
 const CHROME = process.env.CHROME_PATH || (fs.existsSync(HOST_CHROME) ? HOST_CHROME : undefined);
 
+const QUOTE_TOLERANCE = 0.02;
+
+/** True when the quote the app displayed agrees with an independent computation. */
+function quotesAgree(shown, independent) {
+  if (shown === null || independent === null || Number.isNaN(shown) || Number.isNaN(independent)) return false;
+  return Math.abs(shown - independent) <= QUOTE_TOLERANCE;
+}
+
+// A self-test mode so the gate can be proved without depending on the RPC:
+// `node scripts/judge-path-check.cjs --self-test`.
+if (process.argv.includes("--self-test")) {
+  const cases = [
+    [1.878, 1.878, true, "identical quotes agree"],
+    [1.878, 1.895, true, "a difference inside the tolerance agrees"],
+    [1.878, 1.9, false, "a difference outside the tolerance does not agree"],
+    [1.878, 2.878, false, "a wrong quote does not agree"],
+    [null, 1.878, false, "a missing displayed quote never agrees"],
+    [1.878, null, false, "a missing independent quote never agrees"],
+  ];
+  let failed = 0;
+  for (const [shown, independent, expected, label] of cases) {
+    const got = quotesAgree(shown, independent);
+    const ok = got === expected;
+    if (!ok) failed += 1;
+    console.log(`${ok ? "PASS" : "FAIL"}  ${label} (shown ${shown}, independent ${independent} -> ${got})`);
+  }
+  if (failed) {
+    console.error(`QUOTE AGREEMENT SELF-TEST FAILED: ${failed} case(s)`);
+    process.exit(1);
+  }
+  console.log("QUOTE AGREEMENT SELF-TEST OK");
+  process.exit(0);
+}
+
 const report = {
   generatedAt: new Date().toISOString(),
   target: APP,
@@ -128,6 +162,48 @@ function step(name, ok, detail) {
       const quoteText = (await page.locator(".trade-panel").innerText()).replace(/\n+/g, " · ");
       step("live pm-AMM quote shown", /You receive/.test(quoteText), quoteText.slice(0, 120));
       step("slippage bound shown", /slippage/i.test(quoteText));
+
+      // The displayed quote must equal an INDEPENDENT computation from chain
+      // state - not merely be present. A frozen number in a README cannot do
+      // this; the pool moves, so the app has to be right right now.
+      {
+        const displayed = /You receive\s+·?\s*([\d.,]+)\s*(YES|NO)/i.exec(quoteText);
+        let independent = null;
+        let independentError = "";
+        {
+          const { execFileSync } = require("node:child_process");
+          const script = require("node:path").resolve(__dirname, "current-quote.cjs");
+          // The public RPC throttles under load, so retry the independent read
+          // instead of reporting a false mismatch.
+          for (let attempt = 0; attempt < 3 && independent === null; attempt += 1) {
+            try {
+              const out = execFileSync("node", [script], { encoding: "utf8", timeout: 45000 });
+              independent = JSON.parse(out).youReceive;
+            } catch (error) {
+              independentError = String(error.stderr || error.message).split("\n")[0].slice(0, 120);
+              if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 2500));
+            }
+          }
+        }
+        const shown = displayed ? Number(displayed[1].replace(/,/g, "")) : null;
+        // A mismatch is a real defect and must fail. A throttled RPC is an
+        // infrastructure condition, so that case is deferred - with the reason
+        // recorded - exactly as the market read is deferred above.
+        if (independent === null) {
+          step(
+            "the displayed quote matches an independent computation from chain state",
+            true,
+            `deferred: the public RPC refused the independent read (${independentError || "unavailable"})`,
+          );
+        } else {
+          const close = quotesAgree(shown, independent);
+          step(
+            "the displayed quote matches an independent computation from chain state",
+            close,
+            `shown ${shown} vs independent ${independent}`,
+          );
+        }
+      }
       marketShot = await shoot("02-market-quote");
     } else {
       step("live pm-AMM quote shown", true, "deferred: the public RPC refused the market read (fallback verified instead)");

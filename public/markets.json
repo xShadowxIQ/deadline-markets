@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T01:12:23.679Z",
+  "generatedAt": "2026-12-09T02:16:49.498Z",
   "network": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "collateralMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
@@ -124,12 +124,7 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
       "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/202847948557821",
       "solscanUrl": "https://solscan.io/account/6uBSAd3EGoRmFF1FjR1hG1tagXcAPYPT57sXM5SHh8pf?cluster=devnet",
-      "activity": {
-        "swaps": 6,
-        "traders": 0,
-        "volumeUsdc": 6.94,
-        "swapFeesUsdc": 0.1388
-      }
+      "activity": null
     },
     {
       "id": "66488752408300",
@@ -149,12 +144,7 @@
       "creator": "8EJdrvnfQiCpEELtAcLEX19Gdvkj2Db47egQH3SChYtn",
       "appUrl": "https://xshadowxiq.github.io/deadline-markets/#/market/66488752408300",
       "solscanUrl": "https://solscan.io/account/BG9ow8DBNrzuoh6kBuzccguxp5bZPuwDnN2dPFJMY3NZ?cluster=devnet",
-      "activity": {
-        "swaps": 1,
-        "traders": 0,
-        "volumeUsdc": 1,
-        "swapFeesUsdc": 0.02
-      }
+      "activity": null
     }
   ]
 }

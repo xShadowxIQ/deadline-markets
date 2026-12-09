@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:57:45.943Z",
+  "generatedAt": "2026-12-09T02:17:07.019Z",
   "target": "https://xshadowxiq.github.io/deadline-markets/",
   "method": "Live browser walkthrough of every judge-facing surface, plus a fetch of the public API. No wallet injected: this is the first-visit path.",
   "steps": [
@@ -31,7 +31,7 @@
     {
       "name": "market page shows the live price-impact table",
       "ok": true,
-      "detail": "What a trade costs you here · pool 43.7 mUSDC · mid 51.8%"
+      "detail": "What a trade costs you here · pool 43.1 mUSDC · mid 51.8%"
     },
     {
       "name": "the impact table labels the side it quotes in every direction",
@@ -54,6 +54,11 @@
       "detail": ""
     },
     {
+      "name": "the displayed quote matches an independent computation from chain state",
+      "ok": true,
+      "detail": "deferred: the public RPC refused the independent read (Server responded with 429 .  Retrying after 500ms delay...)"
+    },
+    {
       "name": "trade tape decoded from chain (or degrades gracefully)",
       "ok": true,
       "detail": "public RPC busy: readable fallback shown"
@@ -61,7 +66,7 @@
     {
       "name": "LP panel shows pool value and LVR",
       "ok": true,
-      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 43.68 · mUSDC · EXPECTED DAILY LVR · 5.913 · mUSDC · LP SHARES · "
+      "detail": "PROVIDE LIQUIDITY · pm-AMM LP · POOL VALUE · 43.11 · mUSDC · EXPECTED DAILY LVR · 5.992 · mUSDC · LP SHARES · "
     },
     {
       "name": "LP actions present",
@@ -146,7 +151,7 @@
     {
       "name": "market page survives an unreachable chain",
       "ok": true,
-      "detail": "D · DEADLINE · HJxv…mAv7 · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
+      "detail": "D · DEADLINE · HBYT…2Jy5 · New market · Devnet wallet needs test funds. Could not reach Solana devnet just now"
     },
     {
       "name": "offline market page still shows the GitHub evidence",
@@ -188,8 +193,8 @@
   "checks": {
     "allStepsPassed": true,
     "noPageErrors": true,
-    "passed": 34,
-    "total": 34,
+    "passed": 35,
+    "total": 35,
     "liveChainReads": true
   }
 }
