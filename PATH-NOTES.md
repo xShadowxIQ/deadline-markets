@@ -907,3 +907,68 @@ WORKAROUND Two ways CI failed on the same new checks, both worth recording:
 SURPRISE  The docs quote the link count, and the link count includes the docs' own links - so publishing a new video URL
 changed the number the docs have to quote (45 -> 44 once the live app stopped carrying the old one). The audit caught the
 loop on its own, which is the only reason it did not become another silent drift.
+
+## Entry 29 - The gate that had no teeth, and the index that was not an index
+
+FINDING   The paste-ready file, `SUBMISSION-UPDATE.md`, claimed **140 tests** (actual: 147) and **30 judge-path
+checks** (actual: 34). It passed every gate. Two independent reasons, each sufficient on its own:
+
+1. **The patterns did not match markdown.** The audit matched `/(\d+) unit and component tests/`; the file said
+   `**140** unit and component tests`, so the `**` between the number and the words made every pattern miss. Unbolded
+   phrasings were checked; the bold ones - the ones that read as current and authoritative - were invisible.
+2. **The audit never exited non-zero.** It printed stale claims as JSON and exited 0. The CI step I had wired an hour
+   earlier (`- run: node scripts/docs-number-audit.cjs`) would have **passed the build** on a stale claim. The gate was
+   decorative: it reported without deciding.
+
+PATH     Strip `**` before matching; `process.exit(1)` when any claim is stale; skip the historical "Old" column of a
+`| Claim | Old | New |` table, because it records the past rather than the present (my first fix flagged that column as a
+false positive - 11 claims - so I made the comparison know about the table's shape instead of loosening the check).
+Proved it by injecting drift: `**99** unit and component tests` -> exit 1 naming the claim; restored -> exit 0.
+
+SPAWNED   `scripts/docs-coverage-report.cjs`, which lists every number in the judge-facing docs that **no** audit pattern
+covers. It found what the patterns could not: the README quoted a **live** pm-AMM price ("you receive 1.951 YES") that
+the chain no longer produces - the pool had traded and `L_eff` had decayed, so the live quote was **1.878**. A judge
+reading the README and then opening the app would have seen two different numbers.
+
+ALSO      Two duplicated paragraphs in `SUBMISSION.md` (the same proof stated twice in a row, and once doubled inside a
+single line) - found by reading, not by tooling. The number audit cannot see a repeated sentence, only a wrong one.
+
+RULED OUT Freezing today's quote in the README. It would drift again with the next trade, and the decay makes it drift on a
+timer. The quote is now stated as a **dated measurement** (2026-12-07, from `artifacts/trade-path-live.json`), the README
+says the live number differs and why, and `scripts/current-quote.cjs` recomputes it from chain state so a judge can check
+instead of trusting.
+
+WORKAROUND The judge path now compares the **displayed** quote against an independent computation from chain state, and
+fails if they disagree (35th check). Two details made it real rather than decorative: the comparison lives in a pure
+function with a `--self-test` mode (six cases, including "a wrong quote never agrees"), because the live run kept
+*deferring* under RPC throttling and I could not otherwise tell a gate that never fires from one that passes; and a
+throttled RPC is a **deferral** (with the reason recorded), not a failure - a mismatch is a defect, a 429 is weather.
+
+SURPRISE  The public devnet RPC rate-limits so hard that the independent read and the page read fight each other. The
+fix was endpoint fallback with a short per-endpoint window (the SDK's own retries otherwise eat the entire budget before
+the second endpoint is tried) - and `rpc.ankr.com/solana_devnet` answers when `api.devnet.solana.com` is 429.
+
+## Entry 30 - The evidence index was not an index
+
+FINDING   `artifacts/README.md` presents itself as the evidence trail, and **19 of the 62 artifacts were never named in
+it** - including the create-flow screenshots, the mobile screenshots, the trade path before/after, the simulator and
+sponsor-app-listing shots, the frame manifests, and the previous video cut. A judge reading the index to find the proofs
+would not find them.
+
+PATH     `scripts/artifacts-index-audit.cjs` checks both directions: every artifact is named in the index, and every local
+link the index contains resolves. It found the 19 gaps immediately; I added a "Screenshots and manifests" section
+describing what each one shows. The audit now reports 62 files and every link resolving, and it is a CI step.
+
+ALSO      The same audit caught the index linking to three files that are **gitignored live readings**
+(`sponsor-deployment-state.json`, `canary-state.json`, `traction-live.json`). A judge following those links in a fresh
+clone gets nothing. They are now named in prose with the script that writes them, and the committed audited report is
+linked instead.
+
+WORKAROUND Inserting a CI step between a step and its `env:` block silently moves the token: the upstream-links audit
+lost `GH_TOKEN` and CI failed with a `gh` usage dump. Re-read the workflow after inserting, and make every audit fail with
+a clear message when it cannot authenticate - "gh cannot authenticate, so the upstream claims cannot be checked" - rather
+than a CLI usage error. My first fix was too strict (it required the env var, which breaks the local path where `gh` uses
+its own login); the correct check asks `gh` whether it can authenticate at all.
+
+RULED OUT Committing the live readings to make the links work. They change on every run, so a committed copy is a stale
+snapshot that the index would then present as current - the same failure as a frozen quote in prose.
