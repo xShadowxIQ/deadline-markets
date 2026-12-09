@@ -42,7 +42,7 @@ Live: https://xshadowxiq.github.io/deadline-markets/
 
 | Claim | Old | New |
 |---|---|---|
-| Tests | 63 | **147** unit and component tests |
+| Tests | 63 | **148** unit and component tests |
 | Video length | 89 seconds | **99 seconds** |
 | Our own activity (excluded from traction) | 5 swaps / 9.90 mUSDC / 0.198 mUSDC fees | **9 swaps / 13.88 mUSDC / 0.2776 mUSDC fees** (two of them from an in-app burner we identified as ours and excluded, one from a trade that landed after the SDK's 30-second confirmation window - the app now waits and checks itself) |
 | Third-party traction | 0 wallets / 0 swaps | **unchanged: 0 wallets / 0 swaps** — still the honest number, and now provably so: our own wallets are excluded by a committed list (`artifacts/our-wallets.json`) that the app, the API and the report all read |

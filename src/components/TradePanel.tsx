@@ -178,7 +178,7 @@ export function TradePanel({ market, wallet, onChanged, notify, onTradingChange 
       <div><span>Minimum received · 1% slippage</span><span>{quote ? tokens(minOutput(quote)) : "—"}</span></div>
       <div className="quote-footnote"><span>Re-quoted when you sign — the pool moves as liquidity decays, so the floor you get is the one from your confirmation.</span></div>
       {mode === "buy" && quote && <div className="potential-payout"><span>If {side.toUpperCase()} wins</span><span>{tokens(quote.out)} mUSDC payout</span></div>}
-    {wallet.status === "unfunded" && <p className="muted-note">Your temporary test wallet funds itself from the devnet faucet when you trade — usually a few seconds.</p>}
+    {wallet.status === "unfunded" && <p className="muted-note">Your temporary test wallet funds itself from the devnet faucet when you trade — usually a few seconds, when that faucet is up. If it refuses, the banner names the way forward.</p>}
     {wallet.status === "wallet-changed" && <p className="form-error" role="alert">Your wallet changed account. Connect again, or switch back to the temporary burner wallet — we will not trade with a different wallet without asking.</p>}
     </div>
     {balanceError && <p className="form-error">You only hold {tokens(positions[side])} {side.toUpperCase()} tokens.</p>}

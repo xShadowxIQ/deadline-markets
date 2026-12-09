@@ -170,7 +170,7 @@ export default function App() {
     />
     {wallet.status === "unfunded" && (
       <div className="funding-strip">
-        <span>Your temporary devnet test wallet is not funded yet — your first trade funds it automatically from the faucet.</span>
+        <span>Your temporary devnet test wallet is not funded yet — your first trade funds it automatically from PREDICT's devnet faucet, if that faucet is up. If it is not, the banner below says so and names the way forward (bring your own wallet, or use PREDICT's main site for test mUSDC).</span>
         <button className="button button-small" onClick={() => void wallet.retryFunding()}>Fund my test wallet now</button>
       </div>
     )}

@@ -95,6 +95,26 @@ describe("trade slippage bound", () => {
     await waitFor(() => expect(onTradingChange).toHaveBeenCalledWith(false));
   });
 
+  it("does not promise automatic funding while the faucet can refuse it", () => {
+    // The sponsor's devnet deployment is switched off (402), so the unfunded
+    // copy must not state that the first trade funds the wallet as a fact.
+    quoteSwap.mockReturnValue({ out: 1_951_000, fee: 20_000 });
+    const client = { fetchMarket: vi.fn(async () => "fresh"), send: { swap: vi.fn() } };
+    render(
+      <TradePanel
+        market={makeMarket() as never}
+        wallet={makeWallet(client, { status: "unfunded" }) as never}
+        onChanged={vi.fn(async () => {})}
+        notify={vi.fn()}
+      />,
+    );
+    const note = document.body.textContent ?? "";
+    expect(note).toMatch(/funds itself from the devnet faucet/i);
+    // The promise is conditional, and the fallback is named.
+    expect(note).toMatch(/when that faucet is up/i);
+    expect(note).toMatch(/banner names the way forward/i);
+  });
+
   it("funds the wallet first and stops when funding fails", async () => {
     quoteSwap.mockReturnValue({ out: 1_951_000, fee: 20_000 });
     const swap = vi.fn(async (..._args: unknown[]) => "swapSignature");
