@@ -38,6 +38,33 @@ Shot-by-shot notes live in [`DEMO.md`](../DEMO.md).
 | [`traction.json`](traction.json) | The audited traction report — also served live at `/traction.json`, which is what the in-product traction panel falls back to when the chain read stalls. |
 | [`markets.json`](markets.json) | The public API payload (also served live at `/markets.json`): market id, PDA, on-chain rule, issue URL, deadline, price, resolution state, creator, explorer link, activity. |
 
+## Screenshots and manifests
+
+These are the still images and machine-readable manifests behind the proofs above. They are named here
+so the evidence trail is complete: every file in this directory is listed in this index, and
+`node scripts/artifacts-index-audit.cjs` fails the build if that stops being true.
+
+| File | What it shows |
+|---|---|
+| [`create-flow-preview.png`](create-flow-preview.png) | The create dialog with a real GitHub issue checked - the rule the market would carry. |
+| [`create-flow-result.png`](create-flow-result.png) | The market the create flow produced, with its id and the on-chain rule. |
+| [`trade-path-before.png`](trade-path-before.png) | The trade panel before the swap: the quote and the minimum received. |
+| [`trade-path-after.png`](trade-path-after.png) | The same panel after the swap, with the confirmed signature. |
+| [`mobile-home.png`](mobile-home.png) | The board on a phone-width viewport. |
+| [`mobile-market.png`](mobile-market.png) | The market page on a phone-width viewport, including the trade form. |
+| [`simulator-live.png`](simulator-live.png) | The rule simulator's verdict on a real issue timeline. |
+| [`sponsor-app-listing.png`](sponsor-app-listing.png) | The sponsor's own devnet app listing our market PDAs. |
+| [`video-v4-frames.json`](video-v4-frames.json) | The manifest of the twelve captured frames the current walkthrough is built from. |
+| [`video-v3-frames.json`](video-v3-frames.json) | The same manifest for the previous cut, kept for comparison. |
+| [`deadline-demo-v3.mp4`](deadline-demo-v3.mp4) | The **previous** 99-second cut. Superseded by `deadline-demo-v4.mp4`, which quotes the current audited reading. |
+| [`deadline-demo-v3.json`](deadline-demo-v3.json) | Manifest of the previous cut. |
+| [`deadline-demo-v3-qc.json`](deadline-demo-v3-qc.json) | Per-second QC of the previous cut. |
+| [`video-v2-main-report.json`](video-v2-main-report.json) | The capture report for the earlier main-sequence cut. |
+| [`video-v2-resolution-report.json`](video-v2-resolution-report.json) | The capture report for the earlier resolution cut. |
+| [`video-v2-simulator-report.json`](video-v2-simulator-report.json) | The capture report for the earlier simulator cut. |
+| [`devnet-e2e-state.json`](devnet-e2e-state.json) | The resumable state of the devnet integration run, so an interrupted cycle continues instead of restarting. |
+| [`curve-comparison.json`](curve-comparison.json) | The impact curve of the pool we trade in, computed with the program's own maths - the live price impact rather than a comparison against another market design. |
+
 ## Live browser evidence
 
 | File | What it shows |
