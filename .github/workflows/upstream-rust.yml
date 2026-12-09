@@ -1,0 +1,75 @@
+# Runs the upstream pm-AMM Rust job against our branch, on GitHub's runners.
+#
+# Why this exists: the branch we are proposing upstream changes the SDK, and the
+# upstream CI has a Rust job (cargo test / clippy / rustfmt) that we could not
+# run on our own machine - one core, 3.9 GB of RAM, and compiling an Anchor
+# program needs more than that. The job reports `action_required` on the
+# upstream PR because a maintainer has to approve workflows from a first-time
+# contributor's fork, so this runs the identical steps from our own repo
+# instead. It touches no Rust file, so it is a verification, not a change.
+#
+# Re-run it: gh workflow run upstream-rust.yml
+name: Upstream Rust job (pm-amm)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly, so a rebase of the upstream branch cannot silently change the
+    # answer we published.
+    - cron: "37 5 * * 1"
+
+jobs:
+  upstream-rust:
+    name: Rust unit tests + Clippy on our pm-amm branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: xShadowxIQ/pm-amm
+          ref: feat/fee-aware-swap-quote
+          path: pm-amm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            pm-amm/anchor/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('pm-amm/anchor/Cargo.lock') }}
+
+      - name: Install Solana toolchain
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v2.2.14/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+
+      - name: Run Rust unit tests
+        working-directory: pm-amm/anchor
+        run: cargo test --package pm_amm --lib
+
+      - name: Run Clippy
+        working-directory: pm-amm/anchor
+        run: cargo clippy --package pm_amm --lib -- -D warnings
+
+      - name: Check Rustfmt
+        working-directory: pm-amm/anchor
+        run: cargo fmt --package pm_amm -- --check
+
+      - name: SDK math checks (our added job)
+        working-directory: pm-amm
+        run: pnpm --filter @pm-amm/sdk test:math
+
+      - name: Record the result
+        if: always()
+        run: |
+          {
+            echo "branch: feat/fee-aware-swap-quote"
+            echo "repo: xShadowxIQ/pm-amm"
+            echo "upstreamJob: sparkfun-labs/pm-amm .github/workflows/test.yml -> Rust unit tests + Clippy"
+            echo "ranAt: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_STEP_SUMMARY"
