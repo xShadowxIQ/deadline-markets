@@ -120,6 +120,20 @@ for (const doc of docs) {
       [/depositLiquidity\((\d+) mUSDC\)/, "lpDepositUsdc"],
     ];
 
+    // A quote number quoted in the present tense goes stale the moment the pool
+    // moves. It must be presented as a dated measurement instead.
+    if (/(receive|You receive)\s+[\d.]+\s*(YES|NO)/.test(plain)
+      && !/recorded|records|20\d\d-\d\d-\d\d/.test(plain)) {
+      claims.push({
+        doc,
+        line: index + 1,
+        key: "liveQuote",
+        claimed: "a quote number stated in the present tense",
+        actual: "state the quote as a dated measurement (the pool moves)",
+        text: line.trim().slice(0, 130),
+      });
+    }
+
     // "the sponsor's devnet deployment is switched off and answers 402" is only
     // true while it is actually down.
     if (truth.sponsorDevnetStatus !== null && truth.sponsorDevnetStatus !== 402 && /answers 402|DEPLOYMENT_DISABLED/.test(plain)) {
