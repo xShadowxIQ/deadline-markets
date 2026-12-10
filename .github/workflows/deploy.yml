@@ -28,6 +28,9 @@ jobs:
       # actually true upstream. Each audit fails the build on a mismatch.
       - run: node scripts/docs-number-audit.cjs
       - run: node scripts/artifacts-index-audit.cjs
+      # Every release download path quoted in the docs must name an asset that
+      # exists. A path in a code span is invisible to the link checker.
+      - run: node scripts/release-url-check.cjs
       # The upstream audit asks GitHub what is true about our contributions, so
       # it needs a token. It is scoped to this step on purpose: an audit that
       # silently degrades to "cannot check" must not pass the build.
