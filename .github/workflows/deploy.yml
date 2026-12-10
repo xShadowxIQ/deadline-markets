@@ -31,6 +31,8 @@ jobs:
       # Every release download path quoted in the docs must name an asset that
       # exists. A path in a code span is invisible to the link checker.
       - run: node scripts/release-url-check.cjs
+      # Every button or link label the docs quote must exist in the app.
+      - run: node scripts/ui-label-check.cjs
       # The upstream audit asks GitHub what is true about our contributions, so
       # it needs a token. It is scoped to this step on purpose: an audit that
       # silently degrades to "cannot check" must not pass the build.
