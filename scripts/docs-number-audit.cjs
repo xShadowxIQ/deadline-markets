@@ -53,7 +53,32 @@ const readJson = (file, fallback) => {
     return fallback;
   }
 };
+// The sponsor's devnet deployment state is a live reading. The local watcher
+// writes it to artifacts/sponsor-deployment-state.json, but that file is not
+// committed (it is a reading, not a fact), so in CI - and in any fresh clone -
+// it is missing. Without a value the rules below would silently switch
+// themselves off, which is the same defect as an audit that cannot check.
+// So: use the local reading when it is there, and otherwise ask the sponsor's
+// deployment directly with a read-only GET.
 const sponsorState = readJson("artifacts/sponsor-deployment-state.json", {});
+const SPONSOR_DEVNET_URL = "https://pm-amm-devnet.vercel.app/markets";
+
+function probeSponsorDevnetStatus() {
+  // This script is CommonJS and synchronous; use the blocking child process
+  // API rather than making the whole audit asynchronous.
+  const { execFileSync } = require("node:child_process");
+  try {
+    const output = execFileSync(
+      "curl",
+      ["-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "25", SPONSOR_DEVNET_URL],
+      { encoding: "utf8", timeout: 40000 }
+    ).trim();
+    const code = Number(output);
+    return Number.isFinite(code) && code > 0 ? code : null;
+  } catch {
+    return null;
+  }
+}
 const rules = readJson("artifacts/rules-check.json", {});
 // The hackathon page states the field size as "Submissions\n857" and
 // "Registered\n2,023".
@@ -86,7 +111,7 @@ const truth = {
   // The sponsor's devnet deployment is down right now, and the docs say so.
   // That claim goes stale the moment it comes back, so it is checked against
   // the watcher artifact rather than left as prose.
-  sponsorDevnetStatus: sponsorState.sponsorDevnetApp ?? null,
+  sponsorDevnetStatus: sponsorState.sponsorDevnetApp ?? probeSponsorDevnetStatus(),
   hackathonSubmissions: countFrom(rules.facts?.submissions),
   hackathonRegistered: countFrom(rules.facts?.registered),
 };
