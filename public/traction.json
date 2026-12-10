@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:01:37.435Z",
+  "generatedAt": "2026-12-10T23:33:23.215Z",
   "network": "devnet",
   "methodology": "Successful PREDICT swap instructions by fee-paying wallet with a non-zero USDC leg; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta, so a market creator's own fee rebate makes the figure a conservative lower bound; the fee shown is 2% of that volume (PREDICT charges 2% on the USDC leg, split 50/50 protocol and creator; for a creator trade the fee rebate makes our volume - and therefore this figure - a lower bound).",
   "excludedWallets": [
