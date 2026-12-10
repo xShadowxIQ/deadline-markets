@@ -30,7 +30,12 @@ jobs:
       - run: node scripts/artifacts-index-audit.cjs
       # Every release download path quoted in the docs must name an asset that
       # exists. A path in a code span is invisible to the link checker.
+      # It reads the GitHub releases API, which is rate limited per IP for
+      # unauthenticated callers - and CI runners share an IP - so this step
+      # gets the same token the upstream audit uses.
       - run: node scripts/release-url-check.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
       # Every button or link label the docs quote must exist in the app.
       - run: node scripts/ui-label-check.cjs
       # The upstream audit asks GitHub what is true about our contributions, so
