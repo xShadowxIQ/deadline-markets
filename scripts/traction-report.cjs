@@ -152,13 +152,43 @@ async function main() {
   const thirdParty = swaps.filter((swap) => !swap.projectWallet && swap.usdcLegAmount > 0);
   const project = swaps.filter((swap) => swap.projectWallet && swap.usdcLegAmount > 0);
   const sum = (rows, key) => Number(rows.reduce((total, row) => total + (row[key] || 0), 0).toFixed(6));
-  const report = {
-    generatedAt: new Date().toISOString(), network: "devnet",
-    methodology: "Successful PREDICT swap instructions by fee-paying wallet with a non-zero USDC leg; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta, so a market creator's own fee rebate makes the figure a conservative lower bound; the fee shown is 2% of that volume (PREDICT charges 2% on the USDC leg, split 50/50 protocol and creator; for a creator trade the fee rebate makes our volume - and therefore this figure - a lower bound).",
-    excludedWallets: [...excluded],
+  // The docs quote the traction figures with a date ("as of <date>"). That date
+  // has to mean something stable: the day the numbers last CHANGED. The file is
+  // regenerated every 30 minutes, so generatedAt alone would make the docs
+  // look stale every day even when nothing on-chain has moved. So the report
+  // carries both: generatedAt is when the file was written, measuredSince is
+  // when these figures were established.
+  const figures = {
     thirdPartySwapCount: thirdParty.length,
     uniqueThirdPartyWallets: new Set(thirdParty.map((swap) => swap.wallet)).size,
     projectWalletSwapCount: project.length,
+    thirdPartyVolumeUsdc: sum(thirdParty, "usdcLegAmount"),
+    thirdPartySwapFeesUsdc: sum(thirdParty, "swapFeeUsdc"),
+    projectVolumeUsdc: sum(project, "usdcLegAmount"),
+    projectSwapFeesUsdc: sum(project, "swapFeeUsdc"),
+  };
+  let measuredSince = new Date().toISOString();
+  try {
+    const previous = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
+    // Compare by value, not by key order: the order of the keys is an
+    // implementation detail and must not decide whether the date advances.
+    const canonical = (value) =>
+      JSON.stringify(Object.fromEntries(Object.entries(value ?? {}).sort(([a], [b]) => a.localeCompare(b))));
+    const same = canonical(previous.figures) === canonical(figures);
+    // Keep the earlier date while the figures are unchanged.
+    if (same && previous.measuredSince) measuredSince = previous.measuredSince;
+  } catch {
+    // No previous reading: this run establishes the figures.
+  }
+
+  const report = {
+    generatedAt: new Date().toISOString(), measuredSince, network: "devnet",
+    methodology: "Successful PREDICT swap instructions by fee-paying wallet with a non-zero USDC leg; project wallets, wallets we created ourselves (artifacts/our-wallets.json) and failed transactions excluded. USDC-leg volume comes from the signer's USDC token-balance delta, so a market creator's own fee rebate makes the figure a conservative lower bound; the fee shown is 2% of that volume (PREDICT charges 2% on the USDC leg, split 50/50 protocol and creator; for a creator trade the fee rebate makes our volume - and therefore this figure - a lower bound).",
+    excludedWallets: [...excluded],
+    figures,
+    thirdPartySwapCount: figures.thirdPartySwapCount,
+    uniqueThirdPartyWallets: figures.uniqueThirdPartyWallets,
+    projectWalletSwapCount: figures.projectWalletSwapCount,
     pmAmmMetrics: {
       thirdPartyVolumeUsdc: sum(thirdParty, "usdcLegAmount"),
       thirdPartySwapFeesUsdc: sum(thirdParty, "swapFeeUsdc"),

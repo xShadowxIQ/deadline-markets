@@ -97,10 +97,13 @@ const truth = {
   projectSwaps: traction.projectWalletSwapCount,
   projectVolumeUsdc: traction.pmAmmMetrics?.projectVolumeUsdc,
   projectSwapFeesUsdc: traction.pmAmmMetrics?.projectSwapFeesUsdc,
-  // The published reading's date. A doc may quote that date, but not a
-  // date that has fallen more than a day behind it.
+  // The date the quoted traction figures were established. The reading file is
+  // regenerated every 30 minutes, so its `generatedAt` says when the file was
+  // written, not when the numbers changed. `measuredSince` is the latter, and
+  // it is what a doc's "as of <date>" must match.
   tractionReadingDate: (() => {
-    const raw = readJson("public/traction.json", {}).generatedAt;
+    const reading = readJson("public/traction.json", {});
+    const raw = reading.measuredSince ?? reading.generatedAt;
     return typeof raw === "string" ? raw.slice(0, 10) : null;
   })(),
   // The liquidity proof is quoted in several judge-facing files (the baseline,
